@@ -490,3 +490,27 @@ Palindrome = False
 ```
 
 > **Takeaway:** Strings are immutable sequences with a rich ecosystem of slicing syntax, operators, and methods. Mastering them gives you complete control over text processing in Python!
+
+---
+
+## 26. Looking Ahead: Dynamic Pattern Matching with RegEx (`re` Module)
+
+While standard string methods like `.find()`, `.replace()`, and `.split()` are fast for fixed text, real-world engineering often requires finding **dynamic patterns** (such as extracting all numbers, validating 10-digit mobile numbers, checking email formats, or splitting by multiple delimiters).
+
+Python provides the built-in `re` module with **8 powerful methods**:
+
+| Method | Role | Example |
+| :--- | :--- | :--- |
+| `re.match()` | Matches strictly at string start | `re.match(r"Python", text)` |
+| `re.search()` | Finds first match anywhere | `re.search(r"\d+", text)` |
+| `re.findall()` | Returns all matches as a list | `re.findall(r"\d+", text)` |
+| `re.finditer()` | Returns matches with index coordinates | `for m in re.finditer(r"\d+", text): print(m.span())` |
+| `re.fullmatch()` | Strict whole-string validation | `re.fullmatch(r"[1-9]\d{5}", pin)` |
+| `re.split()` | Splits on multiple variable delimiters | `re.split(r"[,;\s]+", text)` |
+| `re.sub()` | Replaces matching patterns | `re.sub(r"\d", "*", text)` |
+| `re.compile()` | Compiles reusable pattern object | `pattern = re.compile(r"\d+")` |
+
+> [!TIP]
+> **Explore the Full Masterclass:**  
+> Jump straight into the **[Unit 2 Special Masterclass: Regular Expressions (RegEx)](/course/python-programming/unit-02/supplementary-regex-patterns)** for interactive visualizations, 12 practical programs, and the Pig Latin translation project!
+

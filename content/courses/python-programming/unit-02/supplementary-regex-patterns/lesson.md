@@ -306,80 +306,456 @@ print(bool(re.fullmatch(r"\d+", "123abc")))            # False
 
 ---
 
-# 7. Main Functions in the `re` Module
+# 7. Python RegEx Methods – In-Depth Explanation and Real-Time Examples
 
-| Function | Signature | Primary Behavior |
-| :--- | :--- | :--- |
-| `re.match()` | `re.match(pattern, string)` | Checks for match **only at the beginning** |
-| `re.search()` | `re.search(pattern, string)` | Scans string for the **first match anywhere** |
-| `re.findall()` | `re.findall(pattern, string)` | Returns a list of **all non-overlapping matches** |
-| `re.finditer()` | `re.finditer(pattern, string)` | Returns an iterator yielding `Match` objects |
-| `re.fullmatch()` | `re.fullmatch(pattern, string)` | Matches **entire string** completely |
-| `re.split()` | `re.split(pattern, string)` | Splits string at each regex occurrence |
-| `re.sub()` | `re.sub(pattern, repl, string)` | Replaces matched substrings with replacement |
-| `re.compile()` | `re.compile(pattern, flags)` | Compiles regex into a reusable `Pattern` object |
+Python provides the built-in `re` module to work with regular expressions. The following eight primary methods are used by software developers and data engineers to search, match, extract, split, replace, and reuse patterns efficiently.
 
-### 7.1 `re.match()` vs `re.search()`
+First, always import the module:
 ```python
 import re
+```
+
+---
+
+### 7.1 `re.match()` – Match at the Beginning
+- **Purpose:** Checks whether a pattern matches strictly at the **very beginning** (index `0`) of a string.
+- **Syntax:**
+  ```python
+  re.match(pattern, string)
+  ```
+
+#### Example 1: Successful Match at the Start
+```python
+import re
+
 text = "Python is easy"
-print(bool(re.match(r"Python", text)))  # True (at beginning)
-print(bool(re.match(r"easy", text)))    # False (not at beginning)
-print(bool(re.search(r"easy", text)))   # True (found anywhere)
+result = re.match(r"Python", text)
+
+if result:
+    print("Pattern matched:", result.group())
+else:
+    print("Pattern not matched")
+```
+**Output:**
+```text
+Pattern matched: Python
 ```
 
-### 7.2 `re.findall()`
+#### Detailed Explanation:
+- `r"Python"` is the search pattern.
+- `text` is the string being evaluated.
+- `re.match()` tests only the start of the string.
+- `result.group()` retrieves the actual matching substring from the returned match object.
+
+#### Example 2: When the Pattern is NOT at the Beginning
 ```python
 import re
-print(re.findall(r"\d+", "12 dogs, 11 cats, 1 egg"))
-# Output: ['12', '11', '1']
+
+text = "I am learning Python"
+result = re.match(r"Python", text)
+print(result)
+```
+**Output:**
+```text
+None
 ```
 
-### 7.3 `re.finditer()`
-Returns match objects with coordinate spans:
+> [!IMPORTANT]
+> **Key Rule for `re.match()`:**  
+> Even though `"Python"` exists inside `"I am learning Python"`, it is located at index 14, not index 0. Therefore, `re.match()` immediately fails and returns `None`. **`match()` checks the beginning only!**
+
+---
+
+### 7.2 `re.search()` – Search Anywhere in a String
+- **Purpose:** Scans through the entire string and returns a match object for the **first occurrence** that satisfies the pattern.
+- **Syntax:**
+  ```python
+  re.search(pattern, string)
+  ```
+
+#### Example 1: Finding a Word Anywhere
 ```python
 import re
-text = "Price 250, Discount 50"
-for match in re.finditer(r"\d+", text):
-    print(f"Matched '{match.group()}' at indices [{match.start()}:{match.end()}]")
-# Matched '250' at indices [6:9]
-# Matched '50' at indices [21:23]
+
+text = "I am learning Python"
+result = re.search(r"Python", text)
+
+if result:
+    print("Pattern found:", result.group())
+else:
+    print("Pattern not found")
+```
+**Output:**
+```text
+Pattern found: Python
 ```
 
-### 7.4 `re.fullmatch()`
-Ideal for form and data validation:
+#### Detailed Explanation:
+- `re.search()` scans the entire sequence from left to right until it discovers the first match.
+- Unlike `match()`, it does **not** require the match to sit at index 0.
+- If found, it returns a `Match` object; if the pattern never occurs, it returns `None`.
+
+#### Example 2: Locating Numerical Data with `\d+`
 ```python
 import re
-print(bool(re.fullmatch(r"[A-Z]{2}\d{3}", "AB123")))     # True
-print(bool(re.fullmatch(r"[A-Z]{2}\d{3}", "AB123XYZ")))  # False
+
+text = "Student age is 21"
+result = re.search(r"\d+", text)
+
+if result:
+    print("Extracted Age:", result.group())
+```
+**Output:**
+```text
+Extracted Age: 21
+```
+Here, `\d+` instructs the engine to find the first sequence containing one or more consecutive digits.
+
+> [!TIP]
+> **Rule of Thumb:** Use `search()` when looking for the first instance of a pattern anywhere in an unformatted sentence.
+
+---
+
+### 7.3 `re.findall()` – Find All Non-Overlapping Matches
+- **Purpose:** Scans the entire string from start to finish and returns **all non-overlapping matches as a Python list**.
+- **Syntax:**
+  ```python
+  re.findall(pattern, string)
+  ```
+
+#### Example 1: Extracting All Quantities and Numbers
+```python
+import re
+
+text = "I have 10 pens, 20 pencils and 30 books"
+result = re.findall(r"\d+", text)
+print(result)
+```
+**Output:**
+```python
+['10', '20', '30']
 ```
 
-### 7.5 `re.split()`
-Splits on complex delimiters:
+#### Example 2: Extracting Repeated Keywords
 ```python
 import re
-text = "This... is a test, short and sweet"
-print(re.split(r"\W+", text))
-# Output: ['This', 'is', 'a', 'test', 'short', 'and', 'sweet']
+
+text = "Python Java Python C"
+result = re.findall(r"Python", text)
+print(result)
+```
+**Output:**
+```python
+['Python', 'Python']
 ```
 
-### 7.6 `re.sub()`
-Substitutes matches:
+#### Example 3: Extracting Character Classes (e.g., All Lowercase Vowels)
 ```python
 import re
+
+text = "education"
+result = re.findall(r"[aeiou]", text)
+print(result)
+```
+**Output:**
+```python
+['e', 'u', 'a', 'i', 'o']
+```
+
+> [!NOTE]
+> **Capturing Groups Caveat:**  
+> If your pattern contains one or more capturing groups `(...)`, `findall()` returns a list of the **captured groups** (or tuples of groups if multiple groups exist) rather than the entire match string. To preserve grouping without altering `findall()`, use non-capturing groups `(?:...)`.
+
+---
+
+### 7.4 `re.finditer()` – Find Matches with Exact Coordinate Positions
+- **Purpose:** Returns an iterator yielding `Match` objects for all non-overlapping matches. Essential when you require **both the matched value and its starting/ending character coordinates**.
+- **Syntax:**
+  ```python
+  re.finditer(pattern, string)
+  ```
+
+#### Real-Time Example: Log & Coordinate Profiling
+```python
+import re
+
+text = "Age 21, Marks 95"
+
+for result in re.finditer(r"\d+", text):
+    print("Value:", result.group())
+    print("Start:", result.start())
+    print("End:  ", result.end())
+    print("Span: ", result.span())
+    print("---")
+```
+**Output:**
+```text
+Value: 21
+Start: 4
+End:   6
+Span:  (4, 6)
+---
+Value: 95
+Start: 14
+End:   16
+Span:  (14, 16)
+---
+```
+
+#### Detailed Coordinate Breakdown:
+- `result.group()`: The extracted string (`"21"`).
+- `result.start()`: The starting 0-based index (`4`).
+- `result.end()`: The ending exclusive slice boundary (`6`). The characters occupy string indices 4 and 5 (`text[4:6] == "21"`).
+- `result.span()`: Convenient tuple representation `(start, end)`.
+
+> [!TIP]
+> Use `re.finditer()` over `re.findall()` when building syntax highlighters, search term highlights, or text replacement tools where exact byte/character positions are needed!
+
+---
+
+### 7.5 `re.fullmatch()` – Match the Entire String (Strict Validation)
+- **Purpose:** Checks whether the **entire input string** matches the pattern from index `0` through the very last character.
+- **Syntax:**
+  ```python
+  re.fullmatch(pattern, string)
+  ```
+
+#### Example 1: Exact 4-Digit Number Validation
+```python
+import re
+
+print(bool(re.fullmatch(r"\d{4}", "2026")))     # True  (exact 4 digits)
+print(bool(re.fullmatch(r"\d{4}", "202")))      # False (too short, only 3 digits)
+print(bool(re.fullmatch(r"\d{4}", "2026abc")))   # False (extra characters rejected)
+```
+
+#### Example 2: Real-World 6-Digit Postal PIN Code Validator
+```python
+import re
+
+def validate_pin(pin):
+    # Rule: 6 digits, first digit cannot be 0 (1-9)
+    if re.fullmatch(r"[1-9]\d{5}", pin):
+        return "Valid PIN format"
+    else:
+        return "Invalid PIN format"
+
+print(validate_pin("600028"))  # Valid PIN format
+print(validate_pin("012345"))  # Invalid PIN format (starts with 0)
+print(validate_pin("5600018")) # Invalid PIN format (7 digits)
+```
+
+> [!IMPORTANT]
+> `re.fullmatch()` eliminates the need to explicitly write `^` and `$` around your pattern. It guarantees 100% full-string conformance.
+
+---
+
+### 7.6 `re.split()` – Split Text Using Dynamic Patterns
+- **Purpose:** Splits a string into a list of components wherever the regular expression pattern matches.
+- **Syntax:**
+  ```python
+  re.split(pattern, string, maxsplit=0)
+  ```
+
+#### Example 1: Standard Split by Punctuation
+```python
+import re
+
+text = "apple,banana,orange"
+result = re.split(r",", text)
+print(result)
+```
+**Output:**
+```python
+['apple', 'banana', 'orange']
+```
+
+#### Example 2: Splitting Across Diverse Heterogeneous Delimiters
+```python
+import re
+
+text = "Python,Java;C++ HTML   Rust"
+# Splitting on any mix of commas, semicolons, or whitespace sequences
+result = re.split(r"[,;\s]+", text)
+print(result)
+```
+**Output:**
+```python
+['Python', 'Java', 'C++', 'HTML', 'Rust']
+```
+
+#### Explanation:
+- The character class `[,;\s]` matches either a comma `,`, semicolon `;`, or whitespace character `\s`.
+- The `+` quantifier ensures consecutive delimiters (like `; ` or multiple spaces) are treated as a single delimiter, preventing empty strings in the output.
+
+---
+
+### 7.7 `re.sub()` – Find and Replace Matching Text
+- **Purpose:** Replaces every non-overlapping occurrence of a pattern with a replacement string.
+- **Syntax:**
+  ```python
+  re.sub(pattern, replacement, string, count=0)
+  ```
+
+#### Example 1: Masking Confidential Information (e.g., Phone Digits)
+```python
+import re
+
+text = "Contact customer at 9876543210 immediately."
+masked_text = re.sub(r"\d", "*", text)
+print(masked_text)
+```
+**Output:**
+```text
+Contact customer at ********** immediately.
+```
+
+#### Example 2: Multi-Option Word Replacement (OR `|`)
+```python
+import re
+
 text = "blue socks and red shoes"
-print(re.sub(r"(blue|white|red)", "black", text))
-# Output: black socks and black shoes
+result = re.sub(r"blue|red", "black", text)
+print(result)
+```
+**Output:**
+```text
+black socks and black shoes
 ```
 
-### 7.7 `re.compile()`
-Compiles the regex bytecode once when reusing patterns inside large loops:
+#### Example 3: Normalizing Messy Consecutive Whitespace
 ```python
 import re
-pattern = re.compile(r"\d+")
-print(pattern.findall("Age 20, Marks 95"))  # ['20', '95']
-print(pattern.findall("Year 2026"))         # ['2026']
+
+raw_text = "Python     is    extremely      fast   to write"
+clean_text = re.sub(r"\s+", " ", raw_text)
+print(clean_text)
 ```
+**Output:**
+```text
+Python is extremely fast to write
+```
+
+> [!NOTE]
+> Strings in Python are **immutable**. `re.sub()` never mutates the original string; it always returns a **new, modified string**.
+
+---
+
+### 7.8 `re.compile()` – Compile Patterns for High-Speed Reuse
+- **Purpose:** Pre-compiles a regular expression pattern into a reusable `Pattern` object.
+- **Syntax:**
+  ```python
+  pattern = re.compile(pattern, flags=0)
+  ```
+
+#### When to use `re.compile()`:
+When your application applies the exact same regex pattern hundreds or thousands of times (e.g., inside a `for` loop processing an entire server log file), pre-compiling avoids the overhead of re-parsing the regex syntax on every iteration.
+
+#### Example 1: Reusing a Pattern Across Multiple Datasets
+```python
+import re
+
+# Compile once
+digit_pattern = re.compile(r"\d+")
+
+# Reuse multiple times
+marks = digit_pattern.findall("Age 21, Marks 95")
+years = digit_pattern.findall("Session 2026 Batch 02")
+
+print("Marks:", marks)  # ['21', '95']
+print("Years:", years)  # ['2026', '02']
+```
+
+#### Example 2: Calling Methods Directly on the Compiled Pattern Object
+A compiled `Pattern` object provides its own built-in methods: `.search()`, `.match()`, `.findall()`, `.finditer()`, `.fullmatch()`, `.split()`, and `.sub()`:
+
+```python
+import re
+
+py_pattern = re.compile(r"Python")
+result = py_pattern.search("I am learning Python today")
+
+if result:
+    print("Found match:", result.group())  # 'Python'
+```
+
+---
+
+### 7.9 Side-by-Side Comparison of All Eight Methods
+
+| Method | Primary Purpose | Returned Data Type | When to Choose |
+| :--- | :--- | :---: | :--- |
+| `re.match()` | Test pattern strictly at the **start** | `Match` object or `None` | Verifying leading command prefixes or line start tokens. |
+| `re.search()` | Find the **first** match anywhere | `Match` object or `None` | Locating a keyword, timestamp, or code anywhere in a string. |
+| `re.findall()` | Extract **all** matches | `list` of strings/tuples | Quick extraction of all phone numbers, prices, or tokens. |
+| `re.finditer()` | Extract **all** matches with **index spans** | Iterator of `Match` objects | Highlighting keywords, logging index coordinates, large files. |
+| `re.fullmatch()` | Validate the **entire** string | `Match` object or `None` | Input validation (passwords, PIN codes, emails, usernames). |
+| `re.split()` | Split string on dynamic delimiters | `list` of strings | Parsing CSV/log lines with multiple variable separators. |
+| `re.sub()` | Replace matched text | `str` (new string) | Data cleaning, masking confidential data, normalizing spaces. |
+| `re.compile()` | Cache and reuse a regex pattern | `Pattern` object | High-throughput loops, web scrapers, data pipelines. |
+
+---
+
+### 7.10 The Ultimate 1-Screen Quick Revision Sandbox
+
+Students can run this single unified script to instantly inspect and compare all 8 methods on the exact same input string:
+
+```python
+import re
+
+text = "Python 101 and Python 202"
+
+# 1. match(): Checks only start
+print("1. match:    ", re.match(r"Python", text).group())
+
+# 2. search(): First occurrence anywhere
+print("2. search:   ", re.search(r"\d+", text).group())
+
+# 3. findall(): All matches as a list
+print("3. findall:  ", re.findall(r"\d+", text))
+
+# 4. finditer(): Matches with position coordinates
+print("4. finditer: ")
+for item in re.finditer(r"\d+", text):
+    print(f"   Value: {item.group()}, Span: {item.span()}")
+
+# 5. fullmatch(): Strict whole-string check
+print("5. fullmatch:", bool(re.fullmatch(r"\d+", "123")))
+
+# 6. split(): Multi-delimiter separation
+print("6. split:    ", re.split(r"\s+", text))
+
+# 7. sub(): Text replacement
+print("7. sub:      ", re.sub(r"\d+", "XXX", text))
+
+# 8. compile(): Reusable compiled pattern
+pattern = re.compile(r"Python")
+print("8. compile:  ", pattern.findall(text))
+```
+
+#### Console Output:
+```text
+1. match:     Python
+2. search:    101
+3. findall:   ['101', '202']
+4. finditer: 
+   Value: 101, Span: (7, 10)
+   Value: 202, Span: (22, 25)
+5. fullmatch: True
+6. split:     ['Python', '101', 'and', 'Python', '202']
+7. sub:       Python XXX and Python XXX
+8. compile:   ['Python', 'Python']
+```
+
+> [!TIP]
+> **Summary Memory Anchor:**  
+> - **`match`** = Front door check.  
+> - **`search`** = First room check.  
+> - **`findall`** = Search the whole house.  
+> - **`fullmatch`** = Measure the whole house.  
+> - **`split`** = Tear down the walls.  
+> - **`sub`** = Repaint the walls.
+
 
 ---
 

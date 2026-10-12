@@ -39,6 +39,67 @@
           "output": "123"
         }
       ]
+    },
+    {
+      "id": "sim-regex-sub-split",
+      "title": "re.sub() Masking & re.split() Separation",
+      "description": "Watch how re.sub replaces digits with asterisks and re.split divides strings on multiple delimiters.",
+      "code": "import re\nphone = 'PIN: 600028'\nmasked = re.sub(r'\\d', '*', phone)\ntags = re.split(r'[,;\\s]+', 'Python;Java C++')\nprint(masked)\nprint(tags)",
+      "steps": [
+        {
+          "line": 1,
+          "explanation": "Import `re`.",
+          "variables": {},
+          "output": ""
+        },
+        {
+          "line": 2,
+          "explanation": "Initialize string 'PIN: 600028'.",
+          "variables": {
+            "phone": "PIN: 600028"
+          },
+          "output": ""
+        },
+        {
+          "line": 3,
+          "explanation": "`re.sub(r'\\d', '*', phone)` substitutes every single digit with '*'.",
+          "variables": {
+            "phone": "PIN: 600028",
+            "masked": "PIN: ******"
+          },
+          "output": ""
+        },
+        {
+          "line": 4,
+          "explanation": "`re.split(r'[,;\\s]+', ...)` breaks the string at semicolons and spaces.",
+          "variables": {
+            "phone": "PIN: 600028",
+            "masked": "PIN: ******",
+            "tags": "['Python', 'Java', 'C++']"
+          },
+          "output": ""
+        },
+        {
+          "line": 5,
+          "explanation": "Output masked string.",
+          "variables": {
+            "phone": "PIN: 600028",
+            "masked": "PIN: ******",
+            "tags": "['Python', 'Java', 'C++']"
+          },
+          "output": "PIN: ******"
+        },
+        {
+          "line": 6,
+          "explanation": "Output split tokens list.",
+          "variables": {
+            "phone": "PIN: 600028",
+            "masked": "PIN: ******",
+            "tags": "['Python', 'Java', 'C++']"
+          },
+          "output": "PIN: ******\n['Python', 'Java', 'C++']"
+        }
+      ]
     }
   ]
 }

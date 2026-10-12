@@ -1,9 +1,9 @@
 [
   {
     "id": "ex-01-regex-search-match",
-    "title": "re.search() vs re.match()",
-    "description": "Observe how search looks everywhere while match only checks from index 0.",
-    "code": "import re\n\ntext = \"I am learning Python.\"\n\n# match() checks starting at index 0\nprint(\"match from start:\", bool(re.match(r\"Python\", text)))\n\n# search() checks the entire string\nres = re.search(r\"Python\", text)\nif res:\n    print(\"Found with search():\", res.group())\n    print(\"Start:\", res.start(), \"End:\", res.end())\n"
+    "title": "re.match() vs re.search()",
+    "description": "Observe how match checks strictly at index 0 while search finds the first match anywhere in the string.",
+    "code": "import re\n\ntext = \"Python is easy\"\nprint(\"match at start:\", re.match(r\"Python\", text).group())\n\ntext2 = \"I am learning Python\"\nprint(\"match mid-string:\", re.match(r\"Python\", text2))  # Returns None\nprint(\"search mid-string:\", re.search(r\"Python\", text2).group())  # Found: Python\n"
   },
   {
     "id": "ex-02-regex-quantifiers",
@@ -12,15 +12,33 @@
     "code": "import re\n\n# Asterisk: 0 or more\nprint(\"a* with empty string:\", bool(re.fullmatch(r\"a*\", \"\")))\nprint(\"a* with 'aaa':\", bool(re.fullmatch(r\"a*\", \"aaa\")))\n\n# Plus: 1 or more\nprint(\"a+ with empty string:\", bool(re.fullmatch(r\"a+\", \"\")))\nprint(\"a+ with 'aaa':\", bool(re.fullmatch(r\"a+\", \"aaa\")))\n\n# Optional character 'u'\nprint(\"color:\", bool(re.fullmatch(r\"colou?r\", \"color\")))\nprint(\"colour:\", bool(re.fullmatch(r\"colou?r\", \"colour\")))\n"
   },
   {
-    "id": "ex-03-regex-groups-extraction",
+    "id": "ex-03-regex-finditer",
+    "title": "re.finditer() with Exact Coordinates",
+    "description": "Extract matched tokens along with their exact starting, ending, and span indices.",
+    "code": "import re\n\ntext = \"Age 21, Marks 95\"\nfor result in re.finditer(r\"\\d+\", text):\n    print(f\"Value: {result.group()} | Start: {result.start()} | End: {result.end()} | Span: {result.span()}\")\n"
+  },
+  {
+    "id": "ex-04-regex-split",
+    "title": "Multi-Delimiter Splitting with re.split()",
+    "description": "Split messy strings on commas, semicolons, and spaces simultaneously.",
+    "code": "import re\n\ntext = \"Python,Java;C++ HTML   Rust\"\nwords = re.split(r\"[,;\\s]+\", text)\nprint(\"Extracted languages:\", words)\n"
+  },
+  {
+    "id": "ex-05-regex-sub-mask",
+    "title": "Data Sanitization with re.sub()",
+    "description": "Mask digits with asterisks and normalize irregular whitespaces into single spaces.",
+    "code": "import re\n\n# Mask confidential digits\nphone = \"Customer: 9876543210\"\nprint(\"Masked:\", re.sub(r\"\\d\", \"*\", phone))\n\n# Normalize spaces\nmessy = \"Python     is    easy      to learn\"\nprint(\"Clean: \", re.sub(r\"\\s+\", \" \", messy))\n"
+  },
+  {
+    "id": "ex-06-regex-groups-extraction",
     "title": "Capturing Groups & Date Parsing",
     "description": "Extract day, month, and year into separate variables using capturing groups.",
     "code": "import re\n\ntext = \"Classes start on 12-10-2026.\"\npattern = r\"(\\d{2})-(\\d{2})-(\\d{4})\"\n\nmatch = re.search(pattern, text)\nif match:\n    day, month, year = match.groups()\n    print(f\"Day: {day}, Month: {month}, Year: {year}\")\n    print(\"Full Date:\", match.group(0))\n"
   },
   {
-    "id": "ex-04-regex-pig-latin",
-    "title": "Pig Latin Translation with Regex Groups",
-    "description": "Rearrange consonants to the end using pattern matching and string substitution.",
-    "code": "import re\n\npattern = re.compile(r\"([bcdfghjklmnpqrstvwxyz]+)(\\w+)\")\n\ndef piglatin_word(word):\n    match = pattern.match(word)\n    if match:\n        consonants = match.group(1)\n        rest = match.group(2)\n        return rest + consonants + \"ay\"\n    else:\n        return word + \"zay\"\n\nsentence = \"hello apple string\"\nresult = \" \".join(piglatin_word(w) for w in sentence.split())\nprint(\"Original:\", sentence)\nprint(\"Pig Latin:\", result)\n"
+    "id": "ex-07-regex-unified-comparison",
+    "title": "Unified 8-Method Quick Revision",
+    "description": "Compare all 8 core methods in a single 15-line script.",
+    "code": "import re\n\ntext = \"Python 101 and Python 202\"\n\nprint(\"1. match:    \", re.match(r\"Python\", text).group())\nprint(\"2. search:   \", re.search(r\"\\d+\", text).group())\nprint(\"3. findall:  \", re.findall(r\"\\d+\", text))\n\nprint(\"4. finditer: \")\nfor item in re.finditer(r\"\\d+\", text):\n    print(f\"   Value: {item.group()}, Span: {item.span()}\")\n\nprint(\"5. fullmatch:\", bool(re.fullmatch(r\"\\d+\", \"123\")))\nprint(\"6. split:    \", re.split(r\"\\s+\", text))\nprint(\"7. sub:      \", re.sub(r\"\\d+\", \"XXX\", text))\n\npattern = re.compile(r\"Python\")\nprint(\"8. compile:  \", pattern.findall(text))\n"
   }
 ]
