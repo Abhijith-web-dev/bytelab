@@ -1,0 +1,122 @@
+[
+  {
+    "id": "q1",
+    "question": "What is the primary purpose of prefixing a regular expression pattern with `r`, such as `r\"\\d+\"`?",
+    "options": [
+      "It marks the string as restricted to ASCII characters only",
+      "It designates a raw string literal so backslashes are not processed as Python string escape sequences",
+      "It instructs Python to automatically compile the regex in reverse order",
+      "It enables recursive matching inside the pattern"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Raw strings (`r\"...\"`) tell Python's lexer not to interpret backslashes, ensuring escape sequences like `\\b` (word boundary) and `\\d` (digit) reach the `re` engine unaltered."
+  },
+  {
+    "id": "q2",
+    "question": "What is the key functional difference between `re.match()` and `re.search()` in Python?",
+    "options": [
+      "`re.match()` searches the whole string, while `re.search()` matches only the end",
+      "`re.match()` checks for a match only at the beginning of the string, while `re.search()` scans the entire string for the first match anywhere",
+      "`re.match()` returns all matches as a list, while `re.search()` returns a boolean",
+      "`re.match()` requires compilation with `re.compile()` first"
+    ],
+    "correctAnswer": 1,
+    "explanation": "`re.match()` only checks if the pattern matches starting at index 0 of the string. `re.search()` scans through the string looking for the first location where the pattern produces a match."
+  },
+  {
+    "id": "q3",
+    "question": "Which quantifier allows an element or sub-pattern to appear zero or more times?",
+    "options": [
+      "`+`",
+      "`?`",
+      "`*`",
+      "`{1,}`"
+    ],
+    "correctAnswer": 2,
+    "explanation": "The asterisk `*` quantifier matches zero or more occurrences of the preceding element. For example, `r\"a*\"` successfully matches `\"\"`, `\"a\"`, and `\"aaaa\"`."
+  },
+  {
+    "id": "q4",
+    "question": "What does the negated character set `[^abc]` match?",
+    "options": [
+      "The characters 'abc' appearing strictly at the beginning of the string",
+      "Any single character other than 'a', 'b', or 'c'",
+      "An empty string followed by 'a', 'b', or 'c'",
+      "A word boundary next to 'a', 'b', or 'c'"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Inside square brackets, a leading caret `^` negates the character set, matching any single character that is NOT listed in the bracketed set."
+  },
+  {
+    "id": "q5",
+    "question": "What does the special sequence `\\b` represent in Python regular expressions?",
+    "options": [
+      "A backspace character",
+      "A blank whitespace character",
+      "A zero-width word boundary between a word character (\\w) and a non-word character (\\W)",
+      "A binary digit (0 or 1)"
+    ],
+    "correctAnswer": 2,
+    "explanation": "`\\b` is a zero-width assertion representing a word boundary. For example, `r\"\\bcat\\b\"` matches 'cat' in 'the cat sat', but not in 'category' or 'bobcat'."
+  },
+  {
+    "id": "q6",
+    "question": "What is the return value of `re.search()` if no matching substring is found in the target string?",
+    "options": [
+      "An empty string `\"\"`",
+      "`False`",
+      "An empty list `[]`",
+      "`None`"
+    ],
+    "correctAnswer": 3,
+    "explanation": "When no match is found, `re.search()` and `re.match()` return `None`. Always check `if match is not None:` before invoking `.group()`."
+  },
+  {
+    "id": "q7",
+    "question": "How does a non-capturing group `(?:...)` differ from a standard capturing group `(...)`?",
+    "options": [
+      "It prevents quantifiers like `+` or `*` from being applied",
+      "It groups tokens for quantifiers without saving the matched substring as an isolated group or affecting `findall()` output",
+      "It matches characters in reverse order",
+      "It forces case-insensitive matching for that sub-pattern"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Non-capturing groups `(?:...)` allow logical grouping (e.g. `(?:abc)+`) without creating a separate captured group in `match.groups()` or `re.findall()`."
+  },
+  {
+    "id": "q8",
+    "question": "In the pattern `r\"<b>.*?</b>\"`, what is the purpose of the `?` following the `*`?",
+    "options": [
+      "It makes the `*` quantifier optional",
+      "It turns the greedy match into a non-greedy (lazy) match so it stops at the very first closing `</b>`",
+      "It matches a literal question mark",
+      "It ignores uppercase HTML tags"
+    ],
+    "correctAnswer": 1,
+    "explanation": "By default, `*` is greedy and consumes text until the last possible closing tag. Appending `?` makes it non-greedy (lazy), halting at the earliest occurrence of `</b>`."
+  },
+  {
+    "id": "q9",
+    "question": "Which lookaround assertion tests that a specific pattern occurs immediately AFTER the current position without consuming it?",
+    "options": [
+      "Positive Lookahead: `(?=...)`",
+      "Negative Lookahead: `(?!...)`",
+      "Positive Lookbehind: `(?<=...)`",
+      "Negative Lookbehind: `(?<!...)`"
+    ],
+    "correctAnswer": 0,
+    "explanation": "`(?=...)` is a positive lookahead. It asserts that the text immediately following the current position matches the pattern, but does not include that text in the match."
+  },
+  {
+    "id": "q10",
+    "question": "Which compilation flag enables the dot `.` to match newline characters (`\\n`)?",
+    "options": [
+      "`re.MULTILINE` (`re.M`)",
+      "`re.DOTALL` (`re.S`)",
+      "`re.IGNORECASE` (`re.I`)",
+      "`re.VERBOSE` (`re.X`)"
+    ],
+    "correctAnswer": 1,
+    "explanation": "By default, `.` matches any character except a newline. Passing `re.DOTALL` (or `re.S`) instructs the regex engine to allow `.` to match newlines as well."
+  }
+]

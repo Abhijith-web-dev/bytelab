@@ -1,0 +1,186 @@
+[
+  {
+    "id": "regex-number-extractor",
+    "title": "Extract All Numbers from Text",
+    "difficulty": "beginner",
+    "marks": 10,
+    "timeMinutes": 10,
+    "description": "Write a Python program that reads a line of text from standard input and prints all consecutive sequences of digits found in the text as a Python list using `re.findall()`.\n\nUse `r\"\\d+\"` to extract multi-digit numbers.",
+    "requirements": [
+      "Import the built-in `re` module.",
+      "Read a line of text from input using `input()`.",
+      "Use `re.findall(r\"\\d+\", text)` to extract all numbers.",
+      "Print the resulting list."
+    ],
+    "starterCode": "import re\n\n# Read input text\ntext = input()\n\n# Extract and print all numbers\nnumbers = re.findall(r\"\\d+\", text)\nprint(numbers)\n",
+    "testCases": [
+      {
+        "input": "There are 12 students and 3 trainers.",
+        "expectedOutput": "['12', '3']\n",
+        "description": "Sentence with multiple numbers"
+      },
+      {
+        "input": "I bought 3 books for 450 rupees and 2 pens for 30 rupees.",
+        "expectedOutput": "['3', '450', '2', '30']\n",
+        "description": "Sentence with varied digit counts"
+      },
+      {
+        "input": "Python Programming with zero numbers here!",
+        "expectedOutput": "[]\n",
+        "description": "Text with no digits"
+      }
+    ],
+    "hints": [
+      "Use `re.findall(r\"\\d+\", text)` where `\\d` matches digits and `+` matches one or more repetitions."
+    ]
+  },
+  {
+    "id": "regex-pin-validator",
+    "title": "Validate 6-Digit PIN Code Format",
+    "difficulty": "intermediate",
+    "marks": 10,
+    "timeMinutes": 10,
+    "description": "Write a Python program to validate a postal PIN code.\n\nA valid PIN code format must satisfy:\n1. It contains exactly 6 digits.\n2. The first digit cannot be zero (`0`), meaning the first digit is from `1` to `9`.\n\nIf the PIN code is valid, print `Valid PIN format`. Otherwise, print `Invalid PIN format`.",
+    "requirements": [
+      "Import `re`.",
+      "Read the PIN string from input.",
+      "Use `re.fullmatch(r\"[1-9]\\d{5}\", pin)` to validate the whole string.",
+      "Print 'Valid PIN format' or 'Invalid PIN format'."
+    ],
+    "starterCode": "import re\n\npin = input().strip()\n\n# Validate PIN code format using regex\nif re.fullmatch(r\"[1-9]\\d{5}\", pin):\n    print(\"Valid PIN format\")\nelse:\n    print(\"Invalid PIN format\")\n",
+    "testCases": [
+      {
+        "input": "600028",
+        "expectedOutput": "Valid PIN format\n",
+        "description": "Standard valid 6-digit PIN"
+      },
+      {
+        "input": "012345",
+        "expectedOutput": "Invalid PIN format\n",
+        "description": "Invalid PIN starting with zero"
+      },
+      {
+        "input": "56001",
+        "expectedOutput": "Invalid PIN format\n",
+        "description": "Invalid PIN with only 5 digits"
+      },
+      {
+        "input": "6000289",
+        "expectedOutput": "Invalid PIN format\n",
+        "description": "Invalid PIN with 7 digits"
+      }
+    ],
+    "hints": [
+      "Use `re.fullmatch(r\"[1-9]\\d{5}\", pin)` so that the first digit is 1-9 followed by exactly 5 more digits."
+    ]
+  },
+  {
+    "id": "regex-mobile-validator",
+    "title": "Validate Indian 10-Digit Mobile Number",
+    "difficulty": "intermediate",
+    "marks": 15,
+    "timeMinutes": 15,
+    "description": "Write a Python program that checks if an entered phone number conforms to the standard 10-digit Indian mobile number format.\n\nRules:\n1. Exactly 10 digits long.\n2. Must start with `6`, `7`, `8`, or `9`.\n\nPrint `Valid number format` if valid, otherwise print `Invalid number format`.",
+    "requirements": [
+      "Import `re`.",
+      "Read mobile string from input.",
+      "Validate with `re.fullmatch(r\"[6-9]\\d{9}\", mobile)`.",
+      "Output the appropriate message."
+    ],
+    "starterCode": "import re\n\nmobile = input().strip()\n\n# Validate 10-digit mobile number starting with 6-9\nif re.fullmatch(r\"[6-9]\\d{9}\", mobile):\n    print(\"Valid number format\")\nelse:\n    print(\"Invalid number format\")\n",
+    "testCases": [
+      {
+        "input": "9876543210",
+        "expectedOutput": "Valid number format\n",
+        "description": "Valid number starting with 9"
+      },
+      {
+        "input": "7012345678",
+        "expectedOutput": "Valid number format\n",
+        "description": "Valid number starting with 7"
+      },
+      {
+        "input": "5123456789",
+        "expectedOutput": "Invalid number format\n",
+        "description": "Invalid number starting with 5"
+      },
+      {
+        "input": "987654321",
+        "expectedOutput": "Invalid number format\n",
+        "description": "Invalid 9-digit number"
+      }
+    ],
+    "hints": [
+      "`[6-9]` matches the leading digit, and `\\d{9}` matches the remaining 9 digits."
+    ]
+  },
+  {
+    "id": "regex-repeated-words",
+    "title": "Detect Repeated Consecutive Words",
+    "difficulty": "intermediate",
+    "marks": 15,
+    "timeMinutes": 15,
+    "description": "Write a Python program using regular expressions and a **backreference** (`\\1`) to detect consecutive duplicate words in a sentence.\n\nPrint the list of repeated words using `re.findall(r\"\\b(\\w+)\\s+\\1\\b\", text)`.",
+    "requirements": [
+      "Import `re`.",
+      "Read sentence from input.",
+      "Use pattern `r\"\\b(\\w+)\\s+\\1\\b\"` with `re.findall()`.",
+      "Print the list of matched words."
+    ],
+    "starterCode": "import re\n\ntext = input().strip()\n\n# Detect repeated consecutive words using backreference\nrepeated = re.findall(r\"\\b(\\w+)\\s+\\1\\b\", text)\nprint(repeated)\n",
+    "testCases": [
+      {
+        "input": "This is is a test test",
+        "expectedOutput": "['is', 'test']\n",
+        "description": "Sentence with multiple consecutive duplicate words"
+      },
+      {
+        "input": "Python Python is great",
+        "expectedOutput": "['Python']\n",
+        "description": "Single repeated word at start"
+      },
+      {
+        "input": "All words in this sentence are unique",
+        "expectedOutput": "[]\n",
+        "description": "No duplicate words"
+      }
+    ],
+    "hints": [
+      "The capturing group `(\\w+)` stores the word, and `\\1` requires the exact same word to repeat after one or more spaces."
+    ]
+  },
+  {
+    "id": "regex-pig-latin",
+    "title": "Pig Latin Translator with RegEx",
+    "difficulty": "advanced",
+    "marks": 20,
+    "timeMinutes": 20,
+    "description": "Implement the classic Pig Latin translator from the teaching slides using `re.compile()` and group capturing:\n\nRules:\n1. If a word starts with one or more consonants, move those consonants to the end and append `ay`.\n2. Otherwise (starts with a vowel), append `zay` to the end.\n\nUse pattern `r\"([bcdfghjklmnpqrstvwxyz]+)(\\w+)\"` to extract consonants and remainder.",
+    "requirements": [
+      "Compile regex `pattern = re.compile(r\"([bcdfghjklmnpqrstvwxyz]+)(\\w+)\")`.",
+      "For each space-separated word, apply the Pig Latin transformation.",
+      "Print the resulting words joined by a space."
+    ],
+    "starterCode": "import re\n\npattern = re.compile(r\"([bcdfghjklmnpqrstvwxyz]+)(\\w+)\")\n\ndef piglatin_word(word):\n    match = pattern.match(word)\n    if match:\n        consonants = match.group(1)\n        rest = match.group(2)\n        return rest + consonants + \"ay\"\n    else:\n        return word + \"zay\"\n\ndef piglatin(text):\n    return \" \".join(piglatin_word(w) for w in text.split())\n\ntext = input().strip()\nprint(piglatin(text))\n",
+    "testCases": [
+      {
+        "input": "hello apple string",
+        "expectedOutput": "ellohay applezay ingstray\n",
+        "description": "Example from slides"
+      },
+      {
+        "input": "python is easy",
+        "expectedOutput": "onpythay iszay easyzay\n",
+        "description": "Multiple words test"
+      },
+      {
+        "input": "apple",
+        "expectedOutput": "applezay\n",
+        "description": "Vowel starting word"
+      }
+    ],
+    "hints": [
+      "Use `match.group(1)` for initial consonants and `match.group(2)` for the rest of the word."
+    ]
+  }
+]

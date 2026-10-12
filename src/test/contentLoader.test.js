@@ -965,6 +965,44 @@ describe('Content Loader & 19AI301/CS3301 65-Day Plan Validation', () => {
       expect(day.courseDayNumber).toBe(37 + index);
     });
   });
+
+  it('validates Unit 2 Supplementary Masterclass: Python Regular Expressions (RegEx)', () => {
+    const ch = getChapter('python-programming', 'unit-02', 'supplementary-regex-patterns');
+    expect(ch).toBeDefined();
+    expect(ch.title).toBe('Supplementary Masterclass: Python Regular Expressions (RegEx)');
+    expect(ch.isSupplementary).toBe(true);
+    expect(ch.badgeText).toBe('Special Masterclass');
+    expect(ch.topics.length).toBeGreaterThanOrEqual(10);
+
+    const lesson = getLesson('python-programming', 'unit-02', 'supplementary-regex-patterns');
+    expect(lesson).toBeDefined();
+    expect(lesson).toContain('What is a Regular Expression?');
+    expect(lesson).toContain('Pig Latin Case Study');
+    expect(lesson).toContain('Lookahead and Lookbehind Assertions');
+
+    const quiz = getQuiz('python-programming', 'unit-02', 'supplementary-regex-patterns');
+    expect(quiz).toHaveLength(10);
+    quiz.forEach(q => {
+      expect(q.options).toHaveLength(4);
+      expect(typeof q.correctAnswer).toBe('number');
+      expect(q.correctAnswer).toBeGreaterThanOrEqual(0);
+      expect(q.correctAnswer).toBeLessThan(4);
+      expect(q.explanation).toBeTruthy();
+    });
+
+    const problems = getProblems('python-programming', 'unit-02', 'supplementary-regex-patterns');
+    expect(problems.length).toBeGreaterThanOrEqual(5);
+    expect(problems.some(p => p.id === 'regex-number-extractor')).toBe(true);
+    expect(problems.some(p => p.id === 'regex-pig-latin')).toBe(true);
+
+    const examples = getExamples('python-programming', 'unit-02', 'supplementary-regex-patterns');
+    expect(examples.length).toBeGreaterThanOrEqual(4);
+
+    const sim = getSimulation('python-programming', 'unit-02', 'supplementary-regex-patterns');
+    expect(sim).toBeDefined();
+    expect(sim.scenarios.length).toBeGreaterThanOrEqual(1);
+  });
 });
+
 
 

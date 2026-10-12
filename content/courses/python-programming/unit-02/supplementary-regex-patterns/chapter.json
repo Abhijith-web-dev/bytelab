@@ -1,0 +1,35 @@
+{
+  "id": "supplementary-regex-patterns",
+  "title": "Supplementary Masterclass: Python Regular Expressions (RegEx)",
+  "shortTitle": "Regular Expressions (RegEx) Masterclass",
+  "description": "A complete, structured learning guide to Python regular expressions: pattern syntax, quantifiers, special sequences, anchors, lookarounds, the re module, and practical text processing programs.",
+  "difficulty": "intermediate",
+  "simulationType": "code",
+  "isSupplementary": true,
+  "badgeText": "Special Masterclass",
+  "outcomes": [
+    "CO2"
+  ],
+  "order": 13,
+  "timeEstimate": 120,
+  "topics": [
+    "What is a Regular Expression? & The re Module",
+    "Importing and Using re: search(), match(), and Raw Strings (r\"\")",
+    "Basic Syntax: Character Sets [], Negated Sets [^], Dot ., Grouping (), and Alternation |",
+    "Quantifiers & Repetitions: *, +, ?, {n}, {n,}, {n,m}",
+    "Special Character Sequences: \\d, \\D, \\w, \\W, \\s, \\S, \\b, \\B",
+    "Anchors: Beginning (^), End ($), and re.fullmatch()",
+    "Core re Functions: match(), search(), findall(), finditer(), fullmatch(), split(), sub(), compile()",
+    "Match Objects: group(), groups(), start(), end(), and span()",
+    "Capturing Groups & Named Groups (?P<name>...)",
+    "Backreferences: Detecting Repeated Words and Duplicates (\\1)",
+    "Greedy vs Non-Greedy Matching (* vs *?)",
+    "Lookahead & Lookbehind Assertions: (?=), (?!), (?<=), (?<!)",
+    "Compilation Flags: re.I, re.M, re.S, re.A, re.X",
+    "12 Real-World Practice Programs (PIN, Mobile, Email, Passwords, Dates, Splitting)",
+    "Pig Latin Case Study: Group Extraction & Reordering",
+    "Common Mistakes, Pitfalls & Quick Revision Cheat Sheet"
+  ],
+  "unitDayNumber": "Enrichment",
+  "dayNumber": 22.5
+}

@@ -90,6 +90,16 @@ export function normalizeChapterId(chapterId) {
     'u2-additional': 'supplementary-pattern-printing',
     'day-22-additional': 'supplementary-pattern-printing',
 
+    // Unit 2 - Supplementary Masterclass: Regular Expressions (RegEx)
+    'supplementary-regex-patterns': 'supplementary-regex-patterns',
+    'regex-patterns': 'supplementary-regex-patterns',
+    'python-regex': 'supplementary-regex-patterns',
+    'regex': 'supplementary-regex-patterns',
+    'regular-expressions': 'supplementary-regex-patterns',
+    'u2-regex': 'supplementary-regex-patterns',
+    'unit-02-regex': 'supplementary-regex-patterns',
+    'u2-supplement-regex': 'supplementary-regex-patterns',
+
     'u2-day-01': 'day-13',
     'unit-02-day-01': 'day-13',
     'unit-2-day-1': 'day-13',
