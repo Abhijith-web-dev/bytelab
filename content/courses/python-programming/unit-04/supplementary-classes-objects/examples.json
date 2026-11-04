@@ -1,38 +1,38 @@
 [
   {
-    "id": "ex-01-student-management",
-    "title": "Student Management Class",
-    "description": "Create multiple student objects and inspect their independent instance attributes and methods.",
-    "code": "class Student:\n    def __init__(self, name, roll_no, marks):\n        self.name = name\n        self.roll_no = roll_no\n        self.marks = marks\n\n    def display_details(self):\n        print(f\"Student Name: {self.name}\")\n        print(f\"Roll Number:  {self.roll_no}\")\n        print(f\"Marks:        {self.marks}\")\n\n# Instantiate two distinct student objects\ns1 = Student(\"Arun\", 101, 85)\ns2 = Student(\"Priya\", 102, 92)\n\ns1.display_details()\nprint(\"------------------\")\ns2.display_details()\n"
+    "id": "ex-01-dog-class",
+    "title": "Dog Class: Attributes, Methods & Multiple Objects",
+    "description": "Define a Dog class with __init__, display_details(), bark(), and eat() methods, creating distinct Tommy and Bruno objects.",
+    "code": "class Dog:\n    def __init__(self, name, age, breed):\n        self.name = name\n        self.age = age\n        self.breed = breed\n\n    def display_details(self):\n        print(\"Dog Name:\", self.name)\n        print(\"Dog Age:\", self.age)\n        print(\"Dog Breed:\", self.breed)\n\n    def bark(self):\n        print(self.name, \"says Woof! Woof!\")\n\n    def eat(self):\n        print(self.name, \"is eating\")\n\ndog1 = Dog(\"Tommy\", 3, \"Labrador\")\ndog2 = Dog(\"Bruno\", 5, \"German Shepherd\")\n\ndog1.display_details()\ndog1.bark()\ndog1.eat()\nprint(\"----------\")\ndog2.display_details()\ndog2.bark()\ndog2.eat()\n"
   },
   {
-    "id": "ex-02-bank-account",
-    "title": "Bank Account with Encapsulated Balance",
-    "description": "Simulate deposits, withdrawals, and balance protection with conditional logic.",
-    "code": "class BankAccount:\n    def __init__(self, account_holder, balance=0):\n        self.account_holder = account_holder\n        self.balance = balance\n\n    def deposit(self, amount):\n        self.balance += amount\n        print(f\"Deposited: ₹{amount}\")\n\n    def withdraw(self, amount):\n        if amount <= self.balance:\n            self.balance -= amount\n            print(f\"Withdrew:  ₹{amount}\")\n        else:\n            print(\"Declined: Insufficient balance!\")\n\n    def display_balance(self):\n        print(f\"Holder:  {self.account_holder}\")\n        print(f\"Balance: ₹{self.balance}\")\n\nacc = BankAccount(\"Arun\", 5000)\nacc.display_balance()\nacc.deposit(2000)\nacc.withdraw(1500)\nacc.withdraw(8000)\nacc.display_balance()\n"
+    "id": "ex-02-cat-class",
+    "title": "Cat Class: Meow, Sleep & Custom Attributes",
+    "description": "Create Cat objects with name, color, age, and invoke meow(), sleep(), and display() methods.",
+    "code": "class Cat:\n    def __init__(self, name, color, age):\n        self.name = name\n        self.color = color\n        self.age = age\n\n    def meow(self):\n        print(self.name, \"says Meow!\")\n\n    def sleep(self):\n        print(self.name, \"is sleeping\")\n\n    def display(self):\n        print(\"Name:\", self.name)\n        print(\"Color:\", self.color)\n        print(\"Age:\", self.age)\n\ncat1 = Cat(\"Kitty\", \"White\", 2)\ncat2 = Cat(\"Milo\", \"Brown\", 4)\n\ncat1.display()\ncat1.meow()\ncat1.sleep()\nprint(\"----------\")\ncat2.display()\ncat2.meow()\ncat2.sleep()\n"
   },
   {
-    "id": "ex-03-car-acceleration",
-    "title": "Car Class & State Modification",
-    "description": "Track vehicle speed mutations through successive accelerate() calls.",
-    "code": "class Car:\n    def __init__(self, brand, colour):\n        self.brand = brand\n        self.colour = colour\n        self.speed = 0\n\n    def start(self):\n        print(f\"{self.brand} engine started.\")\n\n    def accelerate(self, increase):\n        self.speed += increase\n        print(f\"Accelerated by {increase} km/h -> Speed: {self.speed} km/h\")\n\n    def display(self):\n        print(f\"Car: {self.brand} ({self.colour}) - {self.speed} km/h\")\n\ncar1 = Car(\"Toyota\", \"White\")\ncar1.start()\ncar1.accelerate(20)\ncar1.accelerate(30)\ncar1.display()\n"
+    "id": "ex-03-student-result",
+    "title": "Student Class: Result Evaluation (Pass / Fail)",
+    "description": "Evaluate pass/fail criteria inside an instance method based on individual student marks.",
+    "code": "class Student:\n    def __init__(self, name, roll_no, marks):\n        self.name = name\n        self.roll_no = roll_no\n        self.marks = marks\n\n    def display_details(self):\n        print(\"Student Name:\", self.name)\n        print(\"Roll Number:\", self.roll_no)\n        print(\"Marks:\", self.marks)\n\n    def check_result(self):\n        if self.marks >= 50:\n            print(\"Result: Pass\")\n        else:\n            print(\"Result: Fail\")\n\nstudent1 = Student(\"Arun\", 101, 85)\nstudent2 = Student(\"Priya\", 102, 42)\n\nstudent1.display_details()\nstudent1.check_result()\nprint(\"----------\")\nstudent2.display_details()\nstudent2.check_result()\n"
   },
   {
-    "id": "ex-04-rectangle-calc",
-    "title": "Rectangle Geometry Calculator",
-    "description": "Calculate area and perimeter using mathematical formulas in class methods.",
-    "code": "class Rectangle:\n    def __init__(self, length, breadth):\n        self.length = length\n        self.breadth = breadth\n\n    def area(self):\n        return self.length * self.breadth\n\n    def perimeter(self):\n        return 2 * (self.length + self.breadth)\n\nrect = Rectangle(10, 5)\nprint(f\"Length: {rect.length}, Breadth: {rect.breadth}\")\nprint(f\"Area:      {rect.area()}\")\nprint(f\"Perimeter: {rect.perimeter()}\")\n"
+    "id": "ex-04-car-speed",
+    "title": "Car Class: State Mutation & Speed Control",
+    "description": "Demonstrate how instance methods modify internal state (speed) dynamically.",
+    "code": "class Car:\n    def __init__(self, brand, color):\n        self.brand = brand\n        self.color = color\n        self.speed = 0\n\n    def start(self):\n        print(self.brand, \"car has started\")\n\n    def accelerate(self):\n        self.speed = self.speed + 10\n        print(\"Current Speed:\", self.speed)\n\n    def stop(self):\n        self.speed = 0\n        print(self.brand, \"car has stopped\")\n\ncar1 = Car(\"Toyota\", \"White\")\ncar1.start()\ncar1.accelerate()\ncar1.accelerate()\ncar1.stop()\n"
   },
   {
-    "id": "ex-05-class-vs-instance",
-    "title": "Class Attributes vs Instance Attributes",
-    "description": "Observe how class attributes are shared globally while instance attributes remain private to each object.",
-    "code": "class Student:\n    college = \"ABC College\"  # Shared Class Attribute\n\n    def __init__(self, name):\n        self.name = name     # Unique Instance Attribute\n\ns1 = Student(\"Arun\")\ns2 = Student(\"Priya\")\n\nprint(f\"s1: {s1.name} attends {s1.college}\")\nprint(f\"s2: {s2.name} attends {s2.college}\")\nprint(f\"Direct Class Access: {Student.college}\")\n"
+    "id": "ex-05-special-dunder-methods",
+    "title": "Dunder Methods: __str__, __repr__, and __len__",
+    "description": "Implement special double-underscore methods to customize print(), repr(), and len() behavior.",
+    "code": "class Team:\n    def __init__(self, name, members):\n        self.name = name\n        self.members = members\n\n    def __str__(self):\n        return f\"Team {self.name} ({len(self.members)} members)\"\n\n    def __repr__(self):\n        return f\"Team(name={self.name!r}, members={self.members!r})\"\n\n    def __len__(self):\n        return len(self.members)\n\nt = Team(\"PyTitans\", [\"Arun\", \"Priya\", \"Kumar\"])\nprint(\"String representation:\", str(t))\nprint(\"Developer repr:       \", repr(t))\nprint(\"len(team):            \", len(t))\n"
   },
   {
-    "id": "ex-06-exam-master-program",
-    "title": "The One Complete Program for Exams",
-    "description": "Compact reference program demonstrating class, constructor, self, attributes, multiple objects, and method calls.",
-    "code": "class Student:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n\n    def display(self):\n        print(f\"Name: {self.name}, Age: {self.age}\")\n\ns1 = Student(\"Arun\", 20)\ns2 = Student(\"Priya\", 19)\n\ns1.display()\ns2.display()\n"
+    "id": "ex-06-exam-master-revision",
+    "title": "Final Examination Master Program",
+    "description": "Comprehensive blueprint demonstrating class attribute, instance attributes, __init__, self, display(), and result() method with return.",
+    "code": "class Student:\n    school = \"ABC College\"\n\n    def __init__(self, name, roll_no, marks):\n        self.name = name\n        self.roll_no = roll_no\n        self.marks = marks\n\n    def display(self):\n        print(\"Name:\", self.name)\n        print(\"Roll Number:\", self.roll_no)\n        print(\"Marks:\", self.marks)\n        print(\"School:\", self.school)\n\n    def result(self):\n        if self.marks >= 50:\n            return \"Pass\"\n        else:\n            return \"Fail\"\n\nstudent1 = Student(\"Arun\", 101, 85)\nstudent2 = Student(\"Priya\", 102, 40)\n\nstudent1.display()\nprint(\"Result:\", student1.result())\nprint(\"----------------\")\nstudent2.display()\nprint(\"Result:\", student2.result())\n"
   }
 ]
