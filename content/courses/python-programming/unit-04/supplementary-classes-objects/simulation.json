@@ -1,0 +1,119 @@
+{
+  "scenarios": [
+    {
+      "id": "sim-class-instantiation",
+      "title": "Class Blueprint & Object Instantiation",
+      "description": "Watch step-by-step how Python creates a Student object in heap memory, binds self, executes __init__, and invokes instance methods.",
+      "code": "class Student:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n\n    def display(self):\n        print(f\"Student: {self.name}, Age: {self.age}\")\n\ns1 = Student(\"Arun\", 20)\ns1.display()",
+      "steps": [
+        {
+          "line": 1,
+          "explanation": "Python defines the `Student` class blueprint in memory with methods `__init__` and `display`.",
+          "variables": {
+            "Student": "<class '__main__.Student'>"
+          },
+          "output": ""
+        },
+        {
+          "line": 8,
+          "explanation": "`Student('Arun', 20)` allocates memory for a new instance and automatically calls `__init__(self, 'Arun', 20)`.",
+          "variables": {
+            "Student": "<class '__main__.Student'>",
+            "self": "<Student instance at 0x7f9a1b>"
+          },
+          "output": ""
+        },
+        {
+          "line": 3,
+          "explanation": "`self.name = name` creates the instance attribute `name` on the object and stores 'Arun'.",
+          "variables": {
+            "self": "<Student instance>",
+            "self.name": "Arun"
+          },
+          "output": ""
+        },
+        {
+          "line": 4,
+          "explanation": "`self.age = age` creates the instance attribute `age` on the object and stores 20.",
+          "variables": {
+            "self": "<Student instance>",
+            "self.name": "Arun",
+            "self.age": 20
+          },
+          "output": ""
+        },
+        {
+          "line": 8,
+          "explanation": "`__init__` finishes and returns the populated object reference, which is assigned to `s1`.",
+          "variables": {
+            "s1": "<Student instance: name='Arun', age=20>"
+          },
+          "output": ""
+        },
+        {
+          "line": 9,
+          "explanation": "Calling `s1.display()` translates internally to `Student.display(s1)`.",
+          "variables": {
+            "s1": "<Student instance: name='Arun', age=20>",
+            "self": "s1"
+          },
+          "output": ""
+        },
+        {
+          "line": 6,
+          "explanation": "`print()` reads `self.name` and `self.age` from the object and prints the formatted string.",
+          "variables": {
+            "s1": "<Student instance: name='Arun', age=20>"
+          },
+          "output": "Student: Arun, Age: 20"
+        }
+      ]
+    },
+    {
+      "id": "sim-bank-account-methods",
+      "title": "State Mutation with Methods (BankAccount)",
+      "description": "Watch how calling methods modifies the internal state (balance) of an individual BankAccount instance.",
+      "code": "class BankAccount:\n    def __init__(self, holder, balance=0):\n        self.holder = holder\n        self.balance = balance\n\n    def deposit(self, amount):\n        self.balance += amount\n        return self.balance\n\nacc = BankAccount(\"Kavya\", 500)\nacc.deposit(250)\nprint(f\"Final Balance: {acc.balance}\")",
+      "steps": [
+        {
+          "line": 1,
+          "explanation": "Define `BankAccount` class template with methods `__init__` and `deposit`.",
+          "variables": {
+            "BankAccount": "<class '__main__.BankAccount'>"
+          },
+          "output": ""
+        },
+        {
+          "line": 9,
+          "explanation": "Instantiate `acc = BankAccount('Kavya', 500)`. `__init__` initializes `holder` to 'Kavya' and `balance` to 500.",
+          "variables": {
+            "acc": "<BankAccount instance>",
+            "acc.holder": "Kavya",
+            "acc.balance": 500
+          },
+          "output": ""
+        },
+        {
+          "line": 10,
+          "explanation": "Call `acc.deposit(250)`. Inside `deposit`, `self` points to `acc`, adding 250 to `self.balance` (500 + 250 = 750).",
+          "variables": {
+            "acc": "<BankAccount instance>",
+            "acc.holder": "Kavya",
+            "acc.balance": 750
+          },
+          "output": ""
+        },
+        {
+          "line": 11,
+          "explanation": "Retrieve `acc.balance` (750) and output the final statement.",
+          "variables": {
+            "acc": "<BankAccount instance>",
+            "acc.holder": "Kavya",
+            "acc.balance": 750
+          },
+          "output": "Final Balance: 750"
+        }
+      ]
+    }
+  ]
+}

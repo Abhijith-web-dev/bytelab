@@ -1,0 +1,122 @@
+[
+  {
+    "id": "q1",
+    "question": "What is the primary role of a Class in Object-Oriented Programming?",
+    "options": [
+      "It represents a single runtime variable storing primitive numbers",
+      "It acts as a blueprint or template that defines attributes and methods for creating objects",
+      "It is a built-in module used exclusively for file operations",
+      "It is a compiler directive that optimizes Python bytecode speed"
+    ],
+    "correctAnswer": 1,
+    "explanation": "A class is an architectural blueprint or template that describes what data (attributes) objects will contain and what actions (methods) they can perform."
+  },
+  {
+    "id": "q2",
+    "question": "What is an Object in Python?",
+    "options": [
+      "A specific, concrete instance created from a class that maintains its own data in memory",
+      "A built-in data type identical to a Python dictionary",
+      "The keyword used to import external packages",
+      "A static file stored permanently on the hard disk"
+    ],
+    "correctAnswer": 0,
+    "explanation": "An object is an individual realization or instance of a class, created by calling the class name with parentheses, e.g., `s = Student()`."
+  },
+  {
+    "id": "q3",
+    "question": "When does Python automatically invoke the special method `__init__()`?",
+    "options": [
+      "Only when the Python interpreter shuts down",
+      "Whenever an existing object is explicitly deleted from memory",
+      "Automatically when a new object is created to initialize its attributes",
+      "Whenever a syntax error occurs during runtime compilation"
+    ],
+    "correctAnswer": 2,
+    "explanation": "`__init__()` is Python's initialization method (constructor) that is called automatically upon instantiation to bind initial values to the object's attributes."
+  },
+  {
+    "id": "q4",
+    "question": "Is `self` a reserved keyword in Python?",
+    "options": [
+      "Yes, it is a reserved language keyword like `def`, `class`, or `return`",
+      "No, `self` is a widely accepted naming convention (PEP 8) representing the current instance, not a reserved keyword",
+      "Yes, but only inside asynchronous functions",
+      "No, `self` is a global variable automatically declared in `sys`"
+    ],
+    "correctAnswer": 1,
+    "explanation": "`self` is NOT a reserved keyword in Python. It is a universal naming convention representing the current instance. Technically any valid identifier could be used, but PEP 8 mandates `self`."
+  },
+  {
+    "id": "q5",
+    "question": "In the statement `self.name = name`, what is the difference between `self.name` and `name`?",
+    "options": [
+      "There is no difference; both identifiers access the same global variable",
+      "`name` is a class attribute, while `self.name` is a built-in Python module",
+      "`self.name` is an instance attribute stored permanently on the object, while `name` is a temporary local parameter",
+      "`self.name` is read-only and cannot be reassigned"
+    ],
+    "correctAnswer": 2,
+    "explanation": "`name` (on the right) is a local parameter variable received during function execution, whereas `self.name` (on the left) is an instance attribute permanently attached to the object in heap memory."
+  },
+  {
+    "id": "q6",
+    "question": "What error occurs if an instance method is defined as `def display():` (omitting `self`) and then called via `student1.display()`?",
+    "options": [
+      "`SyntaxError: invalid method syntax`",
+      "`TypeError: display() takes 0 positional arguments but 1 was given`",
+      "`AttributeError: method does not exist`",
+      "`NameError: name 'display' is not defined`"
+    ],
+    "correctAnswer": 1,
+    "explanation": "When an instance method is called on an object, Python automatically passes the instance as the first argument. If the method definition didn't include `self`, a `TypeError` is raised because 1 argument was passed into a 0-argument function."
+  },
+  {
+    "id": "q7",
+    "question": "How does an instance method differ fundamentally from a standalone Python function?",
+    "options": [
+      "Methods cannot return any values, whereas functions always return values",
+      "Methods must be written in C, whereas functions are written in Python",
+      "A method is defined inside a class and automatically receives the calling instance (`self`) as its first argument",
+      "Functions cannot accept parameters, whereas methods can"
+    ],
+    "correctAnswer": 2,
+    "explanation": "A method is defined inside a class body and bound to an object, implicitly receiving the object as its first argument (`self`), whereas a function is defined independently in module scope."
+  },
+  {
+    "id": "q8",
+    "question": "How does a Class Attribute differ from an Instance Attribute in Python?",
+    "options": [
+      "Class attributes are defined directly in the class body and shared across all instances; instance attributes belong to specific objects",
+      "Class attributes can only hold integers, while instance attributes can hold any data type",
+      "Instance attributes cannot be modified after creation, while class attributes can",
+      "Class attributes require the `self.` prefix, whereas instance attributes do not"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Class attributes are declared directly inside the class body and shared among all instances that do not shadow them. Instance attributes are bound to individual objects via `self.attribute`."
+  },
+  {
+    "id": "q9",
+    "question": "When evaluating `student1.display()`, which internal transformation does Python conceptually perform?",
+    "options": [
+      "`display(student1.class)`",
+      "`Student.display(student1)`",
+      "`student1.__dict__['display']()`",
+      "`eval('student1.display')`"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Python transforms `student1.display()` into `Student.display(student1)`, passing the object instance explicitly as the first argument to the class function."
+  },
+  {
+    "id": "q10",
+    "question": "What value should the `__init__()` method always return in Python?",
+    "options": [
+      "`self`",
+      "`0`",
+      "`True`",
+      "`None`"
+    ],
+    "correctAnswer": 3,
+    "explanation": "The `__init__()` method must always return `None`. Attempting to return any non-None value raises a `TypeError: __init__() should return None`."
+  }
+]

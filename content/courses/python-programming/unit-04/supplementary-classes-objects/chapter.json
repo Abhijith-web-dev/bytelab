@@ -1,0 +1,41 @@
+{
+  "id": "supplementary-classes-objects",
+  "title": "Supplementary Masterclass: Python Classes and Objects",
+  "shortTitle": "Classes & Objects Masterclass",
+  "description": "Complete student notes and guide to Object-Oriented Programming (OOP) in Python: blueprints, instances, __init__ constructor, self reference, attributes, methods, real-time programs, exam Q&A, and practice exercises.",
+  "difficulty": "intermediate",
+  "simulationType": "code",
+  "isSupplementary": true,
+  "badgeText": "Special Masterclass",
+  "outcomes": [
+    "CO4"
+  ],
+  "order": 26.5,
+  "timeEstimate": 120,
+  "topics": [
+    "Introduction to Object-Oriented Programming (OOP)",
+    "What Is a Class? Blueprint & Architecture",
+    "What Is an Object? Instantiation & State",
+    "Understanding Attributes and Methods",
+    "Understanding the __init__() Method (Constructor)",
+    "Understanding the self Argument & Memory Binding",
+    "Difference Between self.name and name",
+    "Complete Real-Time Example 1: Student Management",
+    "Complete Real-Time Example 2: Bank Account (Deposit/Withdraw)",
+    "Complete Real-Time Example 3: Car (State Modification & Acceleration)",
+    "Creating Multiple Objects from One Class",
+    "Default Values in __init__()",
+    "Instance Attributes vs Class Attributes",
+    "Calling Methods and Accessing Attributes with Dot Notation",
+    "5 Common Errors & Debugging Traps (TypeError, AttributeError)",
+    "Difference Between a Function and a Method",
+    "How Python Connects an Object to self",
+    "Quick Revision: 10 Important Definitions for Exams",
+    "Frequently Asked Examination Questions (2-Mark, 5-Mark, Programs)",
+    "5 Practice Programs with Expected Outputs (Rectangle, Employee, Mobile, Bank, Temperature)",
+    "One Complete Program to Remember for the Exam",
+    "Final Summary & Exam Preparation Tips"
+  ],
+  "unitDayNumber": "Foundation",
+  "dayNumber": 26.5
+}

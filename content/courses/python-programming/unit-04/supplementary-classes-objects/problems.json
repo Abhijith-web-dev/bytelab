@@ -1,0 +1,162 @@
+[
+  {
+    "id": "prob-oop-rectangle",
+    "title": "Rectangle Class with Area and Perimeter",
+    "difficulty": "beginner",
+    "marks": 10,
+    "timeMinutes": 10,
+    "description": "Write a Python program that defines a `Rectangle` class with `length` and `breadth` attributes initialized using `__init__()`.\n\nImplement two methods:\n1. `area(self)`: returns `length * breadth`\n2. `perimeter(self)`: returns `2 * (length + breadth)`\n\nRead two integers from standard input representing length and breadth, create a `Rectangle` instance, and print its area and perimeter.",
+    "requirements": [
+      "Define `class Rectangle:` with `__init__(self, length, breadth)`.",
+      "Implement `area(self)` returning `self.length * self.breadth`.",
+      "Implement `perimeter(self)` returning `2 * (self.length + self.breadth)`.",
+      "Read `length` and `breadth` as integers from input.",
+      "Print `Area: <area>` and `Perimeter: <perimeter>`."
+    ],
+    "starterCode": "class Rectangle:\n    def __init__(self, length, breadth):\n        self.length = length\n        self.breadth = breadth\n\n    def area(self):\n        return self.length * self.breadth\n\n    def perimeter(self):\n        return 2 * (self.length + self.breadth)\n\n# Read inputs\nl = int(input())\nb = int(input())\n\nrect = Rectangle(l, b)\nprint(f\"Area: {rect.area()}\")\nprint(f\"Perimeter: {rect.perimeter()}\")\n",
+    "testCases": [
+      {
+        "input": "10\n5",
+        "expectedOutput": "Area: 50\nPerimeter: 30\n",
+        "description": "Length 10, Breadth 5"
+      },
+      {
+        "input": "7\n3",
+        "expectedOutput": "Area: 21\nPerimeter: 20\n",
+        "description": "Length 7, Breadth 3"
+      },
+      {
+        "input": "4\n4",
+        "expectedOutput": "Area: 16\nPerimeter: 16\n",
+        "description": "Square: 4 by 4"
+      }
+    ],
+    "hints": [
+      "Ensure attributes are stored using `self.length = length` and `self.breadth = breadth` inside `__init__`.",
+      "The formula for perimeter is `2 * (self.length + self.breadth)`."
+    ]
+  },
+  {
+    "id": "prob-oop-student",
+    "title": "Student Management Class",
+    "difficulty": "beginner",
+    "marks": 10,
+    "timeMinutes": 10,
+    "description": "Write a Python program that defines a `Student` class initialized with `name`, `roll_no`, and `marks`.\n\nImplement a method `display_details(self)` that prints the student's details in the following exact format:\n```\nStudent Name: <name>\nRoll Number: <roll_no>\nMarks: <marks>\n```\n\nRead `name` (string), `roll_no` (integer), and `marks` (integer) from input, instantiate the `Student` object, and call `display_details()`.",
+    "requirements": [
+      "Define `class Student:` with `def __init__(self, name, roll_no, marks):`.",
+      "Assign instance attributes `self.name`, `self.roll_no`, and `self.marks`.",
+      "Implement `display_details(self)` to print details in the required format."
+    ],
+    "starterCode": "class Student:\n    def __init__(self, name, roll_no, marks):\n        self.name = name\n        self.roll_no = roll_no\n        self.marks = marks\n\n    def display_details(self):\n        print(f\"Student Name: {self.name}\")\n        print(f\"Roll Number: {self.roll_no}\")\n        print(f\"Marks: {self.marks}\")\n\n# Read inputs\nname = input().strip()\nroll_no = int(input())\nmarks = int(input())\n\ns = Student(name, roll_no, marks)\ns.display_details()\n",
+    "testCases": [
+      {
+        "input": "Arun\n101\n85",
+        "expectedOutput": "Student Name: Arun\nRoll Number: 101\nMarks: 85\n",
+        "description": "Student Arun roll 101 marks 85"
+      },
+      {
+        "input": "Priya\n102\n92",
+        "expectedOutput": "Student Name: Priya\nRoll Number: 102\nMarks: 92\n",
+        "description": "Student Priya roll 102 marks 92"
+      }
+    ],
+    "hints": [
+      "Use `self.name`, `self.roll_no`, and `self.marks` inside `display_details(self)` to access instance values."
+    ]
+  },
+  {
+    "id": "prob-oop-bank",
+    "title": "Bank Account with Deposit and Withdrawal",
+    "difficulty": "intermediate",
+    "marks": 15,
+    "timeMinutes": 15,
+    "description": "Write a Python program that defines a `BankAccount` class initialized with `account_holder` and `balance`.\n\nImplement the following methods:\n1. `deposit(self, amount)`: adds amount to balance and prints `Amount deposited: <amount>`\n2. `withdraw(self, amount)`: if `amount <= self.balance`, subtracts amount and prints `Amount withdrawn: <amount>`; otherwise prints `Insufficient balance`\n3. `display_balance(self)`: prints `Account Holder: <account_holder>` followed on a new line by `Current Balance: <balance>`",
+    "requirements": [
+      "Define `BankAccount` with `__init__(self, account_holder, balance)`.",
+      "Implement `deposit`, `withdraw`, and `display_balance`.",
+      "Read `account_holder` (string), initial `balance` (int), `deposit_amount` (int), and `withdraw_amount` (int).",
+      "Perform deposit, withdraw, and display final balance."
+    ],
+    "starterCode": "class BankAccount:\n    def __init__(self, account_holder, balance):\n        self.account_holder = account_holder\n        self.balance = balance\n\n    def deposit(self, amount):\n        self.balance += amount\n        print(f\"Amount deposited: {amount}\")\n\n    def withdraw(self, amount):\n        if amount <= self.balance:\n            self.balance -= amount\n            print(f\"Amount withdrawn: {amount}\")\n        else:\n            print(\"Insufficient balance\")\n\n    def display_balance(self):\n        print(f\"Account Holder: {self.account_holder}\")\n        print(f\"Current Balance: {self.balance}\")\n\nholder = input().strip()\ninitial_bal = int(input())\ndep_amt = int(input())\nwith_amt = int(input())\n\nacc = BankAccount(holder, initial_bal)\nacc.deposit(dep_amt)\nacc.withdraw(with_amt)\nacc.display_balance()\n",
+    "testCases": [
+      {
+        "input": "Arun\n5000\n2000\n1500",
+        "expectedOutput": "Amount deposited: 2000\nAmount withdrawn: 1500\nAccount Holder: Arun\nCurrent Balance: 5500\n",
+        "description": "Deposit 2000, withdraw 1500 from initial 5000"
+      },
+      {
+        "input": "Priya\n1000\n500\n2000",
+        "expectedOutput": "Amount deposited: 500\nInsufficient balance\nAccount Holder: Priya\nCurrent Balance: 1500\n",
+        "description": "Insufficient balance on excessive withdrawal"
+      }
+    ],
+    "hints": [
+      "Check `if amount <= self.balance:` before deducting money in `withdraw()`."
+    ]
+  },
+  {
+    "id": "prob-oop-temperature",
+    "title": "Temperature Converter Class",
+    "difficulty": "beginner",
+    "marks": 10,
+    "timeMinutes": 10,
+    "description": "Write a Python program that defines a `Temperature` class initialized with `celsius` (float or int).\n\nImplement a method `to_fahrenheit(self)` that computes and returns the temperature in Fahrenheit using the standard formula:\n$$\\text{Fahrenheit} = (\\text{Celsius} \\times 9/5) + 32$$\n\nRead a number for Celsius from input and print `Fahrenheit: <value>` rounded to 1 decimal place using `f\"{result:.1f}\"`.",
+    "requirements": [
+      "Define `class Temperature:` with `__init__(self, celsius)`.",
+      "Implement `to_fahrenheit(self)` returning `(self.celsius * 9 / 5) + 32`.",
+      "Read float Celsius from input and display formatted result."
+    ],
+    "starterCode": "class Temperature:\n    def __init__(self, celsius):\n        self.celsius = celsius\n\n    def to_fahrenheit(self):\n        return (self.celsius * 9 / 5) + 32\n\nc = float(input())\ntemp = Temperature(c)\nprint(f\"Fahrenheit: {temp.to_fahrenheit():.1f}\")\n",
+    "testCases": [
+      {
+        "input": "0",
+        "expectedOutput": "Fahrenheit: 32.0\n",
+        "description": "Freezing point: 0°C -> 32.0°F"
+      },
+      {
+        "input": "100",
+        "expectedOutput": "Fahrenheit: 212.0\n",
+        "description": "Boiling point: 100°C -> 212.0°F"
+      },
+      {
+        "input": "37",
+        "expectedOutput": "Fahrenheit: 98.6\n",
+        "description": "Body temperature: 37°C -> 98.6°F"
+      }
+    ],
+    "hints": [
+      "Use `(self.celsius * 9 / 5) + 32` for conversion."
+    ]
+  },
+  {
+    "id": "prob-oop-car",
+    "title": "Car Acceleration Tracker",
+    "difficulty": "intermediate",
+    "marks": 15,
+    "timeMinutes": 15,
+    "description": "Write a Python program that creates a `Car` class with `brand` and `colour` attributes. Initialize `speed` to `0` inside `__init__()`.\n\nImplement two methods:\n1. `accelerate(self, increase)`: adds `increase` to `self.speed` and prints `Current Speed: <speed>`\n2. `display(self)`: prints `Brand: <brand>`, `Colour: <colour>`, `Speed: <speed>` on separate lines.",
+    "requirements": [
+      "Define `class Car:` with `__init__(self, brand, colour)` setting `self.speed = 0`.",
+      "Implement `accelerate(self, increase)` updating `self.speed`.",
+      "Implement `display(self)` displaying status.",
+      "Read brand, colour, and two successive acceleration values from input."
+    ],
+    "starterCode": "class Car:\n    def __init__(self, brand, colour):\n        self.brand = brand\n        self.colour = colour\n        self.speed = 0\n\n    def accelerate(self, increase):\n        self.speed += increase\n        print(f\"Current Speed: {self.speed}\")\n\n    def display(self):\n        print(f\"Brand: {self.brand}\")\n        print(f\"Colour: {self.colour}\")\n        print(f\"Speed: {self.speed}\")\n\nbrand = input().strip()\ncolour = input().strip()\na1 = int(input())\na2 = int(input())\n\ncar = Car(brand, colour)\ncar.accelerate(a1)\ncar.accelerate(a2)\ncar.display()\n",
+    "testCases": [
+      {
+        "input": "Toyota\nWhite\n20\n30",
+        "expectedOutput": "Current Speed: 20\nCurrent Speed: 50\nBrand: Toyota\nColour: White\nSpeed: 50\n",
+        "description": "Toyota accelerating by 20 then 30"
+      },
+      {
+        "input": "Honda\nRed\n15\n25",
+        "expectedOutput": "Current Speed: 15\nCurrent Speed: 40\nBrand: Honda\nColour: Red\nSpeed: 40\n",
+        "description": "Honda accelerating by 15 then 25"
+      }
+    ],
+    "hints": [
+      "Set `self.speed = 0` inside `__init__()` without needing it as a parameter."
+    ]
+  }
+]

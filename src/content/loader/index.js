@@ -246,6 +246,16 @@ export function normalizeChapterId(chapterId) {
     'unit-3-day-10': 'day-33',
     'day-33': 'day-33',
 
+    // Unit 4 - Supplementary Masterclass: Python Classes and Objects (OOP)
+    'supplementary-classes-objects': 'supplementary-classes-objects',
+    'classes-and-objects': 'supplementary-classes-objects',
+    'python-classes-objects': 'supplementary-classes-objects',
+    'classes-objects': 'supplementary-classes-objects',
+    'oop': 'supplementary-classes-objects',
+    'u4-oop': 'supplementary-classes-objects',
+    'unit-04-oop': 'supplementary-classes-objects',
+    'u4-supplement-classes-objects': 'supplementary-classes-objects',
+
     // Unit 4 - Day 1: Files and Exceptions — Introduction to File Handling
     'u4-day-01': 'day-37',
     'u4-day-1': 'day-37',
@@ -494,6 +504,8 @@ export function getNavigationHierarchy(courseId = 'python-programming') {
         chapterId: chFolder,
         chapterTitle: ch?.title || chFolder,
         shortTitle: ch?.shortTitle || cleanChapterTitle(ch?.title) || chFolder,
+        isSupplementary: Boolean(ch?.isSupplementary),
+        badgeText: ch?.badgeText || null,
         dayNumber: calculatedDay,
         courseDayNumber: calculatedDay,
         unitDayNumber: ch?.unitDayNumber || (chIdx + 1),

@@ -950,7 +950,7 @@ describe('Content Loader & 19AI301/CS3301 65-Day Plan Validation', () => {
     const hierarchy = getNavigationHierarchy('python-programming');
 
     // Unit 4: 10 days, sequential course days 27 to 36, unit days 1 to 10
-    const unit4 = hierarchy.filter(h => h.unitId === 'unit-04');
+    const unit4 = hierarchy.filter(h => h.unitId === 'unit-04' && !h.isSupplementary);
     expect(unit4).toHaveLength(10);
     unit4.forEach((day, index) => {
       expect(day.unitDayIndex).toBe(index + 1);
@@ -1001,6 +1001,55 @@ describe('Content Loader & 19AI301/CS3301 65-Day Plan Validation', () => {
     const sim = getSimulation('python-programming', 'unit-02', 'supplementary-regex-patterns');
     expect(sim).toBeDefined();
     expect(sim.scenarios.length).toBeGreaterThanOrEqual(1);
+  });
+
+  it('validates Unit 4 Supplementary Masterclass: Python Classes and Objects', () => {
+    const ch = getChapter('python-programming', 'unit-04', 'supplementary-classes-objects');
+    expect(ch).toBeDefined();
+    expect(ch.title).toBe('Supplementary Masterclass: Python Classes and Objects');
+    expect(ch.isSupplementary).toBe(true);
+    expect(ch.badgeText).toBe('Special Masterclass');
+    expect(ch.topics.length).toBeGreaterThanOrEqual(10);
+
+    // Test alias resolution
+    const alias = getChapter('python-programming', 'unit-04', 'classes-and-objects');
+    expect(alias).toBeDefined();
+    expect(alias.id).toBe('supplementary-classes-objects');
+
+    const lesson = getLesson('python-programming', 'unit-04', 'supplementary-classes-objects');
+    expect(lesson).toBeDefined();
+    expect(lesson).toContain('Introduction to Object-Oriented Programming (OOP)');
+    expect(lesson).toContain('class Student:');
+    expect(lesson).toContain('__init__');
+    expect(lesson).toContain('self');
+    expect(lesson).toContain('BankAccount');
+
+    const quiz = getQuiz('python-programming', 'unit-04', 'supplementary-classes-objects');
+    expect(quiz).toHaveLength(10);
+    quiz.forEach(q => {
+      expect(q.options).toHaveLength(4);
+      expect(typeof q.correctAnswer).toBe('number');
+      expect(q.correctAnswer).toBeGreaterThanOrEqual(0);
+      expect(q.correctAnswer).toBeLessThan(4);
+      expect(q.explanation).toBeTruthy();
+    });
+
+    const problems = getProblems('python-programming', 'unit-04', 'supplementary-classes-objects');
+    expect(problems.length).toBeGreaterThanOrEqual(5);
+    expect(problems.some(p => p.id === 'prob-oop-rectangle')).toBe(true);
+    expect(problems.some(p => p.id === 'prob-oop-student')).toBe(true);
+    expect(problems.some(p => p.id === 'prob-oop-bank')).toBe(true);
+
+    const examples = getExamples('python-programming', 'unit-04', 'supplementary-classes-objects');
+    expect(examples.length).toBeGreaterThanOrEqual(5);
+
+    const sim = getSimulation('python-programming', 'unit-04', 'supplementary-classes-objects');
+    expect(sim).toBeDefined();
+    expect(sim.scenarios.length).toBeGreaterThanOrEqual(1);
+
+    const story = getStory('python-programming', 'unit-04', 'supplementary-classes-objects');
+    expect(story).toBeDefined();
+    expect(story).toContain('The Story of the Master Architect');
   });
 });
 

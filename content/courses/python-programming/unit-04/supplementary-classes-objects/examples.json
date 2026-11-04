@@ -1,0 +1,38 @@
+[
+  {
+    "id": "ex-01-student-management",
+    "title": "Student Management Class",
+    "description": "Create multiple student objects and inspect their independent instance attributes and methods.",
+    "code": "class Student:\n    def __init__(self, name, roll_no, marks):\n        self.name = name\n        self.roll_no = roll_no\n        self.marks = marks\n\n    def display_details(self):\n        print(f\"Student Name: {self.name}\")\n        print(f\"Roll Number:  {self.roll_no}\")\n        print(f\"Marks:        {self.marks}\")\n\n# Instantiate two distinct student objects\ns1 = Student(\"Arun\", 101, 85)\ns2 = Student(\"Priya\", 102, 92)\n\ns1.display_details()\nprint(\"------------------\")\ns2.display_details()\n"
+  },
+  {
+    "id": "ex-02-bank-account",
+    "title": "Bank Account with Encapsulated Balance",
+    "description": "Simulate deposits, withdrawals, and balance protection with conditional logic.",
+    "code": "class BankAccount:\n    def __init__(self, account_holder, balance=0):\n        self.account_holder = account_holder\n        self.balance = balance\n\n    def deposit(self, amount):\n        self.balance += amount\n        print(f\"Deposited: ₹{amount}\")\n\n    def withdraw(self, amount):\n        if amount <= self.balance:\n            self.balance -= amount\n            print(f\"Withdrew:  ₹{amount}\")\n        else:\n            print(\"Declined: Insufficient balance!\")\n\n    def display_balance(self):\n        print(f\"Holder:  {self.account_holder}\")\n        print(f\"Balance: ₹{self.balance}\")\n\nacc = BankAccount(\"Arun\", 5000)\nacc.display_balance()\nacc.deposit(2000)\nacc.withdraw(1500)\nacc.withdraw(8000)\nacc.display_balance()\n"
+  },
+  {
+    "id": "ex-03-car-acceleration",
+    "title": "Car Class & State Modification",
+    "description": "Track vehicle speed mutations through successive accelerate() calls.",
+    "code": "class Car:\n    def __init__(self, brand, colour):\n        self.brand = brand\n        self.colour = colour\n        self.speed = 0\n\n    def start(self):\n        print(f\"{self.brand} engine started.\")\n\n    def accelerate(self, increase):\n        self.speed += increase\n        print(f\"Accelerated by {increase} km/h -> Speed: {self.speed} km/h\")\n\n    def display(self):\n        print(f\"Car: {self.brand} ({self.colour}) - {self.speed} km/h\")\n\ncar1 = Car(\"Toyota\", \"White\")\ncar1.start()\ncar1.accelerate(20)\ncar1.accelerate(30)\ncar1.display()\n"
+  },
+  {
+    "id": "ex-04-rectangle-calc",
+    "title": "Rectangle Geometry Calculator",
+    "description": "Calculate area and perimeter using mathematical formulas in class methods.",
+    "code": "class Rectangle:\n    def __init__(self, length, breadth):\n        self.length = length\n        self.breadth = breadth\n\n    def area(self):\n        return self.length * self.breadth\n\n    def perimeter(self):\n        return 2 * (self.length + self.breadth)\n\nrect = Rectangle(10, 5)\nprint(f\"Length: {rect.length}, Breadth: {rect.breadth}\")\nprint(f\"Area:      {rect.area()}\")\nprint(f\"Perimeter: {rect.perimeter()}\")\n"
+  },
+  {
+    "id": "ex-05-class-vs-instance",
+    "title": "Class Attributes vs Instance Attributes",
+    "description": "Observe how class attributes are shared globally while instance attributes remain private to each object.",
+    "code": "class Student:\n    college = \"ABC College\"  # Shared Class Attribute\n\n    def __init__(self, name):\n        self.name = name     # Unique Instance Attribute\n\ns1 = Student(\"Arun\")\ns2 = Student(\"Priya\")\n\nprint(f\"s1: {s1.name} attends {s1.college}\")\nprint(f\"s2: {s2.name} attends {s2.college}\")\nprint(f\"Direct Class Access: {Student.college}\")\n"
+  },
+  {
+    "id": "ex-06-exam-master-program",
+    "title": "The One Complete Program for Exams",
+    "description": "Compact reference program demonstrating class, constructor, self, attributes, multiple objects, and method calls.",
+    "code": "class Student:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n\n    def display(self):\n        print(f\"Name: {self.name}, Age: {self.age}\")\n\ns1 = Student(\"Arun\", 20)\ns2 = Student(\"Priya\", 19)\n\ns1.display()\ns2.display()\n"
+  }
+]
