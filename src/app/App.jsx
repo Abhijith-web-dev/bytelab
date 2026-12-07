@@ -11,6 +11,7 @@ import { authCookieManager } from '../services/storage/cookies.js';
 // Lazy loaded auxiliary overlays to keep initial bundle lightweight and render ultra-fast
 const CommandPalette = lazy(() => import('../components/search/CommandPalette.jsx').then(m => ({ default: m.CommandPalette })));
 const AuthEngagementModal = lazy(() => import('../components/auth/AuthEngagementModal.jsx').then(m => ({ default: m.AuthEngagementModal })));
+const QrEntryNotification = lazy(() => import('../components/notifications/QrEntryNotification.jsx').then(m => ({ default: m.QrEntryNotification })));
 
 export function App() {
   const { user, initAuth } = useAuthStore();
@@ -64,6 +65,11 @@ export function App() {
       {/* Persistent Auth Session & Engagement Modal */}
       <Suspense fallback={null}>
         <AuthEngagementModal />
+      </Suspense>
+
+      {/* Site-wide Entry Notification for Lifetime Project QR Generator */}
+      <Suspense fallback={null}>
+        <QrEntryNotification />
       </Suspense>
 
       {/* Sonner Toast Notifications */}

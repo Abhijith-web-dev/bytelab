@@ -21,7 +21,8 @@ import {
   Newspaper,
   ExternalLink,
   ShieldCheck,
-  GraduationCap
+  GraduationCap,
+  QrCode
 } from 'lucide-react';
 import { useAuthStore } from '../../stores/authStore.js';
 import { useProgressStore } from '../../stores/progressStore.js';
@@ -77,15 +78,15 @@ export function GlobalNav() {
             <span className="inline-flex items-center gap-1 bg-[#ff7759] text-white text-[10px] font-bold px-2 py-0.2 rounded-full font-mono">
               NEW
             </span>
-            <span className="text-[#93939f] hidden sm:inline">Engineering Curriculum: </span>
-            <span className="font-semibold text-white">46-Day Python Master Plan Active</span>
+            <span className="text-[#93939f] hidden sm:inline">Student Tool: </span>
+            <span className="font-semibold text-white">Lifetime Project &amp; GitHub QR Generator</span>
             <span className="mx-1 text-[#75758a] hidden md:inline">•</span>
-            <span className="text-[#93939f] hidden md:inline">Pyodide 3.11 WASM Runtime</span>
+            <span className="text-[#93939f] hidden md:inline">Direct static QR valid forever</span>
             <Link
-              to="/courses/python-programming"
+              to="/qr-generator"
               className="ml-2 underline decoration-[#75758a] hover:decoration-white transition-colors text-white font-medium inline-flex items-center gap-0.5"
             >
-              <span>Explore Syllabus</span>
+              <span>Create Project QR</span>
               <ChevronRight className="w-3 h-3" />
             </Link>
           </div>
@@ -316,6 +317,19 @@ export function GlobalNav() {
                 <Sparkles className="w-3.5 h-3.5 text-[#ff7759]" />
                 <span>Updates</span>
                 <span className="w-1.5 h-1.5 rounded-full bg-[#ff7759] animate-pulse" />
+              </Link>
+
+              {/* Direct Link 6: Lifetime Project QR Generator */}
+              <Link
+                to="/qr-generator"
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full font-medium transition-all ${
+                  location.pathname.startsWith('/qr-generator')
+                    ? 'bg-[#eeece7]/70 text-[#17171c] font-semibold'
+                    : 'hover:bg-[#eeece7]/40 text-[#525252] hover:text-[#17171c]'
+                }`}
+              >
+                <QrCode className="w-3.5 h-3.5 text-emerald-600" />
+                <span>Project QR</span>
               </Link>
             </nav>
           </div>
@@ -590,6 +604,21 @@ export function GlobalNav() {
                     <div className="flex items-center gap-1.5">
                       <span className="font-medium text-[#212121]">Platform Updates & Changelog</span>
                       <span className="text-[10px] font-mono bg-[#ff7759] text-white px-1.5 py-0.2 rounded-full font-semibold">v1.4</span>
+                    </div>
+                  </div>
+                  <ChevronRight className="w-4 h-4 text-[#93939f]" />
+                </Link>
+
+                <Link
+                  to="/qr-generator"
+                  onClick={closeMobileNav}
+                  className="p-3 rounded-[12px] hover:bg-[#fafafa] border border-[#d9d9dd]/60 flex items-center justify-between"
+                >
+                  <div className="flex items-center gap-3">
+                    <QrCode className="w-4 h-4 text-emerald-600" />
+                    <div className="flex items-center gap-1.5">
+                      <span className="font-medium text-[#212121]">Project &amp; GitHub QR Generator</span>
+                      <span className="text-[10px] font-mono bg-emerald-600 text-white px-1.5 py-0.2 rounded-full font-semibold">Lifelong</span>
                     </div>
                   </div>
                   <ChevronRight className="w-4 h-4 text-[#93939f]" />

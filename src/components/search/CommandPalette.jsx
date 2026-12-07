@@ -30,6 +30,14 @@ export function CommandPalette() {
         tags: ['updates', 'changelog', 'releases', 'new', 'version', 'features']
       },
       {
+        id: 'nav_qr_generator',
+        title: 'Project & GitHub QR Code Generator',
+        description: 'Generate lifetime-valid static QR codes for GitHub repositories and student project links.',
+        url: '/qr-generator',
+        type: 'Tool',
+        tags: ['qr', 'qrcode', 'github', 'repo', 'project', 'link', 'lifetime', 'share']
+      },
+      {
         id: 'nav_terms',
         title: 'Terms & Conditions of Service',
         description: 'Platform policies, client-side WASM execution privacy, and educational guidelines.',

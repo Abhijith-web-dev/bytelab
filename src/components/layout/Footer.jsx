@@ -14,7 +14,8 @@ import {
   ExternalLink,
   Award,
   ShieldCheck,
-  Zap
+  Zap,
+  QrCode
 } from 'lucide-react';
 
 export function Footer() {
@@ -219,6 +220,12 @@ export function Footer() {
                 <Link to="/docs" className="hover:text-white transition-colors flex items-center gap-1.5">
                   <BookOpen className="w-3.5 h-3.5 text-blue-400" />
                   <span>User Docs & How-To Guide</span>
+                </Link>
+              </li>
+              <li>
+                <Link to="/qr-generator" className="hover:text-white transition-colors flex items-center gap-1.5 text-emerald-300 font-medium">
+                  <QrCode className="w-3.5 h-3.5 text-emerald-400" />
+                  <span>Project QR Generator (Lifetime)</span>
                 </Link>
               </li>
               <li>

@@ -8,6 +8,7 @@ describe('New Public Pages & Router Configuration Audit', () => {
 
     const childPaths = mainRoute.children.map(c => c.path);
     expect(childPaths).toContain('updates');
+    expect(childPaths).toContain('qr-generator');
     expect(childPaths).toContain('docs');
     expect(childPaths).toContain('terms');
     expect(childPaths).toContain('terms-and-conditions');
@@ -29,5 +30,11 @@ describe('New Public Pages & Router Configuration Audit', () => {
     const mod = await import('../pages/Legal/TermsPage.jsx');
     expect(mod.TermsPage).toBeDefined();
     expect(typeof mod.TermsPage).toBe('function');
+  });
+
+  it('qr-generator page module exports QrGeneratorPage', async () => {
+    const mod = await import('../pages/QrGenerator/QrGeneratorPage.jsx');
+    expect(mod.QrGeneratorPage).toBeDefined();
+    expect(typeof mod.QrGeneratorPage).toBe('function');
   });
 });

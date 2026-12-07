@@ -19,6 +19,7 @@ const RegisterPage = lazy(() => import('../pages/Auth/RegisterPage.jsx').then(m 
 const BlogIndexPage = lazy(() => import('../pages/Blog/BlogIndexPage.jsx').then(m => ({ default: m.BlogIndexPage })));
 const BlogPostPage = lazy(() => import('../pages/Blog/BlogPostPage.jsx').then(m => ({ default: m.BlogPostPage })));
 const UpdatesPage = lazy(() => import('../pages/Updates/UpdatesPage.jsx').then(m => ({ default: m.UpdatesPage })));
+const QrGeneratorPage = lazy(() => import('../pages/QrGenerator/QrGeneratorPage.jsx').then(m => ({ default: m.QrGeneratorPage })));
 const DocsPage = lazy(() => import('../pages/Docs/DocsPage.jsx').then(m => ({ default: m.DocsPage })));
 const TermsPage = lazy(() => import('../pages/Legal/TermsPage.jsx').then(m => ({ default: m.TermsPage })));
 const NotFoundPage = lazy(() => import('../pages/Error/NotFoundPage.jsx').then(m => ({ default: m.NotFoundPage })));
@@ -52,6 +53,7 @@ export const router = createBrowserRouter(
         { path: 'blog', element: <Suspense fallback={<PageLoader />}><BlogIndexPage /></Suspense> },
         { path: 'blog/:slug', element: <Suspense fallback={<PageLoader />}><BlogPostPage /></Suspense> },
         { path: 'updates', element: <Suspense fallback={<PageLoader />}><UpdatesPage /></Suspense> },
+        { path: 'qr-generator', element: <Suspense fallback={<PageLoader />}><QrGeneratorPage /></Suspense> },
         { path: 'docs', element: <Suspense fallback={<PageLoader />}><DocsPage /></Suspense> },
         { path: 'terms', element: <Suspense fallback={<PageLoader />}><TermsPage /></Suspense> },
         { path: 'terms-and-conditions', element: <Navigate to="/terms" replace /> },

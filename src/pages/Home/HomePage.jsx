@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { 
   Play, ArrowRight, CheckCircle2, ShieldCheck, Award, Flame, BookOpen, 
   Terminal, Sparkles, Layers, Cpu, Code2, Globe, Database, Compass, Check,
-  RotateCcw, Loader2, ExternalLink
+  RotateCcw, Loader2, ExternalLink, QrCode
 } from 'lucide-react';
 import { Button } from '../../components/ui/Button.jsx';
 import { Badge } from '../../components/ui/Badge.jsx';
@@ -805,6 +805,33 @@ Borrow checker verified: 0 data races`
                 Timed diagnostic assessments mapped directly to Bloom's taxonomy and university benchmarks.
               </p>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 6.5: Lifetime Student Project & GitHub QR Generator Spotlight */}
+      <section className="w-full bg-white py-14 px-4 md:px-8 border-b border-[#e5e5e5]">
+        <div className="max-w-[1100px] mx-auto rounded-[20px] bg-[#17171c] text-white p-7 sm:p-10 border border-[#2e2e38] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+          <div className="space-y-3 max-w-xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[11.5px] font-mono uppercase tracking-wider font-semibold">
+              <QrCode className="w-3.5 h-3.5" />
+              <span>Student Project Tool • Valid Lifelong</span>
+            </div>
+            <h2 className="text-[24px] sm:text-[30px] font-semibold tracking-tight leading-tight">
+              Generate a Lifetime-Valid QR Code for Your GitHub Repo
+            </h2>
+            <p className="text-[14px] text-[#a1a1aa] leading-relaxed">
+              Submitting a college project, hackathon demo, or lab record? Create a direct static QR code for any GitHub repository or project link. Zero redirects, zero expiration, and $0 forever.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <Link to="/qr-generator">
+              <Button variant="primary" size="lg" className="bg-white text-[#17171c] hover:bg-[#e5e5e5]">
+                <QrCode className="w-4 h-4" />
+                <span>Open QR Generator</span>
+                <ArrowRight className="w-4 h-4" />
+              </Button>
+            </Link>
           </div>
         </div>
       </section>

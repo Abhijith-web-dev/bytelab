@@ -13,6 +13,7 @@ const staticRoutes = [
   '/tests',
   '/leaderboard',
   '/updates',
+  '/qr-generator',
   '/docs',
   '/terms',
   '/blog',
@@ -107,6 +108,7 @@ Allow: /blog/
 Allow: /practice
 Allow: /tests
 Allow: /leaderboard
+Allow: /qr-generator
 
 # Exclude private and user-authenticated routes
 Disallow: /login
