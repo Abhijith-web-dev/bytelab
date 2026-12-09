@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" class="h-full bg-white antialiased">
+<html lang="en" class="h-full bg-[#eeefe9] antialiased">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ByteLab – Python 3.11 Lab for Saveetha (19AI301/CS3301)</title>
     <meta name="description" content="Interactive Python 3.11 WASM lab for Saveetha Engineering College (19AI301 / CS3301) with in-browser Pyodide, 5-unit tutorials, and instant diagnostics." />
     <meta name="author" content="Abhijith S" />
-    <meta name="theme-color" content="#17171c" />
+    <meta name="theme-color" content="#eeefe9" />
     <link rel="manifest" href="/manifest.json" />
     <link rel="canonical" href="https://bytelab-lms.sparklabinfo1.workers.dev/" />
 
@@ -67,28 +67,28 @@
     <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
     <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
     <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'" />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600&display=swap" media="print" onload="this.media='all'" />
     <noscript>
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" />
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600&display=swap" />
     </noscript>
 
     <!-- Inline Ultra-Lightweight Critical CSS Shell (renders in <50ms on 100kbps 2G connections) -->
     <style>
       :root {
-        --app-bg: #ffffff;
-        --app-text: #17171c;
+        --app-bg: #eeefe9;
+        --app-text: #23251d;
       }
       body {
         margin: 0;
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
         background-color: var(--app-bg);
         color: var(--app-text);
         -webkit-font-smoothing: antialiased;
       }
       .initial-shell-header {
-        background: #fafafc;
-        border-bottom: 1px solid #e5e5e7;
+        background: #fcfcfa;
+        border-bottom: 1px solid #bfc1b7;
         padding: 10px 16px;
         display: flex;
         flex-wrap: wrap;
@@ -102,7 +102,7 @@
         gap: 8px;
         font-weight: 700;
         font-size: 15px;
-        color: #17171c;
+        color: #23251d;
         text-decoration: none;
       }
       .initial-shell-nav {
@@ -112,7 +112,7 @@
         font-size: 13px;
       }
       .initial-shell-nav a {
-        color: #17171c;
+        color: #23251d;
         text-decoration: none;
         font-weight: 500;
       }
@@ -128,12 +128,12 @@
         font-size: 28px;
         line-height: 1.2;
         margin: 0 0 12px;
-        color: #000000;
+        color: #23251d;
       }
       .initial-shell-lead {
         font-size: 16px;
         line-height: 1.6;
-        color: #383838;
+        color: #4d4f46;
         margin: 0 0 24px;
       }
       .initial-shell-units {
@@ -145,39 +145,39 @@
         margin: 0;
       }
       .initial-shell-unit {
-        border: 1px solid #e5e7eb;
-        border-radius: 12px;
+        border: 1px solid #bfc1b7;
+        border-radius: 6px;
         padding: 16px;
-        background: #fafafa;
+        background: #ffffff;
       }
       .initial-shell-unit h2 {
         font-size: 15px;
         margin: 0 0 6px;
       }
       .initial-shell-unit a {
-        color: #17171c;
+        color: #23251d;
         text-decoration: none;
       }
       .initial-shell-unit p {
         font-size: 13px;
         line-height: 1.5;
-        color: #525252;
+        color: #4d4f46;
         margin: 0;
       }
       .initial-noscript {
         margin-top: 24px;
         padding: 14px 16px;
-        border-radius: 10px;
-        background: #fff7ed;
-        border: 1px solid #fed7aa;
-        color: #431407;
+        border-radius: 6px;
+        background: #fcfcfa;
+        border: 1px solid #bfc1b7;
+        color: #23251d;
         font-size: 14px;
       }
     </style>
 
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff7759' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'></polygon><polyline points='2 17 12 22 22 17'></polyline><polyline points='2 12 12 17 22 12'></polyline></svg>" />
   </head>
-  <body class="min-h-full bg-white text-[#17171c] font-sans selection:bg-[#ff7759]/20 selection:text-[#17171c]">
+  <body class="min-h-full bg-[#eeefe9] text-[#4d4f46] font-sans selection:bg-[#f7a501]/25 selection:text-[#23251d]">
     <div id="root" class="min-h-full flex flex-col">
       <!-- Semantic crawlable fallback shell (replaced as soon as React mounts) -->
       <header class="initial-shell-header">

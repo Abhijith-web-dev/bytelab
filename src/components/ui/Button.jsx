@@ -13,7 +13,7 @@ export function Button({
   icon: Icon,
   ...props
 }) {
-  const baseStyles = 'inline-flex items-center justify-center select-none font-medium transition-all duration-150 btn-press cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1863dc]/40 disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none rounded-full';
+  const baseStyles = 'inline-flex items-center justify-center select-none font-medium transition-colors duration-150 btn-press cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2c84e0] disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none rounded-[6px]';
 
   const sizeStyles = {
     sm: 'text-[13px] px-3.5 py-1.5 gap-1.5 min-h-[32px]',
@@ -22,20 +22,13 @@ export function Button({
   };
 
   const variantStyles = {
-    // Universal Near-Black Pill (DESIGN.md button-primary)
-    primary: 'bg-[#17171c] hover:bg-[#000000] active:bg-[#000000] text-white shadow-xs',
-    // Secondary Outlined Pill on Light Canvas
-    secondary: 'bg-white hover:bg-[#fafafa] text-[#212121] border border-[#d9d9dd] hover:border-[#17171c] active:bg-[#eeece7]',
-    // Outlined Pill with Dark Stroke (DESIGN.md button-pill-outline)
-    'pill-outline': 'bg-transparent hover:bg-[#17171c] text-[#17171c] hover:text-white border border-[#17171c]',
-    // White Pill on Dark Canvas (DESIGN.md pill-on-dark)
-    'pill-on-dark': 'bg-white hover:bg-[#eeece7] text-[#17171c] font-medium active:bg-[#d9d9dd] shadow-xs',
-    // Coral Pill (DESIGN.md coral taxonomy CTA)
-    coral: 'bg-[#ff7759] hover:bg-[#f06748] text-white font-medium shadow-xs',
-    // Ghost Minimal Button
-    ghost: 'bg-transparent hover:bg-black/5 text-[#212121] border-0',
-    // Danger Action Button
-    danger: 'bg-[#b30000] hover:bg-[#990000] text-white shadow-xs'
+    primary: 'bg-[#f7a501] hover:bg-[#e59801] active:bg-[#dd9001] text-[#23251d] font-bold',
+    secondary: 'bg-[#e5e7e0] hover:bg-[#dcdfd2] text-[#23251d] border border-[#bfc1b7] font-bold',
+    'pill-outline': 'bg-transparent text-[#23251d] border border-[#23251d] hover:bg-[#e5e7e0]',
+    'pill-on-dark': 'bg-[#f7a501] hover:bg-[#e59801] active:bg-[#dd9001] text-[#23251d] font-bold',
+    coral: 'bg-[#f7a501] hover:bg-[#e59801] active:bg-[#dd9001] text-[#23251d] font-bold',
+    ghost: 'bg-transparent text-[#23251d] hover:bg-[#e5e7e0]/60 border-0',
+    danger: 'bg-[#cd4239] hover:bg-[#b8372f] text-white font-bold'
   };
 
   return (
