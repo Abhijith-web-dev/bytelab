@@ -45,8 +45,8 @@ export function App() {
   const isPracticeOrTest = location.pathname.startsWith('/practice') || location.pathname.startsWith('/tests');
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#1d1d1f] font-sans antialiased">
-      {/* 44px Persistent Apple Top Nav */}
+    <div className="min-h-screen flex flex-col bg-[#eeefe9] text-[#4d4f46] font-sans antialiased">
+      {/* 64px Persistent Top Nav */}
       {!isFocusMode && <GlobalNav />}
 
       {/* Main Routed Page Content with Landmark */}
