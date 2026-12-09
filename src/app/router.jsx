@@ -22,6 +22,7 @@ const UpdatesPage = lazy(() => import('../pages/Updates/UpdatesPage.jsx').then(m
 const QrGeneratorPage = lazy(() => import('../pages/QrGenerator/QrGeneratorPage.jsx').then(m => ({ default: m.QrGeneratorPage })));
 const DocsPage = lazy(() => import('../pages/Docs/DocsPage.jsx').then(m => ({ default: m.DocsPage })));
 const TermsPage = lazy(() => import('../pages/Legal/TermsPage.jsx').then(m => ({ default: m.TermsPage })));
+const PrivacyPage = lazy(() => import('../pages/Legal/PrivacyPage.jsx').then(m => ({ default: m.PrivacyPage })));
 const NotFoundPage = lazy(() => import('../pages/Error/NotFoundPage.jsx').then(m => ({ default: m.NotFoundPage })));
 
 // Generic Loading Fallback for Suspense
@@ -57,6 +58,7 @@ export const router = createBrowserRouter(
         { path: 'docs', element: <Suspense fallback={<PageLoader />}><DocsPage /></Suspense> },
         { path: 'terms', element: <Suspense fallback={<PageLoader />}><TermsPage /></Suspense> },
         { path: 'terms-and-conditions', element: <Navigate to="/terms" replace /> },
+        { path: 'privacy', element: <Suspense fallback={<PageLoader />}><PrivacyPage /></Suspense> },
         { path: 'login', element: <Suspense fallback={<PageLoader />}><LoginPage /></Suspense> },
         { path: 'register', element: <Suspense fallback={<PageLoader />}><RegisterPage /></Suspense> },
         { path: '*', element: <Suspense fallback={<PageLoader />}><NotFoundPage /></Suspense> }
