@@ -93,6 +93,32 @@ export function CodePlayground({
   // Gutter Breakpoints State
   const [breakpoints, setBreakpoints] = useState(() => new Set());
 
+  // Pyodide 3.11 Initialization Status
+  const [isPyodideLoading, setIsPyodideLoading] = useState(
+    () => language === 'python' && !pythonRuntime.isWorkerReady
+  );
+
+  useEffect(() => {
+    if (language !== 'python' || pythonRuntime.isWorkerReady) {
+      setIsPyodideLoading(false);
+      return;
+    }
+
+    let cancelled = false;
+    setIsPyodideLoading(true);
+    pythonRuntime.init()
+      .then(() => {
+        if (!cancelled) setIsPyodideLoading(false);
+      })
+      .catch(() => {
+        if (!cancelled) setIsPyodideLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [language]);
+
   // Step AI Insight State
   const [stepInsight, setStepInsight] = useState(null);
   const [stepInsightLoading, setStepInsightLoading] = useState(false);
@@ -1080,12 +1106,20 @@ export function CodePlayground({
         </div>
       );
     }
+    if (isPyodideLoading) {
+      return (
+        <div className="flex items-center gap-1.5 text-amber-700 text-[12px] font-medium animate-pulse" role="status">
+          <Clock className="w-3.5 h-3.5" />
+          <span>Loading Python 3.11...</span>
+        </div>
+      );
+    }
     switch (executionState) {
       case 'RUNNING':
         return (
           <div className="flex items-center gap-1.5 text-blue-600 text-[12px] font-medium animate-pulse">
             <Clock className="w-3.5 h-3.5" />
-            <span>Running in WebAssembly...</span>
+            <span>{!pythonRuntime.isWorkerReady && language === 'python' ? 'Loading Python 3.11...' : 'Running in WebAssembly...'}</span>
           </div>
         );
       case 'PASSED':
@@ -1303,6 +1337,9 @@ export function CodePlayground({
             lineNumbersMinChars: 3
           }}
         />
+        <div className="px-3 py-1 bg-[#fafafa] border-t border-[#f0f0f0] flex items-center justify-between text-[11px] text-[#737373]">
+          <span>Press Esc then Tab to leave editor</span>
+        </div>
       </div>
 
       {/* Time-Travel Debugger Scrubber Bar */}
@@ -1675,7 +1712,10 @@ export function CodePlayground({
       </div>
 
       {/* Output Content Area */}
-      <div className="p-4 bg-[#fafafa] min-h-[150px] max-h-[300px] overflow-y-auto font-mono text-[13px]">
+      <div
+        aria-live="polite"
+        className="p-4 bg-[#fafafa] min-h-[150px] max-h-[300px] overflow-y-auto font-mono text-[13px]"
+      >
         {/* TAB 1: Terminal Output & Traceback */}
         {activeTab === 'output' && (
           <div className="space-y-3 font-sans">

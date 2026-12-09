@@ -12,11 +12,12 @@ import { useProgressStore } from '../../stores/progressStore.js';
 import { getCourse, getLanguages } from '../../content/loader/index.js';
 import { pythonRuntime } from '../../runtimes/python/pythonRuntime.js';
 import { useSEO } from '../../hooks/useSEO.js';
+import { ContinueLearningCard } from '../../components/home/ContinueLearningCard.jsx';
 
 export function HomePage() {
   useSEO({
-    title: 'ByteLab Core | Autonomous Computer Science & Multi-Language Lab',
-    description: 'Master computer science and systems programming from first principles. In-browser WebAssembly execution, structured academic notes, and memory modeling across Python, C/C++, TypeScript, and Rust.'
+    title: 'ByteLab | Python 3.11 Lab for Saveetha (19AI301 / CS3301)',
+    description: 'Master Python Programming (19AI301 / CS3301) for Saveetha Engineering College. In-browser Pyodide WASM execution, structured lectures, and spaced-retrieval review.'
   });
 
   const { isAuthenticated, user } = useAuthStore();
@@ -254,6 +255,9 @@ Borrow checker verified: 0 data races`
           </div>
         </div>
       </section>
+
+      {/* SECTION 1.5: Continue Learning & Daily Spaced-Retrieval Review */}
+      <ContinueLearningCard />
 
       {/* SECTION 2: Multi-Language Interactive Console (DESIGN.md agent-console-card) */}
       <section className="w-full bg-[#17171c] text-white py-16 sm:py-20 px-4 md:px-8 border-b border-black select-none">
