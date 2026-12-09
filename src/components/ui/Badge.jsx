@@ -11,18 +11,18 @@ export function Badge({
   const baseStyles = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-[12px] font-medium tracking-tight border select-none transition-colors';
 
   const variantStyles = {
-    default: 'bg-[#fafafa] text-[#525252] border-[#e5e7eb]',
-    co: 'bg-[#17171c] text-white border-[#17171c] font-semibold',
-    coral: 'bg-[#ff7759]/10 text-[#ff7759] border-[#ff7759]/30 font-medium',
-    stone: 'bg-[#eeece7] text-[#212121] border-[#d9d9dd]',
-    enterprise: 'bg-[#003c33] text-white border-[#003c33]',
-    navy: 'bg-[#071829] text-white border-[#071829]',
-    beginner: 'bg-emerald-50 text-emerald-800 border-emerald-200',
-    intermediate: 'bg-blue-50 text-blue-800 border-blue-200',
-    advanced: 'bg-purple-50 text-purple-800 border-purple-200',
-    success: 'bg-emerald-50 text-emerald-800 border-emerald-200',
-    warning: 'bg-amber-50 text-amber-800 border-amber-200',
-    dark: 'bg-[#17171c] text-white border-white/20'
+    default: 'bg-[#fcfcfa] text-[#4d4f46] border-[#bfc1b7]',
+    co: 'bg-[#23251d] text-white border-[#23251d] font-semibold',
+    coral: 'bg-[#dceaf6] text-[#1d4ed8] border-[#2c84e0]/30 font-medium',
+    stone: 'bg-[#e5e7e0] text-[#23251d] border-[#bfc1b7]',
+    enterprise: 'bg-[#23251d] text-white border-[#23251d]',
+    navy: 'bg-[#23251d] text-white border-[#23251d]',
+    beginner: 'bg-[#d9eddf] text-[#2c8c66] border-[#2c8c66]/30',
+    intermediate: 'bg-[#dceaf6] text-[#1d4ed8] border-[#2c84e0]/30',
+    advanced: 'bg-[#e7d8ee] text-[#7c44a6] border-[#7c44a6]/30',
+    success: 'bg-[#d9eddf] text-[#2c8c66] border-[#2c8c66]/30',
+    warning: 'bg-[#f7d6d3] text-[#cd4239] border-[#cd4239]/30',
+    dark: 'bg-[#23251d] text-white border-[#33342d]'
   };
 
   return (

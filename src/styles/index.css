@@ -1,56 +1,54 @@
 @import "tailwindcss";
 
 @theme {
-  /* Brand & Accent (from agent/DESIGN.md) */
-  --color-cohere-black: #000000;
-  --color-near-black: #17171c;
-  --color-enterprise-green: #003c33;
-  --color-dark-navy: #071829;
-  --color-action-blue: #1863dc;
-  --color-coral: #ff7759;
-  --color-soft-coral: #ffad9b;
-
-  /* Surface & Background (from agent/DESIGN.md) */
-  --color-canvas: #ffffff;
-  --color-soft-stone: #eeece7;
-  --color-pale-green: #edfce9;
-  --color-pale-blue: #f1f5ff;
-  --color-card-border: #f2f2f2;
-  --color-border-light: #e5e7eb;
-
-  /* Text & Rules (from agent/DESIGN.md) */
-  --color-ink: #212121;
-  --color-muted-slate: #93939f;
-  --color-slate: #75758a;
-  --color-hairline: #d9d9dd;
-
-  /* Semantic */
-  --color-focus-blue: #4c6ee6;
-  --color-form-focus-violet: #9b60aa;
-  --color-error-red: #b30000;
-
-  /* Additional backward-compatible aliases */
-  --color-primary: #17171c;
-  --color-surface-soft: #fafafa;
-  --color-surface-dark: #17171c;
-  --color-charcoal: #525252;
-  --color-body: #737373;
-  --color-mute: #a3a3a3;
+  /* Engineering Sketchbook Surfaces & Borders */
+  --color-canvas: #eeefe9;
+  --color-surface-soft: #e5e7e0;
+  --color-surface-card: #ffffff;
+  --color-surface-doc: #fcfcfa;
+  --color-surface-dark: #23251d;
+  --color-hairline: #bfc1b7;
+  --color-hairline-soft: #dcdfd2;
   --color-on-dark: #ffffff;
-  --color-on-dark-mute: rgba(255, 255, 255, 0.7);
+
+  /* Primary Amber Accent */
+  --color-primary: #f7a501;
+  --color-primary-pressed: #dd9001;
+  --color-primary-active: #b17816;
+  --color-on-primary: #23251d;
+
+  /* Ink & Neutrals */
+  --color-ink: #23251d;
+  --color-body: #4d4f46;
+  --color-charcoal: #33342d;
+  --color-mute: #6c6e63;
+  --color-ash: #9b9c92;
+  --color-stone: #b6b7af;
+
+  /* Links & Semantic Accents */
+  --color-link-blue: #1d4ed8;
+  --color-link-teal: #1078a3;
+  --color-accent-blue: #2c84e0;
+  --color-accent-blue-soft: #dceaf6;
+  --color-accent-red: #cd4239;
+  --color-accent-red-soft: #f7d6d3;
+  --color-accent-green: #2c8c66;
+  --color-accent-green-soft: #d9eddf;
+  --color-accent-purple: #7c44a6;
+  --color-accent-purple-soft: #e7d8ee;
 
   /* Typography */
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Space Grotesk", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", "SF Mono", "CohereMono", Menlo, Consolas, monospace;
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-display: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-mono: "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* Radius Scale (from agent/DESIGN.md) */
+  /* Radius Scale */
   --radius-xs: 4px;
-  --radius-sm: 8px;
-  --radius-md: 16px;
-  --radius-lg: 22px;
-  --radius-xl: 30px;
-  --radius-pill: 32px;
+  --radius-sm: 6px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --radius-pill: 9999px;
   --radius-full: 9999px;
 }
 
@@ -60,34 +58,34 @@
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    background-color: #ffffff;
-    color: #212121;
+    background-color: #eeefe9;
+    color: #4d4f46;
   }
 
   body {
     font-size: 16px;
     line-height: 1.5;
-    color: #212121;
-    background-color: #ffffff;
+    color: #4d4f46;
+    background-color: #eeefe9;
     font-family: var(--font-sans);
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
-    color: #000000;
-    font-weight: 500;
+    color: #23251d;
+    font-weight: 700;
     letter-spacing: -0.025em;
   }
 
-  /* Accessible keyboard focus indicator (>=3:1 contrast) */
+  /* Accessible keyboard focus indicator */
   :focus-visible {
-    outline: 2px solid #17171c;
+    outline: 2px solid #2c84e0;
     outline-offset: 2px;
   }
 
-  .bg-\[\#17171c\] :focus-visible,
+  .bg-\[\#23251d\] :focus-visible,
   [data-theme="dark"] :focus-visible {
-    outline-color: #ff7759;
+    outline-color: #f7a501;
   }
 }
 
@@ -97,19 +95,19 @@
   left: -9999px;
   top: 0;
   z-index: 100;
-  background-color: #17171c;
+  background-color: #23251d;
   color: #ffffff;
   padding: 0.625rem 1rem;
   font-size: 0.875rem;
   font-weight: 600;
-  border-radius: 0 0 8px 0;
+  border-radius: 0 0 6px 0;
   text-decoration: none;
 }
 .skip-link:focus,
 .skip-link:focus-visible {
   left: 0;
   top: 0;
-  outline: 2px solid #ff7759;
+  outline: 2px solid #2c84e0;
   outline-offset: 2px;
 }
 
@@ -130,11 +128,11 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #d9d9dd;
+  background: #bfc1b7;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #93939f;
+  background: #6c6e63;
 }
 
 /* Editorial Typography Helpers */
@@ -143,8 +141,8 @@
   font-size: clamp(40px, 6vw, 76px);
   line-height: 1.02;
   letter-spacing: -0.035em;
-  font-weight: 500;
-  color: #000000;
+  font-weight: 700;
+  color: #23251d;
 }
 
 .display-section {
@@ -152,7 +150,7 @@
   font-size: clamp(28px, 4vw, 48px);
   line-height: 1.1;
   letter-spacing: -0.025em;
-  font-weight: 500;
+  font-weight: 700;
 }
 
 .mono-label {
@@ -163,58 +161,58 @@
   letter-spacing: 0.18em;
 }
 
-/* Chips and Pills (DESIGN.md blog-filter-chip & button-pill-outline) */
+/* Chips and Pills */
 .chip-pill {
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
   padding: 0.375rem 0.875rem;
-  border-radius: 9999px;
+  border-radius: 6px;
   font-size: 12px;
   font-weight: 500;
-  border: 1px solid #d9d9dd;
+  border: 1px solid #bfc1b7;
   background-color: transparent;
-  color: #212121;
+  color: #23251d;
   transition: all 0.15s ease;
 }
 .chip-pill:hover {
-  border-color: #17171c;
-  background-color: #fafafa;
+  border-color: #23251d;
+  background-color: #e5e7e0;
 }
 .chip-pill-active {
-  background-color: #17171c;
+  background-color: #23251d;
   color: #ffffff;
-  border-color: #17171c;
+  border-color: #23251d;
 }
 
 .chip-coral {
-  border: 1px solid #ff7759;
-  color: #ff7759;
+  border: 1px solid #f7a501;
+  color: #23251d;
   background-color: transparent;
 }
 .chip-coral:hover {
-  background-color: #ff7759/10;
+  background-color: rgba(247, 165, 1, 0.12);
 }
 .chip-coral-active {
-  background-color: #ff7759;
-  border-color: #ff7759;
-  color: #ffffff;
+  background-color: #f7a501;
+  border-color: #f7a501;
+  color: #23251d;
 }
 
 /* Surfaces & Containers */
 .card-border {
-  border: 1px solid #e5e7eb;
+  border: 1px solid #bfc1b7;
 }
 .card-soft-stone {
-  background-color: #eeece7;
-  border: 1px solid #e2ded8;
+  background-color: #e5e7e0;
+  border: 1px solid #bfc1b7;
 }
 
-/* Markdown prose rendering (clean editorial layout) */
+/* Markdown prose rendering (Engineering Sketchbook layout) */
 .prose-bytelab {
   font-size: 16px;
   line-height: 1.65;
-  color: #212121;
+  color: #4d4f46;
 }
 @media (min-width: 640px) {
   .prose-bytelab {
@@ -225,16 +223,16 @@
 .prose-bytelab p {
   margin-top: 1rem;
   margin-bottom: 1.25rem;
-  color: #383838;
+  color: #4d4f46;
 }
 .prose-bytelab h1 {
   font-size: 2.25rem;
   line-height: 1.15;
   margin-top: 2rem;
   margin-bottom: 1rem;
-  color: #000000;
+  color: #23251d;
   letter-spacing: -0.025em;
-  font-weight: 500;
+  font-weight: 700;
 }
 .prose-bytelab h2 {
   font-size: 1.5rem;
@@ -242,18 +240,18 @@
   margin-top: 2.25rem;
   margin-bottom: 0.75rem;
   padding-bottom: 0.5rem;
-  border-bottom: 1px solid #d9d9dd;
-  color: #000000;
+  border-bottom: 1px solid #bfc1b7;
+  color: #23251d;
   letter-spacing: -0.02em;
-  font-weight: 500;
+  font-weight: 700;
 }
 .prose-bytelab h3 {
   font-size: 1.25rem;
   line-height: 1.35;
   margin-top: 1.75rem;
   margin-bottom: 0.5rem;
-  color: #17171c;
-  font-weight: 500;
+  color: #23251d;
+  font-weight: 700;
 }
 .prose-bytelab ul, .prose-bytelab ol {
   margin-top: 1rem;
@@ -262,28 +260,28 @@
 }
 .prose-bytelab li {
   margin-bottom: 0.375rem;
-  color: #383838;
+  color: #4d4f46;
 }
 .prose-bytelab strong {
-  color: #000000;
+  color: #23251d;
   font-weight: 600;
 }
 .prose-bytelab a {
-  color: #1863dc;
+  color: #1d4ed8;
   text-decoration: underline;
   text-underline-offset: 2px;
 }
 .prose-bytelab a:hover {
-  color: #0d47a1;
+  color: #1078a3;
 }
 .prose-bytelab code:not(pre code) {
   font-family: var(--font-mono);
   font-size: 0.875em;
   padding: 0.15em 0.4em;
   border-radius: 4px;
-  background-color: #fafafa;
-  border: 1px solid #e5e7eb;
-  color: #17171c;
+  background-color: #fcfcfa;
+  border: 1px solid #dcdfd2;
+  color: #23251d;
 }
 .prose-bytelab table {
   width: 100%;
@@ -292,20 +290,20 @@
   font-size: 14px;
 }
 .prose-bytelab th, .prose-bytelab td {
-  border: 1px solid #d9d9dd;
+  border: 1px solid #bfc1b7;
   padding: 10px 14px;
   text-align: left;
 }
 .prose-bytelab th {
-  background-color: #fafafa;
-  color: #000000;
+  background-color: #e5e7e0;
+  color: #23251d;
   font-weight: 600;
 }
 .prose-bytelab blockquote {
-  border-left: 3px solid #17171c;
+  border-left: 3px solid #f7a501;
   padding-left: 1rem;
   margin: 1.5rem 0;
-  color: #525252;
+  color: #4d4f46;
   font-style: italic;
 }
 
@@ -313,9 +311,9 @@
   max-width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
-  background-color: #17171c;
-  color: #f3f4f6;
-  border-radius: 10px;
+  background-color: #23251d;
+  color: #fcfcfa;
+  border-radius: 6px;
   padding: 1rem;
   margin: 1.25rem 0;
   font-family: var(--font-mono);
