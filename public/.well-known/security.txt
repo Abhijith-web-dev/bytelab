@@ -1,0 +1,4 @@
+Contact: mailto:security@bytelab.edu.in
+Expires: 2027-12-09T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://bytelab-lms.sparklabinfo1.workers.dev/.well-known/security.txt

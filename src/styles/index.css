@@ -78,6 +78,39 @@
     font-weight: 500;
     letter-spacing: -0.025em;
   }
+
+  /* Accessible keyboard focus indicator (>=3:1 contrast) */
+  :focus-visible {
+    outline: 2px solid #17171c;
+    outline-offset: 2px;
+  }
+
+  .bg-\[\#17171c\] :focus-visible,
+  [data-theme="dark"] :focus-visible {
+    outline-color: #ff7759;
+  }
+}
+
+/* Skip to main content link for keyboard and screen-reader users */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background-color: #17171c;
+  color: #ffffff;
+  padding: 0.625rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: 0 0 8px 0;
+  text-decoration: none;
+}
+.skip-link:focus,
+.skip-link:focus-visible {
+  left: 0;
+  top: 0;
+  outline: 2px solid #ff7759;
+  outline-offset: 2px;
 }
 
 /* Button & interactive press physics */
