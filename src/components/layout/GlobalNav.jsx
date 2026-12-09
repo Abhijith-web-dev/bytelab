@@ -1,98 +1,195 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
   Search,
   Code2,
   Menu,
   X,
-  User,
-  LogOut,
-  Award,
-  Flame,
-  BookOpen,
-  ChevronRight,
+  Bell,
   ChevronDown,
-  Sparkles,
-  Layers,
-  Terminal,
-  FileCheck,
-  Trophy,
+  LogOut,
+  User,
   BarChart3,
-  Newspaper,
-  ExternalLink,
-  ShieldCheck,
-  GraduationCap,
-  QrCode
+  Award,
+  Settings
 } from 'lucide-react';
 import { useAuthStore } from '../../stores/authStore.js';
 import { useProgressStore } from '../../stores/progressStore.js';
 import { useUIStore } from '../../stores/uiStore.js';
-import { Button } from '../ui/Button.jsx';
+import { getNavigationHierarchy } from '../../content/loader/index.js';
+
+const QR_BANNER_DISMISSED_KEY = 'bytelab_qr_banner_dismissed';
+
+const LEARN_LINKS = [
+  { label: '46-Day Python Plan', to: '/courses/python-programming', desc: 'Complete interactive syllabus' },
+  { label: 'Unit I: Data Types & Expressions', to: '/courses/python-programming/unit/unit-01' },
+  { label: 'Unit II: Control Flow & Functions', to: '/courses/python-programming/unit/unit-02' },
+  { label: 'Unit III: Lists, Tuples & Dicts', to: '/courses/python-programming/unit/unit-03' },
+  { label: 'Unit IV: Files, Modules & OOP', to: '/courses/python-programming/unit/unit-04' },
+  { label: 'Unit V: NumPy & DataFrames', to: '/courses/python-programming/unit/unit-05' },
+  { label: 'Course Outcomes (CO1–CO5)', to: '/progress', desc: 'Mastery & completion analytics' }
+];
+
+const PRACTICE_LINKS = [
+  { label: 'Assessments', to: '/tests', desc: 'Chapter & unit tests' },
+  { label: 'Quizzes & Lab Exercises', to: '/practice', desc: 'Hands-on Python playground' },
+  { label: 'Leaderboard', to: '/leaderboard', desc: 'Streaks, XP & rankings' }
+];
+
+const RESOURCES_LINKS = [
+  { label: 'Docs', to: '/docs', desc: 'Platform & runtime guide' },
+  { label: 'Blog', to: '/blog', desc: 'Engineering & study articles' },
+  { label: 'Updates', to: '/updates', desc: 'Changelog & new features' },
+  { label: 'Project QR Generator', to: '/qr-generator', desc: 'Free static QR for projects' }
+];
 
 export function GlobalNav() {
   const location = useLocation();
   const { user, isAuthenticated, isGuest, logout } = useAuthStore();
-  const { streakDays, totalPoints } = useProgressStore();
+  const { completedChapters } = useProgressStore();
   const { openCmdK, isMobileNavOpen, toggleMobileNav, closeMobileNav } = useUIStore();
-  
-  const [showAnnouncement, setShowAnnouncement] = useState(true);
-  const [activeDropdown, setActiveDropdown] = useState(null); // 'curriculum' | 'assessments' | 'profile' | null
+
+  const [bannerDismissed, setBannerDismissed] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    try {
+      return window.localStorage.getItem(QR_BANNER_DISMISSED_KEY) === 'true';
+    } catch {
+      return false;
+    }
+  });
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [activeDropdown, setActiveDropdown] = useState(null); // 'learn' | 'practice' | 'resources' | null
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
+  const [mobileAccordion, setMobileAccordion] = useState(null); // 'learn' | 'practice' | 'resources' | null
 
   const navRef = useRef(null);
 
-  // Close dropdowns on outside click or route change
+  const isSignedIn = Boolean(isAuthenticated && !isGuest);
+  const showBanner = location.pathname === '/' && !bannerDismissed;
+
+  const shortcutLabel = useMemo(() => {
+    if (typeof navigator === 'undefined') return 'Ctrl K';
+    const platform = navigator.platform || navigator.userAgent || '';
+    return /Mac|iPhone|iPad|iPod/i.test(platform) ? '⌘K' : 'Ctrl K';
+  }, []);
+
+  const { completedCount, ctaLabel, ctaTo } = useMemo(() => {
+    const hierarchy = getNavigationHierarchy('python-programming');
+    const coreDays = hierarchy.filter((h) => !h.isSupplementary && /^day-/.test(h.chapterId));
+    const completed = coreDays.filter((h) => completedChapters.includes(h.chapterId));
+    const count = completed.length;
+
+    if (count === 0) {
+      return {
+        completedCount: 0,
+        ctaLabel: 'Start Plan →',
+        ctaTo: '/courses/python-programming'
+      };
+    }
+
+    const nextIdx = coreDays.findIndex((h) => !completedChapters.includes(h.chapterId));
+    const targetIdx = nextIdx === -1 ? coreDays.length - 1 : nextIdx;
+    const targetDay = coreDays[targetIdx];
+    const dayNum = targetIdx + 1;
+
+    return {
+      completedCount: count,
+      ctaLabel: `Continue Day ${dayNum} →`,
+      ctaTo: `/courses/python-programming/chapter/${targetDay?.chapterId || 'day-01'}`
+    };
+  }, [completedChapters]);
+
+  const initials = useMemo(() => {
+    const name = user?.displayName?.trim();
+    if (name) {
+      const parts = name.split(/\s+/);
+      if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+      return name.slice(0, 2).toUpperCase();
+    }
+    if (user?.email) return user.email[0].toUpperCase();
+    return 'S';
+  }, [user]);
+
   useEffect(() => {
     setActiveDropdown(null);
     setProfileMenuOpen(false);
+    setMobileAccordion(null);
     closeMobileNav();
-  }, [location.pathname]);
+  }, [location.pathname, closeMobileNav]);
 
   useEffect(() => {
-    function handleClickOutside(event) {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 4);
+    };
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  useEffect(() => {
+    const handleClickOutside = (event) => {
       if (navRef.current && !navRef.current.contains(event.target)) {
         setActiveDropdown(null);
         setProfileMenuOpen(false);
       }
-    }
+    };
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  const isActive = (path) => {
-    if (path === '/courses') return location.pathname === '/courses';
-    return location.pathname.startsWith(path);
+  const handleDismissBanner = () => {
+    setBannerDismissed(true);
+    try {
+      window.localStorage.setItem(QR_BANNER_DISMISSED_KEY, 'true');
+    } catch {
+      // Ignore storage errors in restricted environments
+    }
   };
 
   const toggleDropdown = (name) => {
-    setActiveDropdown(prev => prev === name ? null : name);
+    setActiveDropdown((prev) => (prev === name ? null : name));
     setProfileMenuOpen(false);
   };
 
+  const toggleAccordion = (name) => {
+    setMobileAccordion((prev) => (prev === name ? null : name));
+  };
+
+  const isLearnActive =
+    location.pathname.startsWith('/courses') || location.pathname.startsWith('/progress');
+  const isPracticeActive =
+    location.pathname.startsWith('/tests') ||
+    location.pathname.startsWith('/practice') ||
+    location.pathname.startsWith('/leaderboard');
+  const isResourcesActive =
+    location.pathname.startsWith('/docs') ||
+    location.pathname.startsWith('/blog') ||
+    location.pathname.startsWith('/updates') ||
+    location.pathname.startsWith('/qr-generator');
+
+  const navTriggerClass = (active) =>
+    `h-[64px] inline-flex items-center gap-1 px-1 text-[14px] whitespace-nowrap border-b-2 transition-colors cursor-pointer ${
+      active
+        ? 'border-[#17171c] text-[#17171c] font-semibold'
+        : 'border-transparent text-[#525252] hover:text-[#17171c] font-medium'
+    }`;
+
   return (
     <>
-      {/* Announcement Bar: 36px with clean highlight */}
-      {showAnnouncement && (
-        <div className="w-full h-[36px] bg-[#17171c] text-white text-[12px] flex items-center justify-between px-4 md:px-8 border-b border-[#2e2e38] select-none transition-all z-50">
-          <div className="flex-1 text-center truncate flex items-center justify-center gap-2">
-            <span className="inline-flex items-center gap-1 bg-[#ff7759] text-white text-[10px] font-bold px-2 py-0.2 rounded-full font-mono">
-              NEW
-            </span>
-            <span className="text-[#93939f] hidden sm:inline">Student Tool: </span>
-            <span className="font-semibold text-white">Lifetime Project &amp; GitHub QR Generator</span>
-            <span className="mx-1 text-[#75758a] hidden md:inline">•</span>
-            <span className="text-[#93939f] hidden md:inline">Direct static QR valid forever</span>
+      {showBanner && (
+        <div className="w-full h-[36px] bg-[#17171c] text-white text-[12px] flex items-center justify-between px-4 md:px-8 border-b border-[#2e2e38] select-none z-50">
+          <div className="flex-1 flex items-center justify-center min-w-0">
             <Link
               to="/qr-generator"
-              className="ml-2 underline decoration-[#75758a] hover:decoration-white transition-colors text-white font-medium inline-flex items-center gap-0.5"
+              className="truncate whitespace-nowrap font-medium text-white hover:underline underline-offset-4"
             >
-              <span>Create Project QR</span>
-              <ChevronRight className="w-3 h-3" />
+              New: Free Project QR Generator →
             </Link>
           </div>
           <button
-            onClick={() => setShowAnnouncement(false)}
-            className="text-[#93939f] hover:text-white p-1 ml-2 transition-colors cursor-pointer"
+            type="button"
+            onClick={handleDismissBanner}
+            className="text-[#93939f] hover:text-white p-1 ml-2 transition-colors cursor-pointer shrink-0"
             aria-label="Dismiss Announcement"
           >
             <X className="w-3.5 h-3.5" />
@@ -100,361 +197,273 @@ export function GlobalNav() {
         </div>
       )}
 
-      {/* Main Top Header Navbar */}
       <header
         ref={navRef}
-        className="sticky top-0 z-40 w-full h-[60px] bg-white/95 backdrop-blur-md border-b border-[#d9d9dd] select-none"
+        className={`sticky top-0 z-40 w-full h-[64px] bg-white border-b transition-colors select-none ${
+          isScrolled ? 'border-[#d9d9dd]' : 'border-transparent'
+        }`}
       >
-        <div className="max-w-[1440px] h-full mx-auto px-4 md:px-8 flex items-center justify-between text-[14px]">
-          {/* Left: Brand Logo & Desktop Dropdown Menus */}
-          <div className="flex items-center gap-8">
+        <div className="max-w-[1440px] h-full mx-auto px-4 md:px-8 flex items-center justify-between gap-4 whitespace-nowrap">
+          {/* Left: Logo + Desktop Text Dropdowns */}
+          <div className="flex items-center gap-8 min-w-0">
             <Link
               to="/"
               onClick={closeMobileNav}
-              className="flex items-center gap-2.5 text-[#17171c] font-semibold text-[17px] tracking-tight group"
+              className="flex items-center gap-2.5 text-[#17171c] font-semibold text-[17px] tracking-tight shrink-0 group"
             >
-              <div className="w-8 h-8 rounded-[10px] bg-[#17171c] group-hover:bg-[#000000] flex items-center justify-center text-white shadow-xs transition-transform group-hover:scale-105">
+              <div className="w-8 h-8 rounded-[10px] bg-[#17171c] group-hover:bg-black flex items-center justify-center text-white transition-transform group-hover:scale-105">
                 <Code2 className="w-4 h-4 text-white" />
               </div>
-              <div className="flex items-center gap-1.5">
-                <span className="font-display font-bold tracking-tight text-[18px] text-[#17171c]">ByteLab</span>
-                <span className="text-[10px] font-mono tracking-widest text-[#75758a] uppercase bg-[#eeece7]/60 border border-[#d9d9dd] px-1.5 py-0.2 rounded font-semibold">
-                  3.11
-                </span>
-              </div>
+              <span className="font-display font-bold tracking-tight text-[18px] text-[#17171c]">
+                ByteLab
+              </span>
             </Link>
 
-            {/* Desktop Navigation Links with Rich Dropdowns */}
-            <nav className="hidden lg:flex items-center gap-1 text-[13px] text-[#525252]">
-              {/* Dropdown 1: Curriculum & Tracks */}
+            <nav className="hidden lg:flex items-center gap-6">
+              {/* Learn Dropdown */}
               <div className="relative">
                 <button
-                  onClick={() => toggleDropdown('curriculum')}
-                  className={`flex items-center gap-1 px-3 py-1.5 rounded-full font-medium transition-all cursor-pointer ${
-                    activeDropdown === 'curriculum' || location.pathname.startsWith('/courses')
-                      ? 'bg-[#eeece7]/70 text-[#17171c] font-semibold'
-                      : 'hover:bg-[#eeece7]/40 text-[#525252] hover:text-[#17171c]'
-                  }`}
+                  type="button"
+                  onClick={() => toggleDropdown('learn')}
+                  aria-expanded={activeDropdown === 'learn'}
+                  className={navTriggerClass(isLearnActive)}
                 >
-                  <BookOpen className="w-3.5 h-3.5" />
-                  <span>Curriculum</span>
-                  <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-150 ${activeDropdown === 'curriculum' ? 'rotate-180 text-[#17171c]' : 'text-[#93939f]'}`} />
+                  <span>Learn</span>
+                  <ChevronDown
+                    className={`w-3.5 h-3.5 transition-transform duration-150 ${
+                      activeDropdown === 'learn' ? 'rotate-180 text-[#17171c]' : 'text-[#93939f]'
+                    }`}
+                  />
                 </button>
 
-                {/* Dropdown Content */}
-                {activeDropdown === 'curriculum' && (
-                  <div className="absolute top-[calc(100%+8px)] left-0 w-[360px] bg-white rounded-[18px] border border-[#d9d9dd] shadow-xl p-3 space-y-1 animate-in fade-in zoom-in-95 duration-150 z-50">
-                    <div className="px-3 py-1.5 text-[11px] font-mono uppercase tracking-wider text-[#93939f] font-semibold">
-                      Interactive Learning Tracks
-                    </div>
-
-                    <Link
-                      to="/courses/python-programming"
-                      className="p-2.5 rounded-[12px] hover:bg-[#eeece7]/50 transition-colors flex items-start gap-3 group"
-                    >
-                      <div className="w-8 h-8 rounded-[8px] bg-[#17171c] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
-                        <Code2 className="w-4 h-4" />
-                      </div>
-                      <div className="space-y-0.5">
-                        <div className="text-[13px] font-semibold text-[#17171c] group-hover:underline flex items-center gap-1.5">
-                          <span>Python 19AI301 (46 Days)</span>
-                          <span className="text-[10px] bg-emerald-50 text-emerald-700 border border-emerald-200 px-1.5 py-0.2 rounded font-mono font-medium">Active</span>
-                        </div>
-                        <p className="text-[11px] text-[#75758a] leading-relaxed">
-                          5-unit university syllabus with NumPy, pandas, and Pyodide WASM runtime.
-                        </p>
-                      </div>
-                    </Link>
-
-                    <Link
-                      to="/courses"
-                      className="p-2.5 rounded-[12px] hover:bg-[#eeece7]/50 transition-colors flex items-start gap-3 group"
-                    >
-                      <div className="w-8 h-8 rounded-[8px] bg-[#eeece7] text-[#17171c] flex items-center justify-center shrink-0 mt-0.5">
-                        <Layers className="w-4 h-4" />
-                      </div>
-                      <div className="space-y-0.5">
-                        <div className="text-[13px] font-semibold text-[#17171c] group-hover:underline">
-                          All Language Tracks
-                        </div>
-                        <p className="text-[11px] text-[#75758a] leading-relaxed">
-                          Explore C/C++, Rust, TypeScript, and SQL systems architectures.
-                        </p>
-                      </div>
-                    </Link>
-
-                    <Link
-                      to="/practice"
-                      className="p-2.5 rounded-[12px] hover:bg-[#eeece7]/50 transition-colors flex items-start gap-3 group"
-                    >
-                      <div className="w-8 h-8 rounded-[8px] bg-[#eeece7] text-[#1863dc] flex items-center justify-center shrink-0 mt-0.5">
-                        <Terminal className="w-4 h-4" />
-                      </div>
-                      <div className="space-y-0.5">
-                        <div className="text-[13px] font-semibold text-[#17171c] group-hover:underline">
-                          Practice Playground & IDE
-                        </div>
-                        <p className="text-[11px] text-[#75758a] leading-relaxed">
-                          Hands-on coding sandbox with live stack error diagnostics.
-                        </p>
-                      </div>
-                    </Link>
+                {activeDropdown === 'learn' && (
+                  <div className="absolute top-[calc(100%+4px)] left-0 w-[300px] bg-white rounded-[16px] border border-[#d9d9dd] shadow-xl p-2 space-y-0.5 z-50">
+                    {LEARN_LINKS.map((item) => (
+                      <Link
+                        key={item.to}
+                        to={item.to}
+                        onClick={() => setActiveDropdown(null)}
+                        className="block px-3 py-2 rounded-[10px] hover:bg-[#eeece7]/50 transition-colors"
+                      >
+                        <div className="text-[13px] font-medium text-[#17171c]">{item.label}</div>
+                        {item.desc && (
+                          <div className="text-[11px] text-[#75758a] mt-0.5">{item.desc}</div>
+                        )}
+                      </Link>
+                    ))}
                   </div>
                 )}
               </div>
 
-              {/* Dropdown 2: Assessments & Analytics */}
+              {/* Practice Dropdown */}
               <div className="relative">
                 <button
-                  onClick={() => toggleDropdown('assessments')}
-                  className={`flex items-center gap-1 px-3 py-1.5 rounded-full font-medium transition-all cursor-pointer ${
-                    activeDropdown === 'assessments' || location.pathname.startsWith('/tests') || location.pathname.startsWith('/progress') || location.pathname.startsWith('/leaderboard')
-                      ? 'bg-[#eeece7]/70 text-[#17171c] font-semibold'
-                      : 'hover:bg-[#eeece7]/40 text-[#525252] hover:text-[#17171c]'
-                  }`}
+                  type="button"
+                  onClick={() => toggleDropdown('practice')}
+                  aria-expanded={activeDropdown === 'practice'}
+                  className={navTriggerClass(isPracticeActive)}
                 >
-                  <Trophy className="w-3.5 h-3.5 text-[#ff7759]" />
-                  <span>Assessments</span>
-                  <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-150 ${activeDropdown === 'assessments' ? 'rotate-180 text-[#17171c]' : 'text-[#93939f]'}`} />
+                  <span>Practice</span>
+                  <ChevronDown
+                    className={`w-3.5 h-3.5 transition-transform duration-150 ${
+                      activeDropdown === 'practice' ? 'rotate-180 text-[#17171c]' : 'text-[#93939f]'
+                    }`}
+                  />
                 </button>
 
-                {/* Dropdown Content */}
-                {activeDropdown === 'assessments' && (
-                  <div className="absolute top-[calc(100%+8px)] left-0 w-[360px] bg-white rounded-[18px] border border-[#d9d9dd] shadow-xl p-3 space-y-1 animate-in fade-in zoom-in-95 duration-150 z-50">
-                    <div className="px-3 py-1.5 text-[11px] font-mono uppercase tracking-wider text-[#93939f] font-semibold">
-                      Assessments & Rankings
-                    </div>
-
-                    <Link
-                      to="/tests"
-                      className="p-2.5 rounded-[12px] hover:bg-[#eeece7]/50 transition-colors flex items-start gap-3 group"
-                    >
-                      <div className="w-8 h-8 rounded-[8px] bg-[#eeece7] text-[#ff7759] flex items-center justify-center shrink-0 mt-0.5">
-                        <FileCheck className="w-4 h-4" />
-                      </div>
-                      <div className="space-y-0.5">
-                        <div className="text-[13px] font-semibold text-[#17171c] group-hover:underline">
-                          Chapter & Unit Tests
-                        </div>
-                        <p className="text-[11px] text-[#75758a] leading-relaxed">
-                          Randomized questions mapped to Bloom's taxonomy & Course Outcomes.
-                        </p>
-                      </div>
-                    </Link>
-
-                    <Link
-                      to="/leaderboard"
-                      className="p-2.5 rounded-[12px] hover:bg-[#eeece7]/50 transition-colors flex items-start gap-3 group"
-                    >
-                      <div className="w-8 h-8 rounded-[8px] bg-[#eeece7] text-amber-600 flex items-center justify-center shrink-0 mt-0.5">
-                        <Trophy className="w-4 h-4" />
-                      </div>
-                      <div className="space-y-0.5">
-                        <div className="text-[13px] font-semibold text-[#17171c] group-hover:underline">
-                          Global Leaderboard
-                        </div>
-                        <p className="text-[11px] text-[#75758a] leading-relaxed">
-                          Compare learning streaks, XP points, and verified test scores.
-                        </p>
-                      </div>
-                    </Link>
-
-                    <Link
-                      to="/progress"
-                      className="p-2.5 rounded-[12px] hover:bg-[#eeece7]/50 transition-colors flex items-start gap-3 group"
-                    >
-                      <div className="w-8 h-8 rounded-[8px] bg-[#eeece7] text-[#003c33] flex items-center justify-center shrink-0 mt-0.5">
-                        <BarChart3 className="w-4 h-4" />
-                      </div>
-                      <div className="space-y-0.5">
-                        <div className="text-[13px] font-semibold text-[#17171c] group-hover:underline">
-                          Outcome Analytics
-                        </div>
-                        <p className="text-[11px] text-[#75758a] leading-relaxed">
-                          Inspect your CO1–CO5 syllabus mastery and lecture completion rates.
-                        </p>
-                      </div>
-                    </Link>
+                {activeDropdown === 'practice' && (
+                  <div className="absolute top-[calc(100%+4px)] left-0 w-[260px] bg-white rounded-[16px] border border-[#d9d9dd] shadow-xl p-2 space-y-0.5 z-50">
+                    {PRACTICE_LINKS.map((item) => (
+                      <Link
+                        key={item.to}
+                        to={item.to}
+                        onClick={() => setActiveDropdown(null)}
+                        className="block px-3 py-2 rounded-[10px] hover:bg-[#eeece7]/50 transition-colors"
+                      >
+                        <div className="text-[13px] font-medium text-[#17171c]">{item.label}</div>
+                        {item.desc && (
+                          <div className="text-[11px] text-[#75758a] mt-0.5">{item.desc}</div>
+                        )}
+                      </Link>
+                    ))}
                   </div>
                 )}
               </div>
 
-              {/* Direct Link 3: Developer Blog */}
-              <Link
-                to="/blog"
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full font-medium transition-all ${
-                  location.pathname.startsWith('/blog')
-                    ? 'bg-[#eeece7]/70 text-[#17171c] font-semibold'
-                    : 'hover:bg-[#eeece7]/40 text-[#525252] hover:text-[#17171c]'
-                }`}
-              >
-                <Newspaper className="w-3.5 h-3.5" />
-                <span>Blog</span>
-              </Link>
+              {/* Resources Dropdown */}
+              <div className="relative">
+                <button
+                  type="button"
+                  onClick={() => toggleDropdown('resources')}
+                  aria-expanded={activeDropdown === 'resources'}
+                  className={navTriggerClass(isResourcesActive)}
+                >
+                  <span>Resources</span>
+                  <ChevronDown
+                    className={`w-3.5 h-3.5 transition-transform duration-150 ${
+                      activeDropdown === 'resources' ? 'rotate-180 text-[#17171c]' : 'text-[#93939f]'
+                    }`}
+                  />
+                </button>
 
-              {/* Direct Link 4: Documentation Guide */}
-              <Link
-                to="/docs"
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full font-medium transition-all ${
-                  location.pathname.startsWith('/docs')
-                    ? 'bg-[#eeece7]/70 text-[#17171c] font-semibold'
-                    : 'hover:bg-[#eeece7]/40 text-[#525252] hover:text-[#17171c]'
-                }`}
-              >
-                <BookOpen className="w-3.5 h-3.5" />
-                <span>Docs</span>
-              </Link>
-
-              {/* Direct Link 5: Platform Updates */}
-              <Link
-                to="/updates"
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full font-medium transition-all ${
-                  location.pathname.startsWith('/updates')
-                    ? 'bg-[#eeece7]/70 text-[#17171c] font-semibold'
-                    : 'hover:bg-[#eeece7]/40 text-[#525252] hover:text-[#17171c]'
-                }`}
-              >
-                <Sparkles className="w-3.5 h-3.5 text-[#ff7759]" />
-                <span>Updates</span>
-                <span className="w-1.5 h-1.5 rounded-full bg-[#ff7759] animate-pulse" />
-              </Link>
-
-              {/* Direct Link 6: Lifetime Project QR Generator */}
-              <Link
-                to="/qr-generator"
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full font-medium transition-all ${
-                  location.pathname.startsWith('/qr-generator')
-                    ? 'bg-[#eeece7]/70 text-[#17171c] font-semibold'
-                    : 'hover:bg-[#eeece7]/40 text-[#525252] hover:text-[#17171c]'
-                }`}
-              >
-                <QrCode className="w-3.5 h-3.5 text-emerald-600" />
-                <span>Project QR</span>
-              </Link>
+                {activeDropdown === 'resources' && (
+                  <div className="absolute top-[calc(100%+4px)] left-0 w-[260px] bg-white rounded-[16px] border border-[#d9d9dd] shadow-xl p-2 space-y-0.5 z-50">
+                    {RESOURCES_LINKS.map((item) => (
+                      <Link
+                        key={item.to}
+                        to={item.to}
+                        onClick={() => setActiveDropdown(null)}
+                        className="block px-3 py-2 rounded-[10px] hover:bg-[#eeece7]/50 transition-colors"
+                      >
+                        <div className="text-[13px] font-medium text-[#17171c]">{item.label}</div>
+                        {item.desc && (
+                          <div className="text-[11px] text-[#75758a] mt-0.5">{item.desc}</div>
+                        )}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
             </nav>
           </div>
 
-          {/* Center: Command+K Quick Search Pill */}
-          <div className="hidden md:flex items-center justify-center">
+          {/* Right: Desktop Controls */}
+          <div className="hidden lg:flex items-center gap-3 shrink-0">
             <button
+              type="button"
               onClick={openCmdK}
-              className="flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#fafafa] hover:bg-white border border-[#d9d9dd] text-[#75758a] hover:text-[#17171c] hover:border-[#17171c] transition-all cursor-pointer text-[13px] w-[240px] lg:w-[320px] justify-between shadow-2xs hover:shadow-xs group"
-              title="Search curriculum & concepts (Ctrl+K)"
+              className="flex items-center gap-3 px-3 py-1.5 rounded-lg bg-[#fafafa] hover:bg-white border border-[#d9d9dd] hover:border-[#17171c] text-[#75758a] hover:text-[#17171c] transition-colors cursor-pointer text-[13px]"
+              title={`Search (${shortcutLabel})`}
             >
-              <div className="flex items-center gap-2 truncate">
-                <Search className="w-3.5 h-3.5 text-[#93939f] group-hover:text-[#17171c]" />
-                <span className="truncate">Search 46 days, topics, code...</span>
-              </div>
+              <span className="flex items-center gap-1.5">
+                <Search className="w-3.5 h-3.5 text-[#93939f]" />
+                <span>Search</span>
+              </span>
               <kbd className="bg-[#eeece7] text-[#17171c] px-1.5 py-0.5 rounded text-[10px] font-mono font-semibold border border-[#d9d9dd]">
-                ⌘K
+                {shortcutLabel}
               </kbd>
             </button>
-          </div>
 
-          {/* Right: Streak Stats, Auth & Primary Action Buttons */}
-          <div className="flex items-center gap-2.5">
-            {/* Logged-In Streak & Points Pill */}
-            {isAuthenticated && !isGuest && (
-              <div className="hidden sm:flex items-center gap-2.5 px-3 py-1 rounded-full bg-[#fafafa] border border-[#d9d9dd] text-[12px]">
-                <div className="flex items-center gap-1 text-amber-600 font-semibold" title="Active Learning Streak">
-                  <Flame className="w-3.5 h-3.5 fill-current" />
-                  <span>{streakDays}d</span>
-                </div>
-                <div className="w-[1px] h-3 bg-[#d9d9dd]" />
-                <div className="flex items-center gap-1 text-[#17171c] font-semibold" title="Total Points">
-                  <Award className="w-3.5 h-3.5 text-[#ff7759]" />
-                  <span>{totalPoints} pts</span>
-                </div>
-              </div>
-            )}
-
-            {/* Auth / Account Profile Button */}
-            {isAuthenticated && !isGuest ? (
-              <div className="relative">
-                <button
-                  onClick={() => setProfileMenuOpen(!profileMenuOpen)}
-                  className="flex items-center gap-2 p-1 pr-2 rounded-full border border-[#d9d9dd] hover:border-[#17171c] bg-white transition-all cursor-pointer"
+            {isSignedIn ? (
+              <>
+                <Link
+                  to="/updates"
+                  aria-label="Platform Updates"
+                  className="relative p-2 text-[#525252] hover:text-[#17171c] hover:bg-[#eeece7]/50 rounded-lg transition-colors"
                 >
-                  <div className="w-7 h-7 rounded-full bg-[#17171c] text-white flex items-center justify-center text-[12px] font-bold shadow-xs">
-                    {user?.displayName?.[0]?.toUpperCase() || 'S'}
-                  </div>
-                  <span className="hidden sm:inline font-medium text-[13px] text-[#17171c] truncate max-w-[90px]">
-                    {user?.displayName || 'Student'}
-                  </span>
-                  <ChevronDown className="w-3 h-3 text-[#75758a]" />
-                </button>
+                  <Bell className="w-4 h-4" />
+                  <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-red-500" />
+                </Link>
 
-                {/* Profile Flyout Menu */}
-                {profileMenuOpen && (
-                  <div className="absolute right-0 top-[calc(100%+8px)] w-[220px] bg-white rounded-[16px] border border-[#d9d9dd] shadow-xl p-2 space-y-1 animate-in fade-in zoom-in-95 duration-150 z-50">
-                    <div className="px-3 py-2 border-b border-[#d9d9dd]/60 space-y-0.5">
-                      <div className="text-[13px] font-semibold text-[#17171c] truncate">
-                        {user?.displayName || 'Student Account'}
-                      </div>
-                      <div className="text-[11px] text-[#75758a] truncate">
-                        {user?.email || 'Logged in'}
-                      </div>
+                <div className="relative">
+                  <button
+                    type="button"
+                    onClick={() => setProfileMenuOpen((prev) => !prev)}
+                    aria-expanded={profileMenuOpen}
+                    className="flex items-center gap-1.5 p-1 pr-2 rounded-full border border-[#d9d9dd] hover:border-[#17171c] bg-white transition-colors cursor-pointer"
+                  >
+                    <div className="w-7 h-7 rounded-full bg-[#17171c] text-white flex items-center justify-center text-[11px] font-bold">
+                      {initials}
                     </div>
+                    <ChevronDown className="w-3.5 h-3.5 text-[#75758a]" />
+                  </button>
 
-                    <Link
-                      to="/profile"
-                      onClick={() => setProfileMenuOpen(false)}
-                      className="flex items-center gap-2 px-3 py-2 rounded-[10px] text-[13px] text-[#212121] hover:bg-[#eeece7]/50 transition-colors"
-                    >
-                      <User className="w-3.5 h-3.5 text-[#75758a]" />
-                      <span>My Profile</span>
-                    </Link>
+                  {profileMenuOpen && (
+                    <div className="absolute right-0 top-[calc(100%+8px)] w-[210px] bg-white rounded-[16px] border border-[#d9d9dd] shadow-xl p-1.5 space-y-0.5 z-50">
+                      <div className="px-3 py-2 border-b border-[#d9d9dd]/60">
+                        <div className="text-[13px] font-semibold text-[#17171c] truncate">
+                          {user?.displayName || 'Student'}
+                        </div>
+                        <div className="text-[11px] text-[#75758a] truncate">
+                          {user?.email || 'Signed in'}
+                        </div>
+                      </div>
 
-                    <Link
-                      to="/progress"
-                      onClick={() => setProfileMenuOpen(false)}
-                      className="flex items-center gap-2 px-3 py-2 rounded-[10px] text-[13px] text-[#212121] hover:bg-[#eeece7]/50 transition-colors"
-                    >
-                      <BarChart3 className="w-3.5 h-3.5 text-[#75758a]" />
-                      <span>Learning Analytics</span>
-                    </Link>
-
-                    <div className="border-t border-[#d9d9dd]/60 pt-1">
-                      <button
-                        onClick={() => {
-                          logout();
-                          setProfileMenuOpen(false);
-                        }}
-                        className="w-full flex items-center gap-2 px-3 py-2 rounded-[10px] text-[13px] text-red-600 hover:bg-red-50 transition-colors text-left cursor-pointer"
+                      <Link
+                        to="/progress"
+                        onClick={() => setProfileMenuOpen(false)}
+                        className="flex items-center gap-2 px-3 py-2 rounded-[10px] text-[13px] text-[#212121] hover:bg-[#eeece7]/50 transition-colors"
                       >
-                        <LogOut className="w-3.5 h-3.5" />
-                        <span>Sign Out</span>
-                      </button>
+                        <BarChart3 className="w-3.5 h-3.5 text-[#75758a]" />
+                        <span>My Progress</span>
+                      </Link>
+
+                      <Link
+                        to="/profile"
+                        onClick={() => setProfileMenuOpen(false)}
+                        className="flex items-center gap-2 px-3 py-2 rounded-[10px] text-[13px] text-[#212121] hover:bg-[#eeece7]/50 transition-colors"
+                      >
+                        <Award className="w-3.5 h-3.5 text-[#75758a]" />
+                        <span>Certificates</span>
+                      </Link>
+
+                      <Link
+                        to="/profile"
+                        onClick={() => setProfileMenuOpen(false)}
+                        className="flex items-center gap-2 px-3 py-2 rounded-[10px] text-[13px] text-[#212121] hover:bg-[#eeece7]/50 transition-colors"
+                      >
+                        <Settings className="w-3.5 h-3.5 text-[#75758a]" />
+                        <span>Settings</span>
+                      </Link>
+
+                      <div className="border-t border-[#d9d9dd]/60 pt-1 mt-1">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            logout();
+                            setProfileMenuOpen(false);
+                          }}
+                          className="w-full flex items-center gap-2 px-3 py-2 rounded-[10px] text-[13px] text-red-600 hover:bg-red-50 transition-colors text-left cursor-pointer"
+                        >
+                          <LogOut className="w-3.5 h-3.5" />
+                          <span>Sign out</span>
+                        </button>
+                      </div>
                     </div>
-                  </div>
-                )}
-              </div>
+                  )}
+                </div>
+
+                <Link
+                  to={ctaTo}
+                  className="inline-flex items-center px-4 py-2 rounded-lg bg-[#17171c] hover:bg-black text-white text-[13px] font-medium transition-colors whitespace-nowrap"
+                >
+                  {ctaLabel}
+                </Link>
+              </>
             ) : (
-              <div className="flex items-center gap-2">
+              <>
                 <Link
                   to="/login"
-                  className="hidden sm:inline-flex items-center px-3 py-1.5 text-[13px] font-medium text-[#17171c] hover:text-black hover:bg-[#eeece7]/50 rounded-full transition-colors"
+                  className="text-[13px] font-medium text-[#525252] hover:text-[#17171c] transition-colors px-2 py-1 whitespace-nowrap"
                 >
-                  Sign In
+                  Sign in
                 </Link>
-                <Link to="/courses/python-programming">
-                  <Button
-                    variant="primary"
-                    size="sm"
-                    className="flex items-center gap-1.5 shadow-xs hover:shadow transition-all px-3.5 py-1.5"
-                  >
-                    <Sparkles className="w-3.5 h-3.5 fill-current text-[#ff7759]" />
-                    <span className="font-medium text-[13px]">Start 46-Day Plan</span>
-                  </Button>
+                <Link
+                  to={ctaTo}
+                  className="inline-flex items-center px-4 py-2 rounded-lg bg-[#17171c] hover:bg-black text-white text-[13px] font-medium transition-colors whitespace-nowrap"
+                >
+                  {completedCount > 0 ? ctaLabel : 'Start Plan →'}
                 </Link>
-              </div>
+              </>
             )}
+          </div>
 
-            {/* Mobile Menu Toggle Button */}
+          {/* Right: Mobile Controls (< 1024px) */}
+          <div className="flex lg:hidden items-center gap-1 shrink-0">
             <button
+              type="button"
+              onClick={openCmdK}
+              className="p-2 text-[#17171c] hover:bg-[#eeece7]/50 rounded-lg transition-colors cursor-pointer"
+              aria-label="Search"
+            >
+              <Search className="w-5 h-5" />
+            </button>
+            <button
+              type="button"
               onClick={toggleMobileNav}
-              className="lg:hidden p-2 text-[#17171c] hover:bg-[#eeece7]/50 rounded-full transition-colors"
+              className="p-2 text-[#17171c] hover:bg-[#eeece7]/50 rounded-lg transition-colors cursor-pointer"
               aria-label="Toggle Navigation"
+              aria-expanded={isMobileNavOpen}
             >
               {isMobileNavOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -462,230 +471,180 @@ export function GlobalNav() {
         </div>
       </header>
 
-      {/* Mobile Drawer with Rich Hierarchical Categories */}
+      {/* Mobile Full-Screen Menu */}
       {isMobileNavOpen && (
-        <div className={`fixed inset-0 ${showAnnouncement ? 'top-[96px]' : 'top-[60px]'} z-50 bg-white/98 backdrop-blur-lg border-b border-[#d9d9dd] p-6 lg:hidden overflow-y-auto animate-in slide-in-from-top-2 duration-150`}>
-          <div className="flex flex-col gap-5 text-[14px]">
-            {/* Mobile Search Button */}
-            <button
-              onClick={() => {
-                closeMobileNav();
-                openCmdK();
-              }}
-              className="flex items-center justify-between px-4 py-3 rounded-full bg-[#fafafa] border border-[#d9d9dd] text-[13px] text-[#75758a] w-full shadow-2xs"
-            >
-              <div className="flex items-center gap-2.5">
-                <Search className="w-4 h-4 text-[#93939f]" />
-                <span>Search 46 days, topics & code...</span>
-              </div>
-              <span className="font-mono text-[10px] bg-[#eeece7] px-2 py-0.5 rounded text-[#17171c] font-semibold border border-[#d9d9dd]">⌘K</span>
-            </button>
-
-            {/* Curriculum Category */}
-            <div className="space-y-2">
-              <span className="text-[11px] font-mono uppercase tracking-wider text-[#93939f] font-semibold block">
-                Learning & Courses
-              </span>
-              <div className="space-y-1">
-                <Link
-                  to="/courses/python-programming"
-                  onClick={closeMobileNav}
-                  className="p-3 rounded-[12px] bg-[#eeece7]/40 border border-[#d9d9dd] flex items-center justify-between"
-                >
-                  <div className="flex items-center gap-3">
-                    <Code2 className="w-4 h-4 text-[#17171c]" />
-                    <div>
-                      <div className="font-semibold text-[#17171c] text-[13px]">Python 19AI301 (46-Day)</div>
-                      <div className="text-[11px] text-[#75758a]">5 units • Pyodide 3.11 Runtime</div>
-                    </div>
-                  </div>
-                  <ChevronRight className="w-4 h-4 text-[#93939f]" />
-                </Link>
-
-                <Link
-                  to="/courses"
-                  onClick={closeMobileNav}
-                  className="p-3 rounded-[12px] hover:bg-[#fafafa] border border-[#d9d9dd]/60 flex items-center justify-between"
-                >
-                  <div className="flex items-center gap-3">
-                    <Layers className="w-4 h-4 text-[#75758a]" />
-                    <span className="font-medium text-[#212121]">All Language Tracks</span>
-                  </div>
-                  <ChevronRight className="w-4 h-4 text-[#93939f]" />
-                </Link>
-
-                <Link
-                  to="/practice"
-                  onClick={closeMobileNav}
-                  className="p-3 rounded-[12px] hover:bg-[#fafafa] border border-[#d9d9dd]/60 flex items-center justify-between"
-                >
-                  <div className="flex items-center gap-3">
-                    <Terminal className="w-4 h-4 text-[#1863dc]" />
-                    <span className="font-medium text-[#212121]">Practice Playground IDE</span>
-                  </div>
-                  <ChevronRight className="w-4 h-4 text-[#93939f]" />
-                </Link>
-              </div>
-            </div>
-
-            {/* Assessment & Analytics Category */}
-            <div className="space-y-2">
-              <span className="text-[11px] font-mono uppercase tracking-wider text-[#93939f] font-semibold block">
-                Assessments & Analytics
-              </span>
-              <div className="space-y-1">
-                <Link
-                  to="/tests"
-                  onClick={closeMobileNav}
-                  className="p-3 rounded-[12px] hover:bg-[#fafafa] border border-[#d9d9dd]/60 flex items-center justify-between"
-                >
-                  <div className="flex items-center gap-3">
-                    <FileCheck className="w-4 h-4 text-[#ff7759]" />
-                    <span className="font-medium text-[#212121]">Chapter & Unit Tests</span>
-                  </div>
-                  <ChevronRight className="w-4 h-4 text-[#93939f]" />
-                </Link>
-
-                <Link
-                  to="/leaderboard"
-                  onClick={closeMobileNav}
-                  className="p-3 rounded-[12px] hover:bg-[#fafafa] border border-[#d9d9dd]/60 flex items-center justify-between"
-                >
-                  <div className="flex items-center gap-3">
-                    <Trophy className="w-4 h-4 text-amber-600" />
-                    <span className="font-medium text-[#212121]">Global Leaderboard</span>
-                  </div>
-                  <ChevronRight className="w-4 h-4 text-[#93939f]" />
-                </Link>
-
-                <Link
-                  to="/progress"
-                  onClick={closeMobileNav}
-                  className="p-3 rounded-[12px] hover:bg-[#fafafa] border border-[#d9d9dd]/60 flex items-center justify-between"
-                >
-                  <div className="flex items-center gap-3">
-                    <BarChart3 className="w-4 h-4 text-[#003c33]" />
-                    <span className="font-medium text-[#212121]">Outcome Mastery Analytics</span>
-                  </div>
-                  <ChevronRight className="w-4 h-4 text-[#93939f]" />
-                </Link>
-
-                <Link
-                  to="/blog"
-                  onClick={closeMobileNav}
-                  className="p-3 rounded-[12px] hover:bg-[#fafafa] border border-[#d9d9dd]/60 flex items-center justify-between"
-                >
-                  <div className="flex items-center gap-3">
-                    <Newspaper className="w-4 h-4 text-[#75758a]" />
-                    <span className="font-medium text-[#212121]">Developer Blog (Abhijith S)</span>
-                  </div>
-                  <ChevronRight className="w-4 h-4 text-[#93939f]" />
-                </Link>
-
-                <Link
-                  to="/docs"
-                  onClick={closeMobileNav}
-                  className="p-3 rounded-[12px] hover:bg-[#fafafa] border border-[#d9d9dd]/60 flex items-center justify-between"
-                >
-                  <div className="flex items-center gap-3">
-                    <BookOpen className="w-4 h-4 text-[#1863dc]" />
-                    <span className="font-medium text-[#212121]">Documentation & User Guide</span>
-                  </div>
-                  <ChevronRight className="w-4 h-4 text-[#93939f]" />
-                </Link>
-
-                <Link
-                  to="/updates"
-                  onClick={closeMobileNav}
-                  className="p-3 rounded-[12px] hover:bg-[#fafafa] border border-[#d9d9dd]/60 flex items-center justify-between"
-                >
-                  <div className="flex items-center gap-3">
-                    <Sparkles className="w-4 h-4 text-[#ff7759]" />
-                    <div className="flex items-center gap-1.5">
-                      <span className="font-medium text-[#212121]">Platform Updates & Changelog</span>
-                      <span className="text-[10px] font-mono bg-[#ff7759] text-white px-1.5 py-0.2 rounded-full font-semibold">v1.4</span>
-                    </div>
-                  </div>
-                  <ChevronRight className="w-4 h-4 text-[#93939f]" />
-                </Link>
-
-                <Link
-                  to="/qr-generator"
-                  onClick={closeMobileNav}
-                  className="p-3 rounded-[12px] hover:bg-[#fafafa] border border-[#d9d9dd]/60 flex items-center justify-between"
-                >
-                  <div className="flex items-center gap-3">
-                    <QrCode className="w-4 h-4 text-emerald-600" />
-                    <div className="flex items-center gap-1.5">
-                      <span className="font-medium text-[#212121]">Project &amp; GitHub QR Generator</span>
-                      <span className="text-[10px] font-mono bg-emerald-600 text-white px-1.5 py-0.2 rounded-full font-semibold">Lifelong</span>
-                    </div>
-                  </div>
-                  <ChevronRight className="w-4 h-4 text-[#93939f]" />
-                </Link>
-
-                <Link
-                  to="/terms"
-                  onClick={closeMobileNav}
-                  className="p-3 rounded-[12px] hover:bg-[#fafafa] border border-[#d9d9dd]/60 flex items-center justify-between"
-                >
-                  <div className="flex items-center gap-3">
-                    <ShieldCheck className="w-4 h-4 text-[#75758a]" />
-                    <span className="font-medium text-[#212121]">Terms & Conditions</span>
-                  </div>
-                  <ChevronRight className="w-4 h-4 text-[#93939f]" />
-                </Link>
-              </div>
-            </div>
-
-            {/* Mobile Bottom Auth CTAs */}
-            <div className="pt-2 flex flex-col gap-2.5 border-t border-[#d9d9dd]">
-              {isAuthenticated && !isGuest ? (
-                <>
-                  <Link
-                    to="/profile"
-                    onClick={closeMobileNav}
-                    className="py-2.5 px-4 rounded-full bg-[#eeece7]/50 border border-[#d9d9dd] flex items-center gap-2.5 text-[#17171c] font-medium"
-                  >
-                    <User className="w-4 h-4 text-[#17171c]" />
-                    <span>My Profile & Progress</span>
-                  </Link>
-                  <button
-                    onClick={() => {
-                      logout();
-                      closeMobileNav();
-                    }}
-                    className="py-2.5 px-4 rounded-full text-red-600 hover:bg-red-50 font-medium text-left flex items-center gap-2 cursor-pointer"
-                  >
-                    <LogOut className="w-4 h-4" />
-                    <span>Sign Out</span>
-                  </button>
-                </>
-              ) : (
-                <div className="flex flex-col gap-2 pt-1">
-                  <Link
-                    to="/courses/python-programming"
-                    onClick={closeMobileNav}
-                    className="w-full text-center bg-[#17171c] hover:bg-black text-white py-3 rounded-full font-semibold shadow-xs flex items-center justify-center gap-2"
-                  >
-                    <Sparkles className="w-4 h-4 text-[#ff7759] fill-current" />
-                    <span>Start 46-Day Plan Free</span>
-                  </Link>
-                  <Link
-                    to="/login"
-                    onClick={closeMobileNav}
-                    className="w-full text-center bg-white border border-[#d9d9dd] text-[#17171c] hover:border-[#17171c] py-2.5 rounded-full font-medium"
-                  >
-                    Sign In to Account
-                  </Link>
+        <div
+          className={`fixed inset-0 ${
+            showBanner ? 'top-[100px]' : 'top-[64px]'
+          } z-50 bg-white lg:hidden overflow-y-auto flex flex-col justify-between p-5`}
+        >
+          <div className="space-y-2">
+            {/* Learn Accordion */}
+            <div className="border-b border-[#d9d9dd]/70 pb-2">
+              <button
+                type="button"
+                onClick={() => toggleAccordion('learn')}
+                className="w-full flex items-center justify-between py-3 text-[15px] font-semibold text-[#17171c] cursor-pointer"
+              >
+                <span>Learn</span>
+                <ChevronDown
+                  className={`w-4 h-4 text-[#75758a] transition-transform duration-150 ${
+                    mobileAccordion === 'learn' ? 'rotate-180 text-[#17171c]' : ''
+                  }`}
+                />
+              </button>
+              {mobileAccordion === 'learn' && (
+                <div className="pl-2 pb-2 space-y-1">
+                  {LEARN_LINKS.map((item) => (
+                    <Link
+                      key={item.to}
+                      to={item.to}
+                      onClick={closeMobileNav}
+                      className="block py-2 px-3 rounded-lg text-[14px] text-[#525252] hover:text-[#17171c] hover:bg-[#eeece7]/50"
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
                 </div>
               )}
             </div>
+
+            {/* Practice Accordion */}
+            <div className="border-b border-[#d9d9dd]/70 pb-2">
+              <button
+                type="button"
+                onClick={() => toggleAccordion('practice')}
+                className="w-full flex items-center justify-between py-3 text-[15px] font-semibold text-[#17171c] cursor-pointer"
+              >
+                <span>Practice</span>
+                <ChevronDown
+                  className={`w-4 h-4 text-[#75758a] transition-transform duration-150 ${
+                    mobileAccordion === 'practice' ? 'rotate-180 text-[#17171c]' : ''
+                  }`}
+                />
+              </button>
+              {mobileAccordion === 'practice' && (
+                <div className="pl-2 pb-2 space-y-1">
+                  {PRACTICE_LINKS.map((item) => (
+                    <Link
+                      key={item.to}
+                      to={item.to}
+                      onClick={closeMobileNav}
+                      className="block py-2 px-3 rounded-lg text-[14px] text-[#525252] hover:text-[#17171c] hover:bg-[#eeece7]/50"
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Resources Accordion */}
+            <div className="border-b border-[#d9d9dd]/70 pb-2">
+              <button
+                type="button"
+                onClick={() => toggleAccordion('resources')}
+                className="w-full flex items-center justify-between py-3 text-[15px] font-semibold text-[#17171c] cursor-pointer"
+              >
+                <span>Resources</span>
+                <ChevronDown
+                  className={`w-4 h-4 text-[#75758a] transition-transform duration-150 ${
+                    mobileAccordion === 'resources' ? 'rotate-180 text-[#17171c]' : ''
+                  }`}
+                />
+              </button>
+              {mobileAccordion === 'resources' && (
+                <div className="pl-2 pb-2 space-y-1">
+                  {RESOURCES_LINKS.map((item) => (
+                    <Link
+                      key={item.to}
+                      to={item.to}
+                      onClick={closeMobileNav}
+                      className="block py-2 px-3 rounded-lg text-[14px] text-[#525252] hover:text-[#17171c] hover:bg-[#eeece7]/50"
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Bottom Auth / Profile Section */}
+          <div className="pt-6 border-t border-[#d9d9dd] space-y-3">
+            {isSignedIn ? (
+              <>
+                <div className="flex items-center gap-3 px-2 py-1">
+                  <div className="w-9 h-9 rounded-full bg-[#17171c] text-white flex items-center justify-center text-[13px] font-bold shrink-0">
+                    {initials}
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-[14px] font-semibold text-[#17171c] truncate">
+                      {user?.displayName || 'Student'}
+                    </div>
+                    <div className="text-[12px] text-[#75758a] truncate">
+                      {user?.email || 'Signed in'}
+                    </div>
+                  </div>
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <Link
+                    to="/progress"
+                    onClick={closeMobileNav}
+                    className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg border border-[#d9d9dd] text-[13px] font-medium text-[#17171c]"
+                  >
+                    <BarChart3 className="w-4 h-4 text-[#75758a]" />
+                    <span>My Progress</span>
+                  </Link>
+                  <Link
+                    to="/profile"
+                    onClick={closeMobileNav}
+                    className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg border border-[#d9d9dd] text-[13px] font-medium text-[#17171c]"
+                  >
+                    <User className="w-4 h-4 text-[#75758a]" />
+                    <span>Profile</span>
+                  </Link>
+                </div>
+                <Link
+                  to={ctaTo}
+                  onClick={closeMobileNav}
+                  className="block w-full text-center py-3 rounded-lg bg-[#17171c] text-white text-[14px] font-medium"
+                >
+                  {ctaLabel}
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => {
+                    logout();
+                    closeMobileNav();
+                  }}
+                  className="w-full flex items-center justify-center gap-2 py-2.5 text-[14px] font-medium text-red-600 hover:bg-red-50 rounded-lg cursor-pointer"
+                >
+                  <LogOut className="w-4 h-4" />
+                  <span>Sign out</span>
+                </button>
+              </>
+            ) : (
+              <div className="flex flex-col gap-2.5">
+                <Link
+                  to={ctaTo}
+                  onClick={closeMobileNav}
+                  className="w-full text-center py-3 rounded-lg bg-[#17171c] text-white text-[14px] font-medium"
+                >
+                  {completedCount > 0 ? ctaLabel : 'Start Plan →'}
+                </Link>
+                <Link
+                  to="/login"
+                  onClick={closeMobileNav}
+                  className="w-full text-center py-2.5 text-[14px] font-medium text-[#525252] hover:text-[#17171c]"
+                >
+                  Sign in
+                </Link>
+              </div>
+            )}
           </div>
         </div>
       )}
     </>
   );
 }
-
-
