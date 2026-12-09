@@ -24,7 +24,10 @@ import {
   Lightbulb,
   ArrowRight,
   SkipBack,
-  SkipForward
+  SkipForward,
+  Wrench,
+  Repeat,
+  AlertOctagon
 } from 'lucide-react';
 import { Button } from '../ui/Button.jsx';
 import { Badge } from '../ui/Badge.jsx';
@@ -562,7 +565,7 @@ export function CodePlayground({
           const hintBtn = document.createElement('button');
           hintBtn.className = 'monaco-ai-hint-btn';
           hintBtn.title = 'Get on-device Socratic AI guidance (no code spoilers)';
-          hintBtn.innerHTML = '<span>✨</span><span>Fix Hint</span>';
+          hintBtn.innerHTML = '<span>Fix Hint</span>';
 
           let hintDrawer = null;
           let currentHintLvl = 1;
@@ -571,7 +574,7 @@ export function CodePlayground({
             e.stopPropagation();
             if (hintDrawer && hintDrawer.style.display !== 'none') {
               hintDrawer.style.display = 'none';
-              hintBtn.innerHTML = '<span>✨</span><span>Fix Hint</span>';
+              hintBtn.innerHTML = '<span>Fix Hint</span>';
               try { editorRef.current?.layoutContentWidget(widget); } catch (_) {}
               return;
             }
@@ -583,11 +586,11 @@ export function CodePlayground({
             }
 
             hintDrawer.style.display = 'block';
-            hintBtn.innerHTML = '<span>✨</span><span>Hide Hint</span>';
+            hintBtn.innerHTML = '<span>Hide Hint</span>';
             hintDrawer.innerHTML = `
               <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:5px;">
                 <span style="font-size:11px;font-weight:700;color:#c2410c;display:flex;align-items:center;gap:4px;">
-                  ✨ AI Socratic Hint (${nanoCapability.status === 'available' ? 'Gemini Nano On-Device' : 'ByteLab Mentor'}) • Clue ${currentHintLvl}/3
+                  AI Socratic Hint (${nanoCapability.status === 'available' ? 'Gemini Nano On-Device' : 'ByteLab Mentor'}) • Clue ${currentHintLvl}/3
                 </span>
                 <span style="font-size:10px;color:#9a3412;font-style:italic;">Thinking...</span>
               </div>
@@ -614,7 +617,7 @@ export function CodePlayground({
               hintDrawer.innerHTML = `
                 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
                   <span style="font-size:11px;font-weight:700;color:#c2410c;display:flex;align-items:center;gap:4px;">
-                    ✨ AI Socratic Diagnosis (${res.source === 'gemini-nano' ? 'Gemini Nano On-Device' : 'ByteLab Mentor'}) • Clue ${res.level}/3
+                    AI Socratic Diagnosis (${res.source === 'gemini-nano' ? 'Gemini Nano On-Device' : 'ByteLab Mentor'}) • Clue ${res.level}/3
                   </span>
                   <span style="font-size:10px;color:#15803d;font-weight:600;background:#dcfce7;padding:1px 6px;border-radius:4px;">
                     No Code Spoilers
@@ -626,17 +629,17 @@ export function CodePlayground({
                   </div>
                 ` : ''}
                 <div style="font-size:12px;color:#292524;line-height:1.45;margin-bottom:6px;">
-                  <b>💡 Clue ${res.level}/3:</b> ${res.hint}
+                  <b>Clue ${res.level}/3:</b> ${res.hint}
                 </div>
                 ${res.fixIdea ? `
                   <div style="font-size:11.5px;color:#1e3a8a;background:#eff6ff;border-left:3px solid #3b82f6;padding:5px 8px;border-radius:0 5px 5px 0;margin-bottom:8px;line-height:1.4;">
-                    <b>🛠️ Update Idea:</b> ${res.fixIdea}
+                    <b>Update Idea:</b> ${res.fixIdea}
                   </div>
                 ` : ''}
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;padding-top:6px;border-top:1px solid #fed7aa;flex-wrap:wrap;">
                   <div style="display:flex;align-items:center;gap:6px;">
                     <button id="btn-next-clue" style="background:#ffedd5;color:#9a3412;border:1px solid #fdba74;font-size:10px;font-weight:600;padding:2px 8px;border-radius:4px;cursor:pointer;">
-                      ${res.level < 3 ? '🔄 Next Clue' : '🔄 Restart Clues'}
+                      ${res.level < 3 ? 'Next Clue' : 'Restart Clues'}
                     </button>
                     <button id="btn-drawer-run" style="background:#15803d;color:#ffffff;border:none;font-size:10px;font-weight:600;padding:2px 8px;border-radius:4px;cursor:pointer;display:inline-flex;align-items:center;gap:3px;">
                       <span>▶</span><span>Run Fix</span>
@@ -1360,7 +1363,8 @@ export function CodePlayground({
               {/* Loop Iteration Pill */}
               {loopInfo.isLoop && (
                 <span className="px-2 py-0.5 rounded-full bg-purple-950 text-purple-300 border border-purple-800 text-[11px] font-mono font-semibold flex items-center gap-1">
-                  <span>🔁 Iteration {loopInfo.currentIteration}/{loopInfo.totalIterations}</span>
+                  <Repeat className="w-3 h-3" />
+                  <span>Iteration {loopInfo.currentIteration}/{loopInfo.totalIterations}</span>
                 </span>
               )}
 
@@ -1389,7 +1393,8 @@ export function CodePlayground({
                   }`}
                   title={`Jump to exception crash at Step ${crashStepIndex + 1}`}
                 >
-                  <span>🚨 Crash</span>
+                  <AlertOctagon className="w-3 h-3" />
+                  <span>Crash</span>
                   <span className="font-mono text-[10px] bg-black/30 px-1 rounded">L{traceSteps[crashStepIndex]?.line}</span>
                 </button>
               )}
@@ -1410,7 +1415,7 @@ export function CodePlayground({
                 }`}
                 title="Get Socratic reasoning for this execution step"
               >
-                <span>✨</span>
+                <Sparkles className="w-3 h-3" />
                 <span>{showStepInsight ? 'Hide Insight' : 'Step Insight'}</span>
               </button>
 
@@ -1570,7 +1575,7 @@ export function CodePlayground({
               <div className="flex items-center justify-between flex-wrap gap-2 pb-2 border-b border-white/10">
                 <div className="flex items-center gap-2">
                   <span className="text-orange-400 font-semibold flex items-center gap-1">
-                    <span>✨</span>
+                    <Sparkles className="w-3.5 h-3.5" />
                     <span>AI Step Insight</span>
                   </span>
                   <span className="text-[10px] font-mono px-2 py-0.2 rounded-full bg-orange-950 text-orange-300 border border-orange-800">
@@ -1612,12 +1617,14 @@ export function CodePlayground({
                   <div className="text-orange-200">
                     <b className="text-orange-400">Diagnosis:</b> {stepInsight.stepDiagnosis || stepInsight.diagnosis}
                   </div>
-                  <div className="text-gray-200">
-                    <b className="text-cyan-400">💡 Socratic Clue:</b> {stepInsight.hint}
+                  <div className="text-gray-200 flex items-start gap-1.5">
+                    <Lightbulb className="w-3.5 h-3.5 text-cyan-400 shrink-0 mt-0.5" />
+                    <div><b className="text-cyan-400">Socratic Clue:</b> {stepInsight.hint}</div>
                   </div>
                   {stepInsight.fixIdea && (
-                    <div className="text-emerald-200 bg-emerald-950/40 border border-emerald-800/60 p-2 rounded">
-                      <b className="text-emerald-400">🛠️ Action Idea:</b> {stepInsight.fixIdea}
+                    <div className="text-emerald-200 bg-emerald-950/40 border border-emerald-800/60 p-2 rounded flex items-start gap-1.5">
+                      <Wrench className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                      <div><b className="text-emerald-400">Action Idea:</b> {stepInsight.fixIdea}</div>
                     </div>
                   )}
                 </div>
@@ -1972,7 +1979,7 @@ export function CodePlayground({
                 <div className="flex items-center justify-between flex-wrap gap-2">
                   <div className="flex items-center gap-2">
                     <div className="w-7 h-7 rounded-full bg-orange-100 text-orange-700 flex items-center justify-center font-bold text-[13px]">
-                      💡
+                      <Lightbulb className="w-4 h-4" />
                     </div>
                     <div>
                       <h5 className="text-[14px] font-semibold text-[#1c1917] flex items-center gap-1.5">
@@ -2042,8 +2049,8 @@ export function CodePlayground({
                       )}
 
                       <div className="p-3 bg-white/90 rounded-[8px] border border-orange-100 text-[12.5px] text-[#292524] leading-relaxed">
-                        <span className="font-bold text-stone-800 block mb-0.5 flex items-center gap-1.5">
-                          <span>💡</span>
+                        <span className="font-bold text-stone-800 mb-0.5 flex items-center gap-1.5">
+                          <Lightbulb className="w-3.5 h-3.5 text-cyan-700" />
                           Socratic Clue ({activeAiHint.level}/3):
                         </span>
                         {activeAiHint.hint}
@@ -2051,8 +2058,8 @@ export function CodePlayground({
 
                       {activeAiHint.fixIdea && (
                         <div className="p-3 bg-blue-50/70 rounded-[8px] border-l-4 border-blue-500 text-[12.5px] text-blue-950 leading-relaxed">
-                          <span className="font-bold text-blue-900 block mb-0.5 flex items-center gap-1.5">
-                            <span>🛠️</span>
+                          <span className="font-bold text-blue-900 mb-0.5 flex items-center gap-1.5">
+                            <Wrench className="w-3.5 h-3.5 text-blue-800" />
                             Actionable Updation Idea:
                           </span>
                           {activeAiHint.fixIdea}
@@ -2162,18 +2169,21 @@ export function CodePlayground({
                           </span>
 
                           {!tc.passed && !tc.isHidden && diff.hasCaseMismatch && (
-                            <div className="mt-1 text-[11px] font-sans font-normal text-amber-800 bg-amber-50 px-2 py-0.5 rounded border border-amber-200 inline-block">
-                              ⚠️ Case mismatch detected (e.g. upper vs lower case)
+                            <div className="mt-1 text-[11px] font-sans font-normal text-amber-800 bg-amber-50 px-2 py-0.5 rounded border border-amber-200 inline-flex items-center gap-1">
+                              <AlertTriangle className="w-3 h-3 shrink-0" />
+                              <span>Case mismatch detected (e.g. upper vs lower case)</span>
                             </div>
                           )}
                           {!tc.passed && !tc.isHidden && diff.hasTrailingSpaceMismatch && (
-                            <div className="mt-1 text-[11px] font-sans font-normal text-amber-800 bg-amber-50 px-2 py-0.5 rounded border border-amber-200 inline-block">
-                              ⚠️ Trailing whitespace mismatch
+                            <div className="mt-1 text-[11px] font-sans font-normal text-amber-800 bg-amber-50 px-2 py-0.5 rounded border border-amber-200 inline-flex items-center gap-1">
+                              <AlertTriangle className="w-3 h-3 shrink-0" />
+                              <span>Trailing whitespace mismatch</span>
                             </div>
                           )}
                           {!tc.passed && !tc.isHidden && diff.hasExtraPrefix && (
-                            <div className="mt-1 text-[11px] font-sans font-normal text-amber-800 bg-amber-50 px-2 py-0.5 rounded border border-amber-200 inline-block">
-                              ⚠️ Output contains extra prefix text before expected answer (e.g. input prompt)
+                            <div className="mt-1 text-[11px] font-sans font-normal text-amber-800 bg-amber-50 px-2 py-0.5 rounded border border-amber-200 inline-flex items-center gap-1">
+                              <AlertTriangle className="w-3 h-3 shrink-0" />
+                              <span>Output contains extra prefix text before expected answer (e.g. input prompt)</span>
                             </div>
                           )}
 
@@ -2224,7 +2234,7 @@ export function CodePlayground({
                               <div className="flex items-center justify-between flex-wrap gap-2 pb-2 border-b border-orange-100">
                                 <div className="flex items-center gap-2">
                                   <span className="font-semibold text-orange-900 flex items-center gap-1">
-                                    <span>✨</span>
+                                    <Sparkles className="w-3.5 h-3.5 text-orange-600" />
                                     <span>Socratic Logic Clue for Test {idx + 1}</span>
                                   </span>
                                   <span className="text-[10px] font-mono px-2 py-0.2 rounded-full bg-orange-100 text-orange-800">
@@ -2262,12 +2272,14 @@ export function CodePlayground({
                                     <b className="text-orange-800">Diagnosis:</b> {hintState.data.logicDiagnosis}
                                   </div>
                                 )}
-                                <div className="text-stone-800">
-                                  <b className="text-cyan-700">💡 Clue:</b> {hintState.data.hint}
+                                <div className="text-stone-800 flex items-start gap-1.5">
+                                  <Lightbulb className="w-3.5 h-3.5 text-cyan-700 shrink-0 mt-0.5" />
+                                  <div><b className="text-cyan-700">Clue:</b> {hintState.data.hint}</div>
                                 </div>
                                 {hintState.data.fixIdea && (
-                                  <div className="p-2 rounded bg-blue-50/70 border-l-3 border-blue-500 text-blue-950">
-                                    <b className="text-blue-900">🛠️ Updation Idea:</b> {hintState.data.fixIdea}
+                                  <div className="p-2 rounded bg-blue-50/70 border-l-3 border-blue-500 text-blue-950 flex items-start gap-1.5">
+                                    <Wrench className="w-3.5 h-3.5 text-blue-800 shrink-0 mt-0.5" />
+                                    <div><b className="text-blue-900">Updation Idea:</b> {hintState.data.fixIdea}</div>
                                   </div>
                                 )}
                               </div>

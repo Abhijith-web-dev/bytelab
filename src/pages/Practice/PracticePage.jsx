@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { Play, Code, CheckCircle2, AlertTriangle, Lightbulb, RotateCcw, ChevronRight, BookOpen, Layers, Bug, Sparkles } from 'lucide-react';
+import { Play, Code, CheckCircle2, AlertTriangle, Lightbulb, RotateCcw, ChevronRight, BookOpen, Layers, Bug, Sparkles, Wrench } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { Button } from '../../components/ui/Button.jsx';
 import { Badge } from '../../components/ui/Badge.jsx';
@@ -283,7 +283,7 @@ export function PracticePage() {
                 <div className="flex items-center justify-between flex-wrap gap-2">
                   <div className="flex items-center gap-2">
                     <span className="w-7 h-7 rounded-full bg-orange-100 text-orange-700 flex items-center justify-center font-bold text-[13px]">
-                      💡
+                      <Lightbulb className="w-4 h-4" />
                     </span>
                     <div>
                       <h4 className="text-[14px] font-semibold text-[#1c1917] flex items-center gap-1.5">
@@ -313,8 +313,9 @@ export function PracticePage() {
                 {activeLogicHint && (
                   <div className="p-3 bg-white/95 rounded-[10px] border border-orange-200/80 space-y-2 text-[12.5px] leading-relaxed">
                     <div className="flex items-center justify-between pb-1.5 border-b border-orange-100 text-[11px]">
-                      <span className="font-semibold text-orange-900">
-                        ✨ Socratic Clue ({activeLogicHint.level}/3) • {activeLogicHint.source === 'gemini-nano' ? 'Chrome Gemini Nano' : 'ByteLab Mentor'}
+                      <span className="font-semibold text-orange-900 inline-flex items-center gap-1.5">
+                        <Sparkles className="w-3.5 h-3.5 text-orange-600" />
+                        <span>Socratic Clue ({activeLogicHint.level}/3) • {activeLogicHint.source === 'gemini-nano' ? 'Chrome Gemini Nano' : 'ByteLab Mentor'}</span>
                       </span>
                       <div className="flex items-center gap-1">
                         {[1, 2, 3].map(lvl => (
@@ -339,12 +340,14 @@ export function PracticePage() {
                         <b className="text-orange-800">Diagnosis:</b> {activeLogicHint.logicDiagnosis}
                       </div>
                     )}
-                    <div className="text-stone-800">
-                      <b className="text-cyan-800">💡 Clue:</b> {activeLogicHint.hint}
+                    <div className="text-stone-800 flex items-start gap-1.5">
+                      <Lightbulb className="w-4 h-4 text-cyan-700 shrink-0 mt-0.5" />
+                      <div><b className="text-cyan-800">Clue:</b> {activeLogicHint.hint}</div>
                     </div>
                     {activeLogicHint.fixIdea && (
-                      <div className="p-2.5 rounded-[8px] bg-blue-50/70 border-l-4 border-blue-500 text-blue-950">
-                        <b className="text-blue-900">🛠️ Actionable Update Idea:</b> {activeLogicHint.fixIdea}
+                      <div className="p-2.5 rounded-[8px] bg-blue-50/70 border-l-4 border-blue-500 text-blue-950 flex items-start gap-1.5">
+                        <Wrench className="w-4 h-4 text-blue-800 shrink-0 mt-0.5" />
+                        <div><b className="text-blue-900">Actionable Update Idea:</b> {activeLogicHint.fixIdea}</div>
                       </div>
                     )}
                   </div>

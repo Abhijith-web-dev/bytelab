@@ -23,7 +23,8 @@ import {
   Users,
   Clock,
   TrendingUp,
-  Radio
+  Radio,
+  Target
 } from 'lucide-react';
 import { Button } from '../../components/ui/Button.jsx';
 import { Badge } from '../../components/ui/Badge.jsx';
@@ -407,7 +408,7 @@ export function LeaderboardPage() {
           }`}>
             <div className="flex items-center gap-3.5">
               <div className="w-11 h-11 rounded-full bg-[#17171c] text-white flex items-center justify-center font-bold text-[18px] shrink-0 shadow-xs">
-                {rivalMilestone.isCrown ? '👑' : '🎯'}
+                {rivalMilestone.isCrown ? <Crown className="w-5 h-5 text-amber-400" /> : <Target className="w-5 h-5 text-white" />}
               </div>
               <div className="space-y-0.5">
                 <div className="flex items-center gap-2">
@@ -504,8 +505,8 @@ export function LeaderboardPage() {
               {/* Rank 2 - Silver (if 2+ students) */}
               {top3.length >= 2 && (
                 <div className="p-6 rounded-[20px] bg-white border border-[#d9d9dd] text-center space-y-3 relative order-2 sm:order-1 hover:border-[#17171c] hover:shadow-xs transition-all">
-                  <div className="w-12 h-12 mx-auto rounded-full bg-slate-100 text-slate-800 flex items-center justify-center font-bold text-[18px] border border-slate-300 shadow-2xs">
-                    🥈
+                  <div className="w-12 h-12 mx-auto rounded-full bg-slate-100 text-slate-700 flex items-center justify-center font-bold text-[18px] border border-slate-300 shadow-2xs">
+                    <Medal className="w-6 h-6" />
                   </div>
                   <div className="space-y-0.5">
                     <span className="text-[11px] font-bold uppercase tracking-wider text-slate-700 bg-slate-100 px-2.5 py-0.5 rounded-full">
@@ -516,8 +517,8 @@ export function LeaderboardPage() {
                   </div>
                   <div className="pt-3 border-t border-[#d9d9dd]/60 flex items-center justify-around text-[12px] font-mono">
                     <span className="font-bold text-[#17171c]">{top3[1]?.points || top3[1]?.score} pts</span>
-                    <span>⏱️ {top3[1]?.focusMinutes || 0}m</span>
-                    <span className="text-amber-600">🔥 {top3[1]?.streak || 1}d</span>
+                    <span className="inline-flex items-center gap-1"><Clock className="w-3.5 h-3.5" /> {top3[1]?.focusMinutes || 0}m</span>
+                    <span className="text-amber-600 inline-flex items-center gap-1"><Flame className="w-3.5 h-3.5" /> {top3[1]?.streak || 1}d</span>
                   </div>
                 </div>
               )}
@@ -527,19 +528,20 @@ export function LeaderboardPage() {
                 top3.length >= 3 ? 'order-1 sm:order-2 sm:-translate-y-2' : (top3.length === 2 ? 'order-1' : 'order-1')
               }`}>
                 <div className="w-14 h-14 mx-auto rounded-full bg-gradient-to-br from-amber-200 to-amber-400 text-amber-950 flex items-center justify-center font-bold text-[22px] border-2 border-amber-300 shadow-xs">
-                  🥇
+                  <Trophy className="w-7 h-7" />
                 </div>
                 <div className="space-y-0.5">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-amber-900 bg-amber-200/80 px-3 py-0.5 rounded-full">
-                    👑 Champion • Rank 1
+                  <span className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-amber-900 bg-amber-200/80 px-3 py-0.5 rounded-full">
+                    <Crown className="w-3.5 h-3.5" />
+                    <span>Champion • Rank 1</span>
                   </span>
                   <h3 className="text-[19px] font-bold text-[#17171c] pt-1 truncate">{top3[0]?.displayName}</h3>
                   <p className="text-[12px] text-[#75758a] font-mono font-medium">{top3[0]?.badge || 'Python Prodigy'}</p>
                 </div>
                 <div className="pt-3.5 border-t border-amber-200/80 flex items-center justify-around text-[13px] font-mono font-semibold">
                   <span className="text-[#17171c]">{top3[0]?.points || top3[0]?.score} pts</span>
-                  <span className="text-[#003c33]">⏱️ {top3[0]?.focusMinutes || 0}m focus</span>
-                  <span className="text-amber-600">🔥 {top3[0]?.streak || 1}d streak</span>
+                  <span className="text-[#003c33] inline-flex items-center gap-1"><Clock className="w-3.5 h-3.5" /> {top3[0]?.focusMinutes || 0}m focus</span>
+                  <span className="text-amber-600 inline-flex items-center gap-1"><Flame className="w-3.5 h-3.5" /> {top3[0]?.streak || 1}d streak</span>
                 </div>
               </div>
 
@@ -547,7 +549,7 @@ export function LeaderboardPage() {
               {top3.length >= 3 && (
                 <div className="p-6 rounded-[20px] bg-white border border-[#d9d9dd] text-center space-y-3 relative order-3 hover:border-[#17171c] hover:shadow-xs transition-all">
                   <div className="w-12 h-12 mx-auto rounded-full bg-amber-50 text-amber-800 flex items-center justify-center font-bold text-[18px] border border-amber-200 shadow-2xs">
-                    🥉
+                    <Medal className="w-6 h-6" />
                   </div>
                   <div className="space-y-0.5">
                     <span className="text-[11px] font-bold uppercase tracking-wider text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full">
@@ -558,8 +560,8 @@ export function LeaderboardPage() {
                   </div>
                   <div className="pt-3 border-t border-[#d9d9dd]/60 flex items-center justify-around text-[12px] font-mono">
                     <span className="font-bold text-[#17171c]">{top3[2]?.points || top3[2]?.score} pts</span>
-                    <span>⏱️ {top3[2]?.focusMinutes || 0}m</span>
-                    <span className="text-amber-600">🔥 {top3[2]?.streak || 1}d</span>
+                    <span className="inline-flex items-center gap-1"><Clock className="w-3.5 h-3.5" /> {top3[2]?.focusMinutes || 0}m</span>
+                    <span className="text-amber-600 inline-flex items-center gap-1"><Flame className="w-3.5 h-3.5" /> {top3[2]?.streak || 1}d</span>
                   </div>
                 </div>
               )}
@@ -682,11 +684,11 @@ export function LeaderboardPage() {
                         >
                           <td className="p-4 font-mono font-bold">
                             {student.rank === 1 ? (
-                              <span className="text-[16px]">🥇 1</span>
+                              <span className="inline-flex items-center gap-1.5 text-[15px] text-amber-600"><Trophy className="w-4 h-4" /> 1</span>
                             ) : student.rank === 2 ? (
-                              <span className="text-[16px]">🥈 2</span>
+                              <span className="inline-flex items-center gap-1.5 text-[15px] text-slate-500"><Medal className="w-4 h-4" /> 2</span>
                             ) : student.rank === 3 ? (
-                              <span className="text-[16px]">🥉 3</span>
+                              <span className="inline-flex items-center gap-1.5 text-[15px] text-amber-700"><Medal className="w-4 h-4" /> 3</span>
                             ) : (
                               <span className="text-[#75758a]">#{student.rank}</span>
                             )}

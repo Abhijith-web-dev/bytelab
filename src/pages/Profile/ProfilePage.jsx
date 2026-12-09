@@ -189,10 +189,15 @@ export function ProfilePage() {
               <span className="text-[#75758a]">
                 Tier Progress: <strong className="text-[#17171c]">{userLevel.currentXP} XP</strong>
               </span>
-              <span className="text-[#75758a]">
+              <span className="text-[#75758a] inline-flex items-center gap-1">
                 {userLevel.nextLevelXP
                   ? `${userLevel.xpRemaining} XP to Level ${userLevel.level + 1}`
-                  : 'Max Level Attained 🏆'}
+                  : (
+                    <>
+                      <span>Max Level Attained</span>
+                      <Trophy className="w-3.5 h-3.5 text-amber-500" />
+                    </>
+                  )}
               </span>
             </div>
             <div className="w-full h-2.5 bg-[#eeece7] rounded-full overflow-hidden">

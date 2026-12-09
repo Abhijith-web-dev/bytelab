@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
-import { Clock, CheckCircle2, XCircle, Award, AlertCircle, ArrowLeft, ArrowRight, RotateCcw, Sparkles } from 'lucide-react';
+import { Clock, CheckCircle2, XCircle, Award, AlertCircle, ArrowLeft, ArrowRight, RotateCcw, Sparkles, Lightbulb, Trophy } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { Button } from '../../components/ui/Button.jsx';
 import { Badge } from '../../components/ui/Badge.jsx';
@@ -249,8 +249,15 @@ export function TestSessionPage() {
                 <Award className="w-6 h-6" />
               </div>
 
-              <h1 className="text-[28px] font-semibold text-[#000000] tracking-tight">
-                {evaluationResult.passed ? 'Assessment Passed! 🎉' : 'Assessment Completed'}
+              <h1 className="text-[28px] font-semibold text-[#000000] tracking-tight inline-flex items-center justify-center gap-2">
+                {evaluationResult.passed ? (
+                  <>
+                    <span>Assessment Passed!</span>
+                    <Trophy className="w-6 h-6 text-emerald-600" />
+                  </>
+                ) : (
+                  'Assessment Completed'
+                )}
               </h1>
 
               <div className="text-[44px] font-bold text-[#000000] font-mono">
@@ -370,9 +377,10 @@ export function TestSessionPage() {
                     </div>
 
                     {d.explanation && (
-                      <p className="text-[12px] text-[#525252] mt-2 leading-relaxed bg-black/5 p-2 rounded-[6px]">
-                        💡 <b>Explanation:</b> {d.explanation}
-                      </p>
+                      <div className="text-[12px] text-[#525252] mt-2 leading-relaxed bg-black/5 p-2 rounded-[6px] flex items-start gap-1.5">
+                        <Lightbulb className="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5" />
+                        <span><b>Explanation:</b> {d.explanation}</span>
+                      </div>
                     )}
                   </div>
                 ))}

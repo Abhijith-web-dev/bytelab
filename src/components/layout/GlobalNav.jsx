@@ -322,6 +322,13 @@ export function GlobalNav() {
                   </div>
                 )}
               </div>
+              {/* Direct Link: Project QR Generator for 1-click easy access */}
+              <Link
+                to="/qr-generator"
+                className={navTriggerClass(location.pathname.startsWith('/qr-generator'))}
+              >
+                <span>Project QR</span>
+              </Link>
             </nav>
           </div>
 

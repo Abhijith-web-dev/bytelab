@@ -102,7 +102,7 @@ const RELEASES = [
       },
       {
         title: 'Inline Ghost Variable Pills & Loop Navigation',
-        desc: 'Live inline cyan pills display variable mutations directly on the active code line (e.g. `// total = 15, count = 3`). Jump between loop iterations (`⏮ Iter` / `Iter ⏭`) and jump directly to crash exceptions (`[🚨 Crash]`).',
+        desc: 'Live inline cyan pills display variable mutations directly on the active code line (e.g. `// total = 15, count = 3`). Jump between loop iterations (`Iter` prev/next) and jump directly to crash exceptions (`[Crash]`).',
         icon: Terminal,
         tag: 'Editor UX'
       },
@@ -126,7 +126,7 @@ const RELEASES = [
       },
       {
         title: 'Practice Challenge Logic Diagnostic Layer',
-        desc: 'New output diff inspector detects subtle casing mismatches, trailing whitespace, missing return statements, and off-by-one errors. Launch `[🐞 Debug Test Case]` directly into the tracer.',
+        desc: 'New output diff inspector detects subtle casing mismatches, trailing whitespace, missing return statements, and off-by-one errors. Launch `[Debug Test Case]` directly into the tracer.',
         icon: Cpu,
         tag: 'Practice IDE'
       }
@@ -452,8 +452,9 @@ export function UpdatesPage() {
                           {release.version}
                         </span>
                         {release.isLatest && (
-                          <span className="px-2.5 py-0.5 rounded-full bg-amber-100 border border-amber-300 text-amber-900 text-[11px] font-bold uppercase tracking-wider">
-                            ✨ Latest Production Release
+                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-100 border border-amber-300 text-amber-900 text-[11px] font-bold uppercase tracking-wider">
+                            <Sparkles className="w-3 h-3" />
+                            <span>Latest Production Release</span>
                           </span>
                         )}
                         <span className="text-[12px] text-[#75758a] font-mono">

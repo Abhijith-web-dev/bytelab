@@ -710,12 +710,20 @@ export function LessonPage() {
                         </div>
                         <div>
                           <div className="flex items-center gap-2">
-                            <h3 className="text-[18px] font-bold tracking-tight text-[#23251d]">
-                              {score.percentage === 100
-                                ? 'Perfect Score! 🎯'
-                                : isPassed
-                                ? 'Workout Complete! ✨'
-                                : 'Workout Finished'}
+                            <h3 className="text-[18px] font-bold tracking-tight text-[#23251d] inline-flex items-center gap-2">
+                              {score.percentage === 100 ? (
+                                <>
+                                  <span>Perfect Score!</span>
+                                  <Target className="w-4 h-4 text-[#2c8c66]" />
+                                </>
+                              ) : isPassed ? (
+                                <>
+                                  <span>Workout Complete!</span>
+                                  <Sparkles className="w-4 h-4 text-[#f7a501]" />
+                                </>
+                              ) : (
+                                'Workout Finished'
+                              )}
                             </h3>
                             <span className="px-2.5 py-0.5 rounded-[6px] text-[11px] font-semibold bg-white border border-[#bfc1b7] text-[#23251d]">
                               +20 XP
@@ -813,9 +821,12 @@ export function LessonPage() {
                     </div>
 
                     {quizSubmitted && q.explanation && (
-                      <div className="mt-3.5 p-3.5 bg-[#dceaf6] rounded-[6px] border border-[#2c84e0]/30 text-[13px] text-[#23251d] leading-relaxed">
-                        <span className="font-bold text-[#23251d] mr-2">💡 Explanation:</span>
-                        <span>{q.explanation}</span>
+                      <div className="mt-3.5 p-3.5 bg-[#dceaf6] rounded-[6px] border border-[#2c84e0]/30 text-[13px] text-[#23251d] leading-relaxed flex items-start gap-2">
+                        <Lightbulb className="w-4 h-4 text-[#2c84e0] shrink-0 mt-0.5" />
+                        <div>
+                          <span className="font-bold text-[#23251d] mr-2">Explanation:</span>
+                          <span>{q.explanation}</span>
+                        </div>
                       </div>
                     )}
                   </div>

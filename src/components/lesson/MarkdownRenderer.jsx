@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeSanitize from 'rehype-sanitize';
-import { Play, Copy, Check } from 'lucide-react';
+import { Play, Copy, Check, BookOpen, Lightbulb, AlertTriangle, CheckCircle2 } from 'lucide-react';
 import { Button } from '../ui/Button.jsx';
 
 function CodeBlockWithActions({ codeText, language, onTryCode }) {
@@ -136,12 +136,12 @@ export function MarkdownRendererComponent({ content = '', onTryCode }) {
               important: 'bg-[#e7d8ee] border-[#7c44a6] text-[#23251d]'
             };
 
-            const alertEmoji = {
-              note: '📘',
-              tip: '💡',
-              warning: '⚠️',
-              caution: '⚠️',
-              important: '✅'
+            const alertIcon = {
+              note: <BookOpen className="w-4 h-4 text-[#2c84e0]" />,
+              tip: <Lightbulb className="w-4 h-4 text-[#2c8c66]" />,
+              warning: <AlertTriangle className="w-4 h-4 text-[#cd4239]" />,
+              caution: <AlertTriangle className="w-4 h-4 text-[#cd4239]" />,
+              important: <CheckCircle2 className="w-4 h-4 text-[#7c44a6]" />
             };
 
             return (
@@ -149,8 +149,8 @@ export function MarkdownRendererComponent({ content = '', onTryCode }) {
                 aria-label={`${alertType} callout`}
                 className={`my-5 p-4 rounded-[6px] border-l-4 flex items-start gap-3 text-[14.5px] leading-relaxed ${alertStyles[alertType]}`}
               >
-                <span className="text-[16px] leading-none shrink-0 mt-0.5" aria-hidden="true">
-                  {alertEmoji[alertType]}
+                <span className="shrink-0 mt-0.5" aria-hidden="true">
+                  {alertIcon[alertType]}
                 </span>
                 <div className="flex-1 font-normal">{cleanChildren}</div>
               </aside>

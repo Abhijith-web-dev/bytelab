@@ -279,7 +279,7 @@ print(greet("ByteLab"))`}
                     <div className="p-2 rounded bg-white border border-[#e5e5e5]"><b>[⏮ BP] / [⏭ BP]</b><br /><span className="text-[#75758a] font-sans">Jump to prior/next breakpoint</span></div>
                     <div className="p-2 rounded bg-white border border-[#e5e5e5]"><b>[⏮ Iter] / [Iter ⏭]</b><br /><span className="text-[#75758a] font-sans">Skip across loop iterations</span></div>
                     <div className="p-2 rounded bg-white border border-[#e5e5e5]"><b>[▶ Play / ⏸ Pause]</b><br /><span className="text-[#75758a] font-sans">Continuous step replay</span></div>
-                    <div className="p-2 rounded bg-white border border-[#e5e5e5]"><b>[🚨 Crash]</b><br /><span className="text-[#75758a] font-sans">Jump instantly to exception</span></div>
+                    <div className="p-2 rounded bg-white border border-[#e5e5e5]"><b>[Crash]</b><br /><span className="text-[#75758a] font-sans">Jump instantly to exception</span></div>
                   </div>
                 </div>
               </div>
@@ -354,7 +354,7 @@ print(greet("ByteLab"))`}
                 <div className="p-4 rounded-[14px] bg-[#fafafa] border border-[#e5e5e5] space-y-2">
                   <h4 className="font-semibold text-[14px] text-[#17171c]">One-Click Debug Test Case</h4>
                   <p className="text-[13px] text-[#75758a] leading-relaxed">
-                    Click <b>[🐞 Debug Test Case]</b> on any failing test case. ByteLab will automatically inject the test's input arguments and setup harness directly into the Time-Travel Debugger so you can trace your logic step-by-step.
+                    Click <b>[Debug Test Case]</b> on any failing test case. ByteLab will automatically inject the test's input arguments and setup harness directly into the Time-Travel Debugger so you can trace your logic step-by-step.
                   </p>
                 </div>
               </div>
