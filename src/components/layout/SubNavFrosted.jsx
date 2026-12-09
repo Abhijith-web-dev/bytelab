@@ -16,7 +16,7 @@ export function SubNavFrosted({
   const { isFocusMode } = useUIStore();
   
   return (
-    <div className={`sticky ${isFocusMode ? 'top-0' : 'top-[58px]'} z-30 w-full h-[52px] bg-white/95 backdrop-blur-md border-b border-[#d9d9dd] select-none transition-all`}>
+    <div className={`sticky ${isFocusMode ? 'top-0' : 'top-[64px]'} z-30 w-full h-[52px] bg-white/95 backdrop-blur-md border-b border-[#d9d9dd] select-none transition-all`}>
       <div className="max-w-[1440px] h-full mx-auto px-4 md:px-8 flex items-center justify-between">
         {/* Left: Title and Breadcrumbs */}
         <div className="flex items-center gap-2 overflow-hidden">

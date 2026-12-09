@@ -25,24 +25,38 @@ export function CourseOverviewPage() {
 
   const completionPercent = getCourseCompletionPercentage();
   const hierarchy = getNavigationHierarchy(courseId);
+  const coreDays = hierarchy.filter(h => !h.isSupplementary && /^day-\d+/.test(h.chapterId));
+  const totalCoreDays = coreDays.length || 46;
+  const completedCoreCount = coreDays.filter(h => completedChapters.includes(h.chapterId)).length;
 
-  // Find first uncompleted chapter
-  const nextItem = hierarchy.find(h => !completedChapters.includes(h.chapterId)) || hierarchy[0];
+  // Find first uncompleted core day
+  const nextItem = coreDays.find(h => !completedChapters.includes(h.chapterId)) || coreDays[0] || hierarchy[0];
+  const nextDayNumber = nextItem?.courseDayNumber || nextItem?.dayNumber || (completedCoreCount + 1);
 
   return (
     <div className="flex flex-col min-h-screen bg-white">
       <SubNavFrosted
         title={course.title}
-        subtitle={course.code}
         breadcrumbs={[
-          { label: 'Courses', path: '/courses' },
-          { label: course.code, path: `/courses/${courseId}` }
+          { label: 'Courses', path: '/courses' }
         ]}
-        ctaLabel={completedChapters.length > 0 ? "Continue Course" : "Start 46-Day Plan"}
-        ctaLink={`/courses/${courseId}/chapter/${nextItem?.chapterId || 'day-01'}`}
+        rightElement={
+          <div className="flex items-center gap-2.5 text-[12px] font-mono">
+            <span className="text-[#75758a] whitespace-nowrap">
+              Day {completedCoreCount} / {totalCoreDays}
+            </span>
+            <div className="w-14 sm:w-24 h-1.5 bg-[#eeece7] rounded-full overflow-hidden">
+              <div
+                className="h-full bg-[#17171c] rounded-full transition-all duration-300"
+                style={{ width: `${completionPercent}%` }}
+              />
+            </div>
+            <span className="font-semibold text-[#17171c]">{completionPercent}%</span>
+          </div>
+        }
       />
 
-      <main className="max-w-[1280px] mx-auto w-full px-4 md:px-8 py-10 sm:py-14 space-y-12">
+      <main className="max-w-[1280px] mx-auto w-full px-4 md:px-8 pt-10 sm:pt-14 pb-24 lg:pb-14 space-y-12">
         {/* Course Header Banner */}
         <div className="p-8 sm:p-10 rounded-[22px] bg-[#eeece7]/40 border border-[#d9d9dd] space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -94,7 +108,7 @@ export function CourseOverviewPage() {
             <ProgressBar
               value={completionPercent}
               showLabel={true}
-              label={`Course Progress: ${completedChapters.length} of ${hierarchy.length} Days Completed`}
+              label={`Course Progress: ${completedCoreCount} of ${totalCoreDays} Days Completed`}
               barColor="bg-[#17171c]"
             />
           </div>
@@ -302,6 +316,22 @@ export function CourseOverviewPage() {
           </div>
         </section>
       </main>
+
+      {/* Mobile Fixed Bottom CTA Bar */}
+      <div className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#d9d9dd] p-3">
+        <Link
+          to={`/courses/${courseId}/chapter/${nextItem?.chapterId || 'day-01'}`}
+          className="block w-full"
+        >
+          <Button variant="primary" size="md" className="w-full justify-center">
+            <span>
+              {completedCoreCount === 0
+                ? 'Start Day 1 →'
+                : `Continue Day ${nextDayNumber} →`}
+            </span>
+          </Button>
+        </Link>
+      </div>
     </div>
   );
 }

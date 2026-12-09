@@ -51,6 +51,9 @@ export function ProgressDashboardPage() {
   const courseId = 'python-programming';
   const course = getCourse(courseId);
   const hierarchy = getNavigationHierarchy(courseId);
+  const coreDays = hierarchy.filter(h => !h.isSupplementary && /^day-\d+/.test(h.chapterId));
+  const totalCoreDays = coreDays.length || 46;
+  const completedCoreCount = coreDays.filter(h => completedChapters.includes(h.chapterId)).length;
   const courseCompletionPercent = getCourseCompletionPercentage();
   const coMastery = getOutcomeMastery();
   const testHistory = Object.values(testScores);
@@ -61,8 +64,8 @@ export function ProgressDashboardPage() {
     description: 'Track your university syllabus course outcome mastery, unit completion, and hands-on coding milestones.'
   });
 
-  // Find first uncompleted day in the entire course
-  const nextGlobalItem = hierarchy.find(h => !completedChapters.includes(h.chapterId)) || hierarchy[0];
+  // Find first uncompleted core day in the entire course
+  const nextGlobalItem = coreDays.find(h => !completedChapters.includes(h.chapterId)) || coreDays[0] || hierarchy[0];
 
   const handleUnitClick = (unitId, source = 'progress_unit_card') => {
     trackUnitNavigation({ courseId, unitId, fromSource: source });
@@ -72,7 +75,7 @@ export function ProgressDashboardPage() {
     <div className="flex flex-col min-h-screen bg-white">
       <SubNavFrosted
         title="Outcome Analytics & Mastery"
-        subtitle={`${course.code} • ${completedChapters.length} of ${hierarchy.length} Days Completed`}
+        subtitle={`${course.code} • ${completedCoreCount} of ${totalCoreDays} Days Completed`}
         breadcrumbs={[
           { label: 'Courses', path: '/courses' },
           { label: course.code, path: `/courses/${courseId}` },
@@ -95,7 +98,7 @@ export function ProgressDashboardPage() {
             </div>
             <ProgressBar value={courseCompletionPercent} size="sm" barColor="bg-[#17171c]" />
             <div className="text-[11px] text-[#75758a] font-mono pt-1">
-              {completedChapters.length} of {hierarchy.length} Days Finished
+              {completedCoreCount} of {totalCoreDays} Days Finished
             </div>
           </div>
 

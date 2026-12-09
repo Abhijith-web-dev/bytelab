@@ -595,8 +595,10 @@ export const useProgressStore = create((set, get) => ({
   getCourseCompletionPercentage: () => {
     const state = get();
     const hierarchy = getNavigationHierarchy(state.courseId);
-    const totalChapters = hierarchy.length || 46;
-    return Math.min(100, Math.round((state.completedChapters.length / totalChapters) * 100));
+    const coreDays = hierarchy.filter(h => !h.isSupplementary && /^day-\d+/.test(h.chapterId));
+    const totalCoreDays = coreDays.length || 46;
+    const completedCoreCount = coreDays.filter(h => state.completedChapters.includes(h.chapterId)).length;
+    return Math.min(100, Math.round((completedCoreCount / totalCoreDays) * 100));
   }
 }));
 
