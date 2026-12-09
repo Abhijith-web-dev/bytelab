@@ -353,7 +353,7 @@ export function LessonPage() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-white">
+    <div className="flex flex-col min-h-screen bg-[#eeefe9] text-[#4d4f46]">
       {/* Top Context SubNav */}
       <SubNavFrosted
         title={cleanTitle}
@@ -370,7 +370,7 @@ export function LessonPage() {
             {/* Mobile Syllabus Drawer Trigger */}
             <button
               onClick={toggleMobileCurriculum}
-              className="md:hidden flex items-center justify-center w-8 h-8 sm:w-auto sm:h-auto sm:px-3 sm:py-1.5 rounded-full bg-white border border-[#d9d9dd] text-[12px] font-medium text-[#17171c] hover:bg-[#fafafa] active:scale-95 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#17171c]"
+              className="md:hidden flex items-center justify-center w-8 h-8 sm:w-auto sm:h-auto sm:px-3 sm:py-1.5 rounded-[6px] bg-white border border-[#bfc1b7] text-[12px] font-medium text-[#23251d] hover:bg-[#e5e7e0] active:scale-95 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2c84e0]"
               aria-label="Open Syllabus Menu"
             >
               <Menu className="w-4 h-4 sm:w-3.5 sm:h-3.5 sm:mr-1" />
@@ -380,10 +380,10 @@ export function LessonPage() {
             {/* Focus Mode Switcher */}
             <button
               onClick={toggleFocusMode}
-              className={`flex items-center justify-center w-8 h-8 sm:w-auto sm:h-auto sm:px-3 sm:py-1.5 rounded-full text-[12px] font-medium transition-all cursor-pointer shrink-0 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#17171c] ${
+              className={`flex items-center justify-center w-8 h-8 sm:w-auto sm:h-auto sm:px-3 sm:py-1.5 rounded-[6px] text-[12px] font-medium transition-all cursor-pointer shrink-0 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2c84e0] ${
                 isFocusMode
-                  ? 'bg-[#17171c] text-white shadow-xs'
-                  : 'bg-white text-[#575768] hover:text-[#17171c] border border-[#d9d9dd] hover:bg-[#fafafa]'
+                  ? 'bg-[#23251d] text-white'
+                  : 'bg-white text-[#4d4f46] hover:text-[#23251d] border border-[#bfc1b7] hover:bg-[#e5e7e0]'
               }`}
               title={isFocusMode ? "Exit Focus Mode" : "Enter Focus Mode"}
               aria-label={isFocusMode ? "Exit Focus Mode" : "Enter Focus Mode"}
@@ -401,16 +401,16 @@ export function LessonPage() {
               onClick={toggleStoryMode}
               role="switch"
               aria-checked={isStoryMode}
-              className={`flex items-center justify-center w-8 h-8 sm:w-auto sm:h-auto sm:px-3 sm:py-1.5 rounded-full text-[12px] font-medium transition-all cursor-pointer shrink-0 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] ${
+              className={`flex items-center justify-center w-8 h-8 sm:w-auto sm:h-auto sm:px-3 sm:py-1.5 rounded-[6px] text-[12px] font-medium transition-all cursor-pointer shrink-0 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2c84e0] ${
                 isStoryMode
-                  ? 'bg-[#ff7759] text-white shadow-xs'
-                  : 'bg-white text-[#575768] hover:text-[#17171c] border border-[#d9d9dd] hover:bg-[#fafafa]'
+                  ? 'bg-[#f7a501] text-[#23251d] font-bold'
+                  : 'bg-white text-[#4d4f46] hover:text-[#23251d] border border-[#bfc1b7] hover:bg-[#e5e7e0]'
               }`}
               title="Toggle Storytelling Mode (real-world metaphors)"
               aria-label="Toggle Story Mode"
             >
               <Sparkles className={`w-4 h-4 sm:w-3.5 sm:h-3.5 sm:mr-1.5 ${isStoryMode ? 'fill-current' : ''}`} />
-              <span className="hidden sm:inline">{isStoryMode ? 'Story Mode' : 'Story Mode'}</span>
+              <span className="hidden sm:inline">Story Mode</span>
             </button>
           </div>
         }
@@ -429,15 +429,15 @@ export function LessonPage() {
         {isMobileCurriculumOpen && (
           <div className="fixed inset-0 z-50 md:hidden flex animate-in fade-in duration-150">
             <div className="fixed inset-0 bg-black/40 backdrop-blur-xs" onClick={closeMobileCurriculum} aria-hidden="true" />
-            <div className="relative w-[300px] sm:w-[360px] max-w-[85vw] bg-white h-full shadow-2xl flex flex-col z-10 animate-in slide-in-from-left duration-200">
-              <div className="p-4 border-b border-[#d9d9dd] flex items-center justify-between bg-[#eeece7]/40">
+            <div className="relative w-[300px] sm:w-[360px] max-w-[85vw] bg-[#eeefe9] h-full flex flex-col z-10 animate-in slide-in-from-left duration-200 border-r border-[#bfc1b7]">
+              <div className="p-4 border-b border-[#bfc1b7] flex items-center justify-between bg-[#e5e7e0]">
                 <div className="flex items-center gap-2">
-                  <BookOpen className="w-4 h-4 text-[#17171c]" />
-                  <span className="font-semibold text-[14px] text-[#17171c]">46-Day Syllabus</span>
+                  <BookOpen className="w-4 h-4 text-[#23251d]" />
+                  <span className="font-bold text-[14px] text-[#23251d]">46-Day Syllabus</span>
                 </div>
                 <button
                   onClick={closeMobileCurriculum}
-                  className="p-1.5 text-[#575768] hover:text-[#17171c] rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#17171c]"
+                  className="p-1.5 text-[#4d4f46] hover:text-[#23251d] rounded-[6px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2c84e0]"
                   aria-label="Close Syllabus Menu"
                 >
                   <X className="w-5 h-5" />
@@ -453,45 +453,45 @@ export function LessonPage() {
         {/* Center: Main Lecture Player Workspace */}
         <main className="flex-1 min-w-0 px-4 sm:px-8 md:px-10 lg:px-12 py-8 max-w-4xl mx-auto w-full space-y-8" role="main">
           {/* Streamlined Day Hero Header */}
-          <header className="space-y-4 pb-6 border-b border-[#d9d9dd]">
+          <header className="space-y-4 pb-6 border-b border-[#bfc1b7]">
             {/* Meta Row */}
             <div className="flex flex-wrap items-center justify-between gap-3 text-[12px]">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="font-mono font-bold px-2.5 py-0.5 rounded-full bg-[#17171c] text-white">
+                <span className="font-mono font-bold px-2.5 py-0.5 rounded-[6px] bg-[#23251d] text-white">
                   Day {unitDayIndex} of {unitTotalDays}
                 </span>
-                <span className="font-mono text-[#575768] bg-[#eeece7]/60 border border-[#d9d9dd] px-2.5 py-0.5 rounded-full">
+                <span className="font-mono text-[#4d4f46] bg-[#e5e7e0] border border-[#bfc1b7] px-2.5 py-0.5 rounded-[6px]">
                   Curriculum Day {courseDayNumber}
                 </span>
                 <Badge variant="coral">{chapter?.outcomes?.[0] || 'CO1'}</Badge>
-                <span className="text-[#575768] flex items-center gap-1 font-mono font-medium">
-                  <Clock className="w-3.5 h-3.5 text-[#17171c]" />
+                <span className="text-[#6c6e63] flex items-center gap-1 font-mono font-medium">
+                  <Clock className="w-3.5 h-3.5 text-[#23251d]" />
                   <span>~20 min</span>
                 </span>
               </div>
 
               {isChapterDone && (
-                <div className="flex items-center gap-1.5 text-emerald-700 text-[12px] font-semibold bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                <div className="flex items-center gap-1.5 text-[#2c8c66] text-[12px] font-semibold bg-[#d9eddf] px-3 py-1 rounded-[6px] border border-[#2c8c66]/30">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#2c8c66]" />
                   <span>Completed</span>
                 </div>
               )}
             </div>
 
             {/* Main Title */}
-            <h1 className="text-[26px] sm:text-[34px] font-semibold text-[#17171c] tracking-tight leading-tight">
+            <h1 className="text-[26px] sm:text-[34px] font-bold text-[#23251d] tracking-tight leading-tight">
               {chapter?.title || chapterId}
             </h1>
 
             {/* Description */}
             {chapter?.description && (
-              <p className="text-[15px] text-[#575768] leading-relaxed max-w-3xl">
+              <p className="text-[15px] text-[#4d4f46] leading-relaxed max-w-3xl">
                 {chapter.description}
               </p>
             )}
 
             {/* Clean Tab Navigation Strip with Integrated Segment Controller */}
-            <div className="pt-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-t border-[#d9d9dd]/70">
+            <div className="pt-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-t border-[#dcdfd2]">
               {/* Tablist */}
               <div
                 role="tablist"
@@ -511,13 +511,13 @@ export function LessonPage() {
                       tabIndex={isActive ? 0 : -1}
                       onClick={() => setActiveTab(tab.id)}
                       onKeyDown={(e) => handleTabKeyDown(e, tab.id)}
-                      className={`flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[13px] font-medium transition-all cursor-pointer whitespace-nowrap shrink-0 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#17171c] ${
+                      className={`flex items-center gap-2 px-3.5 py-1.5 rounded-[6px] text-[13px] font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2c84e0] ${
                         isActive
-                          ? 'bg-[#17171c] text-white shadow-xs'
-                          : 'bg-white text-[#575768] hover:text-[#17171c] border border-[#d9d9dd] hover:bg-[#fafafa]'
+                          ? 'bg-[#23251d] text-white'
+                          : 'bg-white text-[#4d4f46] hover:text-[#23251d] border border-[#bfc1b7] hover:bg-[#e5e7e0]'
                       }`}
                     >
-                      <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-white' : 'text-[#575768]'}`} />
+                      <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-white' : 'text-[#4d4f46]'}`} />
                       <span>{tab.label}</span>
                     </button>
                   );
@@ -525,11 +525,11 @@ export function LessonPage() {
               </div>
 
               {/* Mode Switcher Segment (Standard vs Story) */}
-              <div className="flex items-center gap-1 bg-[#eeece7]/50 p-1 rounded-full border border-[#d9d9dd] shrink-0 self-start sm:self-auto">
+              <div className="flex items-center gap-1 bg-[#e5e7e0] p-1 rounded-[6px] border border-[#bfc1b7] shrink-0 self-start sm:self-auto">
                 <button
                   onClick={() => useUIStore.getState().setStoryMode(false)}
-                  className={`px-3 py-1 rounded-full text-[11px] font-medium transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#17171c] ${
-                    !isStoryMode ? 'bg-[#17171c] text-white shadow-xs' : 'text-[#575768] hover:text-[#17171c]'
+                  className={`px-3 py-1 rounded-[6px] text-[11px] font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2c84e0] ${
+                    !isStoryMode ? 'bg-[#23251d] text-white' : 'text-[#4d4f46] hover:text-[#23251d]'
                   }`}
                   aria-label="Switch to Standard Academic Mode"
                 >
@@ -537,8 +537,8 @@ export function LessonPage() {
                 </button>
                 <button
                   onClick={() => useUIStore.getState().setStoryMode(true)}
-                  className={`px-3 py-1 rounded-full text-[11px] font-medium transition-all cursor-pointer flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] ${
-                    isStoryMode ? 'bg-[#ff7759] text-white shadow-xs' : 'text-[#575768] hover:text-[#17171c]'
+                  className={`px-3 py-1 rounded-[6px] text-[11px] font-medium transition-colors cursor-pointer flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2c84e0] ${
+                    isStoryMode ? 'bg-[#f7a501] text-[#23251d] font-bold' : 'text-[#4d4f46] hover:text-[#23251d]'
                   }`}
                   aria-label="Switch to Storytelling & Metaphors Mode"
                 >
@@ -557,8 +557,8 @@ export function LessonPage() {
               aria-labelledby="tab-notes"
               className="space-y-8 animate-in fade-in duration-150"
             >
-              <article className="prose-container max-w-none">
-                <React.Suspense fallback={<div className="p-12 flex items-center justify-center text-[#575768]">Loading lesson notes...</div>}>
+              <article className="prose-container max-w-none p-6 sm:p-8 rounded-[6px] bg-[#fcfcfa] border border-[#bfc1b7]">
+                <React.Suspense fallback={<div className="p-12 flex items-center justify-center text-[#6c6e63]">Loading lesson notes...</div>}>
                   <MarkdownRenderer
                     content={isStoryMode && storyMd ? storyMd : lessonMd}
                     onTryCode={handleTryCode}
@@ -567,12 +567,12 @@ export function LessonPage() {
               </article>
 
               {/* Post-reading Action Bar */}
-              <div className="p-5 rounded-[16px] bg-[#eeece7]/40 border border-[#d9d9dd] flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div className="p-5 rounded-[6px] bg-white border border-[#bfc1b7] flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div className="space-y-1 text-center sm:text-left">
-                  <h3 className="text-[14px] font-semibold text-[#17171c]">
+                  <h3 className="text-[14px] font-bold text-[#23251d]">
                     Finished reading Day {unitDayIndex}?
                   </h3>
-                  <p className="text-[12.5px] text-[#575768]">
+                  <p className="text-[12.5px] text-[#4d4f46]">
                     Practice code in the sandbox or verify your understanding with the knowledge check.
                   </p>
                 </div>
@@ -611,10 +611,10 @@ export function LessonPage() {
               className="space-y-6 animate-in fade-in duration-150"
             >
               <div className="space-y-1">
-                <h2 className="text-[20px] font-semibold text-[#17171c] tracking-tight">
+                <h2 className="text-[20px] font-bold text-[#23251d] tracking-tight">
                   Visual Execution Simulation ({chapter?.simulationType || 'Simulation'})
                 </h2>
-                <p className="text-[13.5px] text-[#575768]">
+                <p className="text-[13.5px] text-[#4d4f46]">
                   Step through execution line by line to watch variable bindings and memory states update in real time.
                 </p>
               </div>
@@ -637,14 +637,14 @@ export function LessonPage() {
               className="space-y-6 animate-in fade-in duration-150"
             >
               <div className="space-y-1">
-                <h2 className="text-[20px] font-semibold text-[#17171c] tracking-tight">
-                  Interactive Python 3.11 Sandbox & Diagnostic Engine
+                <h2 className="text-[20px] font-bold text-[#23251d] tracking-tight">
+                  Interactive Python 3.11 Sandbox &amp; Diagnostic Engine
                 </h2>
-                <p className="text-[13.5px] text-[#575768]">
+                <p className="text-[13.5px] text-[#4d4f46]">
                   Write, run, and debug Python code directly in your browser. Line-by-line syntax and runtime diagnostics are provided on execution errors.
                 </p>
               </div>
-              <React.Suspense fallback={<div className="w-full h-[360px] flex items-center justify-center bg-white border border-[#d9d9dd] rounded-[16px] text-[#575768]">Loading interactive IDE...</div>}>
+              <React.Suspense fallback={<div className="w-full h-[360px] flex items-center justify-center bg-white border border-[#bfc1b7] rounded-[6px] text-[#6c6e63]">Loading interactive IDE...</div>}>
                 <CodePlayground
                   code={sandboxCode}
                   onChange={handleUpdateSandboxCode}
@@ -673,20 +673,20 @@ export function LessonPage() {
             >
               <div className="space-y-1">
                 <div className="flex items-center justify-between gap-4">
-                  <h2 className="text-[20px] font-semibold text-[#17171c] tracking-tight">
-                    Knowledge Check & Concept Predictions
+                  <h2 className="text-[20px] font-bold text-[#23251d] tracking-tight">
+                    Knowledge Check &amp; Concept Predictions
                   </h2>
                   {quizSubmitted && (
                     <button
                       onClick={handleResetQuiz}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-[12px] font-medium text-[#75758a] hover:text-[#17171c] bg-[#eeece7]/60 hover:bg-[#eeece7] border border-[#d9d9dd] rounded-[8px] transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-[12px] font-medium text-[#4d4f46] hover:text-[#23251d] bg-white hover:bg-[#e5e7e0] border border-[#bfc1b7] rounded-[6px] transition-colors cursor-pointer"
                     >
                       <RotateCcw className="w-3.5 h-3.5" />
                       <span>Retake Workout</span>
                     </button>
                   )}
                 </div>
-                <p className="text-[13.5px] text-[#575768]">
+                <p className="text-[13.5px] text-[#4d4f46]">
                   Verify your comprehension of today's core concepts before advancing to the next day.
                 </p>
               </div>
@@ -696,33 +696,33 @@ export function LessonPage() {
                 const score = calculateQuizScore();
                 const isPassed = score.percentage >= 60;
                 return (
-                  <div className={`p-5 sm:p-6 rounded-[18px] border transition-all duration-200 animate-in zoom-in-95 ${
+                  <div className={`p-5 sm:p-6 rounded-[6px] border transition-all duration-200 animate-in zoom-in-95 ${
                     isPassed
-                      ? 'bg-emerald-50/70 border-emerald-300 text-emerald-950'
-                      : 'bg-[#eeece7]/80 border-[#d9d9dd] text-[#17171c]'
+                      ? 'bg-[#d9eddf] border-[#2c8c66] text-[#23251d]'
+                      : 'bg-white border-[#bfc1b7] text-[#23251d]'
                   }`}>
                     <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                       <div className="flex items-center gap-3.5">
-                        <div className={`w-12 h-12 rounded-[14px] flex items-center justify-center shrink-0 ${
-                          isPassed ? 'bg-emerald-600 text-white' : 'bg-[#17171c] text-white'
+                        <div className={`w-12 h-12 rounded-[6px] flex items-center justify-center shrink-0 ${
+                          isPassed ? 'bg-[#2c8c66] text-white' : 'bg-[#23251d] text-white'
                         }`}>
                           <Award className="w-6 h-6" />
                         </div>
                         <div>
                           <div className="flex items-center gap-2">
-                            <h3 className="text-[18px] font-semibold tracking-tight">
+                            <h3 className="text-[18px] font-bold tracking-tight text-[#23251d]">
                               {score.percentage === 100
                                 ? 'Perfect Score! 🎯'
                                 : isPassed
                                 ? 'Workout Complete! ✨'
                                 : 'Workout Finished'}
                             </h3>
-                            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white/80 border border-current/20">
+                            <span className="px-2.5 py-0.5 rounded-[6px] text-[11px] font-semibold bg-white border border-[#bfc1b7] text-[#23251d]">
                               +20 XP
                             </span>
                           </div>
-                          <p className="text-[13px] opacity-80 mt-0.5">
-                            You scored <strong className="font-semibold">{score.correct}</strong> out of <strong className="font-semibold">{score.total}</strong> ({score.percentage}%) correct.
+                          <p className="text-[13px] text-[#4d4f46] mt-0.5">
+                            You scored <strong className="font-bold text-[#23251d]">{score.correct}</strong> out of <strong className="font-bold text-[#23251d]">{score.total}</strong> ({score.percentage}%) correct.
                           </p>
                         </div>
                       </div>
@@ -732,7 +732,7 @@ export function LessonPage() {
                           variant="secondary"
                           size="sm"
                           onClick={handleResetQuiz}
-                          className="flex-1 sm:flex-none border-[#d9d9dd] bg-white text-[#17171c]"
+                          className="flex-1 sm:flex-none"
                         >
                           <RotateCcw className="w-3.5 h-3.5 mr-1" />
                           <span>Try Again</span>
@@ -753,20 +753,20 @@ export function LessonPage() {
                 );
               })()}
 
-              <div className="space-y-5">
+              <div className="space-y-4">
                 {randomizedQuiz.map((q, qIdx) => (
                   <div
                     key={q.id || qIdx}
                     role="group"
                     aria-labelledby={`quiz-q-${qIdx}`}
-                    className="p-5 sm:p-6 rounded-[16px] bg-white border border-[#d9d9dd] space-y-4 shadow-2xs"
+                    className="p-5 sm:p-6 rounded-[6px] bg-white border border-[#bfc1b7] space-y-4"
                   >
-                    <p id={`quiz-q-${qIdx}`} className="text-[15.5px] font-semibold text-[#17171c] leading-relaxed">
+                    <p id={`quiz-q-${qIdx}`} className="text-[15.5px] font-bold text-[#23251d] leading-relaxed">
                       {qIdx + 1}. {q.question}
                     </p>
 
                     {q.codeSnippet && (
-                      <pre className="p-3.5 bg-[#17171c] text-white text-[13px] leading-relaxed rounded-[10px] border border-white/10 font-mono overflow-x-auto">
+                      <pre className="p-3.5 bg-[#23251d] text-white text-[13px] leading-relaxed rounded-[6px] border border-[#23251d] font-mono overflow-x-auto">
                         <code>{q.codeSnippet}</code>
                       </pre>
                     )}
@@ -778,18 +778,18 @@ export function LessonPage() {
                         const isCorrect = typeof optItem === 'object' ? optItem.isCorrect : (q.correctAnswer === optIdx);
                         
                         const isSelected = selectedAnswers[q.id] === optId;
-                        let optionStyle = 'bg-white border-[#d9d9dd] text-[#212121] hover:border-[#17171c]';
+                        let optionStyle = 'bg-[#fcfcfa] border-[#bfc1b7] text-[#23251d] hover:border-[#23251d]';
 
                         if (quizSubmitted) {
                           if (isCorrect) {
-                            optionStyle = 'bg-emerald-50 border-emerald-500 text-emerald-950 font-semibold ring-1 ring-emerald-500';
+                            optionStyle = 'bg-[#d9eddf] border-[#2c8c66] text-[#23251d] font-semibold';
                           } else if (isSelected && !isCorrect) {
-                            optionStyle = 'bg-red-50 border-red-300 text-red-950 font-medium';
+                            optionStyle = 'bg-[#f7d6d3] border-[#cd4239] text-[#23251d] font-medium';
                           } else {
-                            optionStyle = 'bg-white border-[#d9d9dd] text-[#75758a] opacity-60 cursor-not-allowed';
+                            optionStyle = 'bg-[#fcfcfa] border-[#bfc1b7] text-[#6c6e63] opacity-60 cursor-not-allowed';
                           }
                         } else if (isSelected) {
-                          optionStyle = 'bg-[#17171c] text-white border-[#17171c] font-medium';
+                          optionStyle = 'bg-[#23251d] text-white border-[#23251d] font-medium';
                         }
 
                         return (
@@ -799,13 +799,13 @@ export function LessonPage() {
                             aria-checked={isSelected}
                             onClick={() => !quizSubmitted && handleOptionSelect(q.id, optId)}
                             disabled={quizSubmitted}
-                            className={`w-full text-left px-4 py-3 rounded-[10px] border text-[13.5px] transition-all duration-150 flex items-center justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#17171c] ${
+                            className={`w-full text-left px-4 py-3 rounded-[6px] border text-[13.5px] transition-colors duration-150 flex items-center justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2c84e0] ${
                               !quizSubmitted ? 'cursor-pointer' : ''
                             } ${optionStyle}`}
                           >
                             <span>{optText}</span>
                             {quizSubmitted && isCorrect && (
-                              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 ml-2" />
+                              <CheckCircle2 className="w-4 h-4 text-[#2c8c66] shrink-0 ml-2" />
                             )}
                           </button>
                         );
@@ -813,8 +813,8 @@ export function LessonPage() {
                     </div>
 
                     {quizSubmitted && q.explanation && (
-                      <div className="mt-3.5 p-3.5 bg-[#eeece7]/60 rounded-[10px] border border-[#d9d9dd] text-[13px] text-[#212121] leading-relaxed">
-                        <span className="font-semibold text-[#17171c] mr-2">💡 Explanation:</span>
+                      <div className="mt-3.5 p-3.5 bg-[#dceaf6] rounded-[6px] border border-[#2c84e0]/30 text-[13px] text-[#23251d] leading-relaxed">
+                        <span className="font-bold text-[#23251d] mr-2">💡 Explanation:</span>
                         <span>{q.explanation}</span>
                       </div>
                     )}
@@ -823,12 +823,12 @@ export function LessonPage() {
 
                 <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3">
                   {quizSubmitted && (!isAuthenticated || isGuest) ? (
-                    <div className="flex items-center gap-2 text-[13px] text-[#575768]">
-                      <Sparkles className="w-4 h-4 text-[#ff7759] fill-current shrink-0" />
+                    <div className="flex items-center gap-2 text-[13px] text-[#4d4f46]">
+                      <Sparkles className="w-4 h-4 text-[#f7a501] fill-current shrink-0" />
                       <span>Score saved locally.</span>
                       <button
                         onClick={() => window.dispatchEvent(new CustomEvent('open-auth-prompt', { detail: { reason: 'quiz' } }))}
-                        className="text-[#17171c] font-semibold underline hover:text-[#ff7759] cursor-pointer"
+                        className="text-[#1078a3] font-semibold underline cursor-pointer"
                       >
                         Sign in to sync leaderboard rank →
                       </button>
@@ -858,41 +858,41 @@ export function LessonPage() {
               className="space-y-6 animate-in fade-in duration-150"
             >
               <div className="space-y-1">
-                <h2 className="text-[20px] font-semibold text-[#17171c] tracking-tight">
+                <h2 className="text-[20px] font-bold text-[#23251d] tracking-tight">
                   Moodle-Style Practice Assessment
                 </h2>
-                <p className="text-[13.5px] text-[#575768]">
+                <p className="text-[13.5px] text-[#4d4f46]">
                   Write code to solve the challenge. Your solution will be automatically graded against test cases.
                 </p>
               </div>
 
-              <div className="p-5 sm:p-6 rounded-[16px] bg-[#eeece7]/40 border border-[#d9d9dd] space-y-4">
+              <div className="p-5 sm:p-6 rounded-[6px] bg-white border border-[#bfc1b7] space-y-4">
                 <div className="flex items-center gap-2">
                   <Badge variant="stone">Beginner</Badge>
-                  <h3 className="text-[17px] font-semibold text-[#17171c] tracking-tight">{problems[0].title}</h3>
+                  <h3 className="text-[17px] font-bold text-[#23251d] tracking-tight">{problems[0].title}</h3>
                 </div>
                 
-                <div className="text-[13.5px] text-[#212121] leading-relaxed whitespace-pre-wrap">
+                <div className="text-[13.5px] text-[#4d4f46] leading-relaxed whitespace-pre-wrap">
                   {problems[0].description}
                 </div>
 
                 {(problems[0].exampleInput || problems[0].exampleOutput) && (
                   <div className="pt-2">
-                    <h4 className="text-[12px] font-semibold text-[#17171c] mb-2 uppercase font-mono">Example Test Case:</h4>
+                    <h4 className="text-[12px] font-bold text-[#23251d] mb-2 uppercase font-mono">Example Test Case:</h4>
                     <div className="overflow-x-auto max-w-full">
-                      <table className="text-left text-[13px] border border-[#d9d9dd] bg-white rounded-[8px] overflow-hidden min-w-[300px] w-full">
+                      <table className="text-left text-[13px] border border-[#bfc1b7] bg-[#fcfcfa] rounded-[6px] overflow-hidden min-w-[300px] w-full">
                         <thead>
-                          <tr className="bg-[#eeece7]/40 border-b border-[#d9d9dd]">
-                            <th className="py-2 px-3.5 font-medium w-[45%] border-r border-[#d9d9dd] text-[#17171c]">Input</th>
-                            <th className="py-2 px-3.5 font-medium w-[55%] text-[#17171c]">Result</th>
+                          <tr className="bg-[#e5e7e0] border-b border-[#bfc1b7]">
+                            <th className="py-2 px-3.5 font-semibold w-[45%] border-r border-[#bfc1b7] text-[#23251d]">Input</th>
+                            <th className="py-2 px-3.5 font-semibold w-[55%] text-[#23251d]">Result</th>
                           </tr>
                         </thead>
                         <tbody>
                           <tr>
-                            <td className="py-2 px-3.5 font-mono text-[12px] align-top whitespace-pre-wrap border-r border-[#d9d9dd] text-[#575768]">
+                            <td className="py-2 px-3.5 font-mono text-[12px] align-top whitespace-pre-wrap border-r border-[#bfc1b7] text-[#4d4f46]">
                               {problems[0].exampleInput}
                             </td>
-                            <td className="py-2 px-3.5 font-mono text-[12px] align-top whitespace-pre-wrap text-[#575768]">
+                            <td className="py-2 px-3.5 font-mono text-[12px] align-top whitespace-pre-wrap text-[#4d4f46]">
                               {problems[0].exampleOutput}
                             </td>
                           </tr>
@@ -904,10 +904,10 @@ export function LessonPage() {
               </div>
 
               <div className="space-y-2 pt-2">
-                <div className="text-[13px] font-medium text-[#17171c]">
+                <div className="text-[13px] font-semibold text-[#23251d]">
                   <span>Your Python Solution:</span>
                 </div>
-                <React.Suspense fallback={<div className="w-full h-[360px] flex items-center justify-center bg-white border border-[#d9d9dd] rounded-[16px] text-[#575768]">Loading practice IDE...</div>}>
+                <React.Suspense fallback={<div className="w-full h-[360px] flex items-center justify-center bg-white border border-[#bfc1b7] rounded-[6px] text-[#6c6e63]">Loading practice IDE...</div>}>
                   <CodePlayground
                     code={practiceCode || problems[0].starterCode}
                     onChange={updatePracticeCode}
@@ -929,7 +929,7 @@ export function LessonPage() {
           )}
 
           {/* Bottom Day Pagination Controls */}
-          <nav aria-label="Day pagination" className="pt-8 border-t border-[#d9d9dd] flex items-center justify-between gap-4">
+          <nav aria-label="Day pagination" className="pt-8 border-t border-[#bfc1b7] flex items-center justify-between gap-4">
             {prev ? (
               <Link to={`/courses/${courseId}/chapter/${prev.chapterId}`}>
                 <Button variant="secondary" size="md" className="gap-2">
@@ -954,31 +954,31 @@ export function LessonPage() {
 
         {/* Right: Sleek Desktop Quick-Jump & Day Overview Sidebar */}
         {!isFocusMode && (
-          <aside aria-label="Lesson Outline" className="hidden xl:flex flex-col w-[260px] 2xl:w-[280px] shrink-0 border-l border-[#d9d9dd] bg-[#eeece7]/20 p-5 sticky top-[108px] h-[calc(100vh-108px)] overflow-y-auto space-y-6 select-none transition-all">
+          <aside aria-label="Lesson Outline" className="hidden xl:flex flex-col w-[260px] 2xl:w-[280px] shrink-0 border-l border-[#bfc1b7] bg-[#eeefe9] p-5 sticky top-[108px] h-[calc(100vh-108px)] overflow-y-auto space-y-6 select-none transition-all">
             {/* Day Overview Badge */}
-            <div className="space-y-2 pb-4 border-b border-[#d9d9dd]">
-              <span className="text-[11px] uppercase font-bold text-[#575768] tracking-wider block font-mono">
+            <div className="space-y-2 pb-4 border-b border-[#bfc1b7]">
+              <span className="text-[11px] uppercase font-bold text-[#6c6e63] tracking-wider block font-mono">
                 Curriculum Progress
               </span>
               <div className="flex items-center justify-between">
-                <span className="text-[14px] font-bold text-[#17171c] font-mono">
+                <span className="text-[14px] font-bold text-[#23251d] font-mono">
                   Day {unitDayIndex} of {unitTotalDays}
                 </span>
-                <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#17171c] text-white font-mono">
+                <span className="text-[11px] px-2 py-0.5 rounded-[6px] bg-[#23251d] text-white font-mono">
                   {unit.outcomes[0]}
                 </span>
               </div>
-              <div className="text-[11px] font-mono text-[#575768]">
+              <div className="text-[11px] font-mono text-[#6c6e63]">
                 Curriculum Day {courseDayNumber} • 46-Day Plan
               </div>
-              <div className="text-[12px] text-[#212121] font-medium leading-snug">
+              <div className="text-[12px] text-[#23251d] font-medium leading-snug">
                 {cleanTitle}
               </div>
             </div>
 
             {/* Quick Section Jump */}
             <div className="space-y-2">
-              <span className="text-[11px] uppercase font-bold text-[#575768] tracking-wider block font-mono">
+              <span className="text-[11px] uppercase font-bold text-[#6c6e63] tracking-wider block font-mono">
                 On This Page
               </span>
               <nav className="space-y-1 text-[12px]">
@@ -989,14 +989,14 @@ export function LessonPage() {
                     <button
                       key={tab.id}
                       onClick={() => setActiveTab(tab.id)}
-                      className={`w-full text-left px-3 py-2 rounded-full transition-colors flex items-center justify-between cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#17171c] ${
+                      className={`w-full text-left px-3 py-2 rounded-[6px] transition-colors flex items-center justify-between cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2c84e0] ${
                         isActive
-                          ? 'bg-[#17171c] text-white font-medium shadow-xs'
-                          : 'text-[#575768] hover:bg-[#eeece7]/60 hover:text-[#17171c]'
+                          ? 'bg-[#23251d] text-white font-medium'
+                          : 'text-[#4d4f46] hover:bg-[#e5e7e0] hover:text-[#23251d]'
                       }`}
                     >
                       <div className="flex items-center gap-2 truncate">
-                        <Icon className={`w-3.5 h-3.5 shrink-0 ${isActive ? 'text-white' : 'text-[#575768]'}`} />
+                        <Icon className={`w-3.5 h-3.5 shrink-0 ${isActive ? 'text-white' : 'text-[#6c6e63]'}`} />
                         <span className="truncate">{tab.label}</span>
                       </div>
                     </button>
@@ -1007,21 +1007,21 @@ export function LessonPage() {
 
             {/* Quick Simulation Type Card */}
             {chapter?.simulationType && (
-              <div className="p-3.5 bg-white rounded-[14px] border border-[#d9d9dd] space-y-1.5 shadow-2xs">
-                <span className="text-[10px] uppercase font-bold text-[#575768] font-mono block">
+              <div className="p-3.5 bg-white rounded-[6px] border border-[#bfc1b7] space-y-1.5">
+                <span className="text-[10px] uppercase font-bold text-[#6c6e63] font-mono block">
                   Simulation Engine
                 </span>
-                <div className="text-[12px] font-semibold text-[#17171c]">
+                <div className="text-[12px] font-bold text-[#23251d]">
                   {chapter.simulationType}
                 </div>
-                <p className="text-[11px] text-[#575768] leading-snug">
+                <p className="text-[11px] text-[#4d4f46] leading-snug">
                   Step-by-step state visualization for {cleanTitle}.
                 </p>
               </div>
             )}
 
             {/* Fast Day Jump Controls */}
-            <div className="pt-2 space-y-2 border-t border-[#d9d9dd]">
+            <div className="pt-2 space-y-2 border-t border-[#bfc1b7]">
               <Button
                 variant="secondary"
                 size="sm"
@@ -1042,11 +1042,11 @@ export function LessonPage() {
           <button
             onClick={handleRunSandbox}
             disabled={sandboxExecState === 'RUNNING'}
-            className="flex items-center justify-center w-14 h-14 bg-emerald-600 hover:bg-emerald-700 text-white rounded-full shadow-lg shadow-emerald-500/30 transition-transform active:scale-95 disabled:opacity-70 disabled:active:scale-100"
+            className="flex items-center justify-center w-14 h-14 bg-[#f7a501] active:bg-[#dd9001] text-[#23251d] border border-[#23251d] rounded-full transition-transform active:scale-95 disabled:opacity-70 disabled:active:scale-100"
             aria-label="Run Sandbox Code"
           >
             {sandboxExecState === 'RUNNING' ? (
-              <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+              <div className="w-5 h-5 border-2 border-[#23251d]/30 border-t-[#23251d] rounded-full animate-spin" />
             ) : (
               <Play className="w-6 h-6 fill-current ml-1" />
             )}
@@ -1068,7 +1068,7 @@ export function LessonPage() {
         size="xl"
       >
         <div className="space-y-4">
-          <React.Suspense fallback={<div className="w-full h-[280px] flex items-center justify-center text-[#575768] bg-[#fafafa] rounded-[12px] border border-[#d9d9dd]">Loading Python IDE...</div>}>
+          <React.Suspense fallback={<div className="w-full h-[280px] flex items-center justify-center text-[#6c6e63] bg-[#fcfcfa] rounded-[6px] border border-[#bfc1b7]">Loading Python IDE...</div>}>
             <CodePlayground
               code={activeCode}
               onChange={(c) => setActiveCode(c)}
