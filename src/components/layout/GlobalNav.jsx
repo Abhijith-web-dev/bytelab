@@ -2,7 +2,6 @@ import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
   Search,
-  Code2,
   Menu,
   X,
   Bell,
@@ -13,6 +12,7 @@ import {
   Award,
   Settings
 } from 'lucide-react';
+import { ByteLabMascot } from '../ui/ByteLabMascot.jsx';
 import { useAuthStore } from '../../stores/authStore.js';
 import { useProgressStore } from '../../stores/progressStore.js';
 import { useUIStore } from '../../stores/uiStore.js';
@@ -170,14 +170,14 @@ export function GlobalNav() {
   const navTriggerClass = (active) =>
     `h-[64px] inline-flex items-center gap-1 px-1 text-[14px] whitespace-nowrap border-b-2 transition-colors cursor-pointer ${
       active
-        ? 'border-[#17171c] text-[#17171c] font-semibold'
-        : 'border-transparent text-[#525252] hover:text-[#17171c] font-medium'
+        ? 'border-[#23251d] text-[#23251d] font-semibold'
+        : 'border-transparent text-[#4d4f46] hover:text-[#23251d] font-medium'
     }`;
 
   return (
     <>
       {showBanner && (
-        <div className="w-full h-[36px] bg-[#17171c] text-white text-[12px] flex items-center justify-between px-4 md:px-8 border-b border-[#2e2e38] select-none z-50">
+        <div className="w-full h-[36px] bg-[#23251d] text-white text-[12px] flex items-center justify-between px-4 md:px-8 border-b border-[#33342d] select-none z-50">
           <div className="flex-1 flex items-center justify-center min-w-0">
             <Link
               to="/qr-generator"
@@ -189,7 +189,7 @@ export function GlobalNav() {
           <button
             type="button"
             onClick={handleDismissBanner}
-            className="text-[#93939f] hover:text-white p-1 ml-2 transition-colors cursor-pointer shrink-0"
+            className="text-[#9b9c92] hover:text-white p-1 ml-2 transition-colors cursor-pointer shrink-0"
             aria-label="Dismiss Announcement"
           >
             <X className="w-3.5 h-3.5" />
@@ -199,8 +199,8 @@ export function GlobalNav() {
 
       <header
         ref={navRef}
-        className={`sticky top-0 z-40 w-full h-[64px] bg-white border-b transition-colors select-none ${
-          isScrolled ? 'border-[#d9d9dd]' : 'border-transparent'
+        className={`sticky top-0 z-40 w-full h-[64px] bg-[#eeefe9] border-b transition-colors select-none ${
+          isScrolled ? 'border-[#bfc1b7]' : 'border-transparent'
         }`}
       >
         <div className="max-w-[1440px] h-full mx-auto px-4 md:px-8 flex items-center justify-between gap-4 whitespace-nowrap">
@@ -209,12 +209,10 @@ export function GlobalNav() {
             <Link
               to="/"
               onClick={closeMobileNav}
-              className="flex items-center gap-2.5 text-[#17171c] font-semibold text-[17px] tracking-tight shrink-0 group"
+              className="flex items-center gap-2.5 text-[#23251d] font-semibold text-[17px] tracking-tight shrink-0 group"
             >
-              <div className="w-8 h-8 rounded-[10px] bg-[#17171c] group-hover:bg-black flex items-center justify-center text-white transition-transform group-hover:scale-105">
-                <Code2 className="w-4 h-4 text-white" />
-              </div>
-              <span className="font-display font-bold tracking-tight text-[18px] text-[#17171c]">
+              <ByteLabMascot pose="lab" size={26} />
+              <span className="font-display font-bold tracking-tight text-[18px] text-[#23251d]">
                 ByteLab
               </span>
             </Link>
@@ -231,23 +229,23 @@ export function GlobalNav() {
                   <span>Learn</span>
                   <ChevronDown
                     className={`w-3.5 h-3.5 transition-transform duration-150 ${
-                      activeDropdown === 'learn' ? 'rotate-180 text-[#17171c]' : 'text-[#93939f]'
+                      activeDropdown === 'learn' ? 'rotate-180 text-[#23251d]' : 'text-[#6c6e63]'
                     }`}
                   />
                 </button>
 
                 {activeDropdown === 'learn' && (
-                  <div className="absolute top-[calc(100%+4px)] left-0 w-[300px] bg-white rounded-[16px] border border-[#d9d9dd] shadow-xl p-2 space-y-0.5 z-50">
+                  <div className="absolute top-[calc(100%+4px)] left-0 w-[300px] bg-white rounded-[6px] border border-[#bfc1b7] p-2 space-y-0.5 z-50">
                     {LEARN_LINKS.map((item) => (
                       <Link
                         key={item.to}
                         to={item.to}
                         onClick={() => setActiveDropdown(null)}
-                        className="block px-3 py-2 rounded-[10px] hover:bg-[#eeece7]/50 transition-colors"
+                        className="block px-3 py-2 rounded-[6px] hover:bg-[#e5e7e0]/60 transition-colors"
                       >
-                        <div className="text-[13px] font-medium text-[#17171c]">{item.label}</div>
+                        <div className="text-[13px] font-medium text-[#23251d]">{item.label}</div>
                         {item.desc && (
-                          <div className="text-[11px] text-[#75758a] mt-0.5">{item.desc}</div>
+                          <div className="text-[11px] text-[#6c6e63] mt-0.5">{item.desc}</div>
                         )}
                       </Link>
                     ))}
@@ -266,23 +264,23 @@ export function GlobalNav() {
                   <span>Practice</span>
                   <ChevronDown
                     className={`w-3.5 h-3.5 transition-transform duration-150 ${
-                      activeDropdown === 'practice' ? 'rotate-180 text-[#17171c]' : 'text-[#93939f]'
+                      activeDropdown === 'practice' ? 'rotate-180 text-[#23251d]' : 'text-[#6c6e63]'
                     }`}
                   />
                 </button>
 
                 {activeDropdown === 'practice' && (
-                  <div className="absolute top-[calc(100%+4px)] left-0 w-[260px] bg-white rounded-[16px] border border-[#d9d9dd] shadow-xl p-2 space-y-0.5 z-50">
+                  <div className="absolute top-[calc(100%+4px)] left-0 w-[260px] bg-white rounded-[6px] border border-[#bfc1b7] p-2 space-y-0.5 z-50">
                     {PRACTICE_LINKS.map((item) => (
                       <Link
                         key={item.to}
                         to={item.to}
                         onClick={() => setActiveDropdown(null)}
-                        className="block px-3 py-2 rounded-[10px] hover:bg-[#eeece7]/50 transition-colors"
+                        className="block px-3 py-2 rounded-[6px] hover:bg-[#e5e7e0]/60 transition-colors"
                       >
-                        <div className="text-[13px] font-medium text-[#17171c]">{item.label}</div>
+                        <div className="text-[13px] font-medium text-[#23251d]">{item.label}</div>
                         {item.desc && (
-                          <div className="text-[11px] text-[#75758a] mt-0.5">{item.desc}</div>
+                          <div className="text-[11px] text-[#6c6e63] mt-0.5">{item.desc}</div>
                         )}
                       </Link>
                     ))}
@@ -301,23 +299,23 @@ export function GlobalNav() {
                   <span>Resources</span>
                   <ChevronDown
                     className={`w-3.5 h-3.5 transition-transform duration-150 ${
-                      activeDropdown === 'resources' ? 'rotate-180 text-[#17171c]' : 'text-[#93939f]'
+                      activeDropdown === 'resources' ? 'rotate-180 text-[#23251d]' : 'text-[#6c6e63]'
                     }`}
                   />
                 </button>
 
                 {activeDropdown === 'resources' && (
-                  <div className="absolute top-[calc(100%+4px)] left-0 w-[260px] bg-white rounded-[16px] border border-[#d9d9dd] shadow-xl p-2 space-y-0.5 z-50">
+                  <div className="absolute top-[calc(100%+4px)] left-0 w-[260px] bg-white rounded-[6px] border border-[#bfc1b7] p-2 space-y-0.5 z-50">
                     {RESOURCES_LINKS.map((item) => (
                       <Link
                         key={item.to}
                         to={item.to}
                         onClick={() => setActiveDropdown(null)}
-                        className="block px-3 py-2 rounded-[10px] hover:bg-[#eeece7]/50 transition-colors"
+                        className="block px-3 py-2 rounded-[6px] hover:bg-[#e5e7e0]/60 transition-colors"
                       >
-                        <div className="text-[13px] font-medium text-[#17171c]">{item.label}</div>
+                        <div className="text-[13px] font-medium text-[#23251d]">{item.label}</div>
                         {item.desc && (
-                          <div className="text-[11px] text-[#75758a] mt-0.5">{item.desc}</div>
+                          <div className="text-[11px] text-[#6c6e63] mt-0.5">{item.desc}</div>
                         )}
                       </Link>
                     ))}
@@ -332,14 +330,14 @@ export function GlobalNav() {
             <button
               type="button"
               onClick={openCmdK}
-              className="flex items-center gap-3 px-3 py-1.5 rounded-lg bg-[#fafafa] hover:bg-white border border-[#d9d9dd] hover:border-[#17171c] text-[#75758a] hover:text-[#17171c] transition-colors cursor-pointer text-[13px]"
+              className="flex items-center gap-3 px-3 py-1.5 rounded-[6px] bg-white border border-[#bfc1b7] hover:border-[#23251d] text-[#4d4f46] hover:text-[#23251d] transition-colors cursor-pointer text-[13px]"
               title={`Search (${shortcutLabel})`}
             >
               <span className="flex items-center gap-1.5">
-                <Search className="w-3.5 h-3.5 text-[#93939f]" />
+                <Search className="w-3.5 h-3.5 text-[#6c6e63]" />
                 <span>Search</span>
               </span>
-              <kbd className="bg-[#eeece7] text-[#17171c] px-1.5 py-0.5 rounded text-[10px] font-mono font-semibold border border-[#d9d9dd]">
+              <kbd className="bg-[#e5e7e0] text-[#23251d] px-1.5 py-0.5 rounded-[2px] text-[10px] font-mono font-semibold border border-[#bfc1b7]">
                 {shortcutLabel}
               </kbd>
             </button>
@@ -349,10 +347,10 @@ export function GlobalNav() {
                 <Link
                   to="/updates"
                   aria-label="Platform Updates"
-                  className="relative p-2 text-[#525252] hover:text-[#17171c] hover:bg-[#eeece7]/50 rounded-lg transition-colors"
+                  className="relative p-2 text-[#4d4f46] hover:text-[#23251d] hover:bg-[#e5e7e0]/60 rounded-[6px] transition-colors"
                 >
                   <Bell className="w-4 h-4" />
-                  <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-red-500" />
+                  <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#cd4239]" />
                 </Link>
 
                 <div className="relative">
@@ -360,21 +358,21 @@ export function GlobalNav() {
                     type="button"
                     onClick={() => setProfileMenuOpen((prev) => !prev)}
                     aria-expanded={profileMenuOpen}
-                    className="flex items-center gap-1.5 p-1 pr-2 rounded-full border border-[#d9d9dd] hover:border-[#17171c] bg-white transition-colors cursor-pointer"
+                    className="flex items-center gap-1.5 p-1 pr-2 rounded-full border border-[#bfc1b7] hover:border-[#23251d] bg-white transition-colors cursor-pointer"
                   >
-                    <div className="w-7 h-7 rounded-full bg-[#17171c] text-white flex items-center justify-center text-[11px] font-bold">
+                    <div className="w-7 h-7 rounded-full bg-[#23251d] text-white flex items-center justify-center text-[11px] font-bold">
                       {initials}
                     </div>
-                    <ChevronDown className="w-3.5 h-3.5 text-[#75758a]" />
+                    <ChevronDown className="w-3.5 h-3.5 text-[#6c6e63]" />
                   </button>
 
                   {profileMenuOpen && (
-                    <div className="absolute right-0 top-[calc(100%+8px)] w-[210px] bg-white rounded-[16px] border border-[#d9d9dd] shadow-xl p-1.5 space-y-0.5 z-50">
-                      <div className="px-3 py-2 border-b border-[#d9d9dd]/60">
-                        <div className="text-[13px] font-semibold text-[#17171c] truncate">
+                    <div className="absolute right-0 top-[calc(100%+8px)] w-[210px] bg-white rounded-[6px] border border-[#bfc1b7] p-1.5 space-y-0.5 z-50">
+                      <div className="px-3 py-2 border-b border-[#dcdfd2]">
+                        <div className="text-[13px] font-semibold text-[#23251d] truncate">
                           {user?.displayName || 'Student'}
                         </div>
-                        <div className="text-[11px] text-[#75758a] truncate">
+                        <div className="text-[11px] text-[#6c6e63] truncate">
                           {user?.email || 'Signed in'}
                         </div>
                       </div>
@@ -382,38 +380,38 @@ export function GlobalNav() {
                       <Link
                         to="/progress"
                         onClick={() => setProfileMenuOpen(false)}
-                        className="flex items-center gap-2 px-3 py-2 rounded-[10px] text-[13px] text-[#212121] hover:bg-[#eeece7]/50 transition-colors"
+                        className="flex items-center gap-2 px-3 py-2 rounded-[6px] text-[13px] text-[#4d4f46] hover:text-[#23251d] hover:bg-[#e5e7e0]/60 transition-colors"
                       >
-                        <BarChart3 className="w-3.5 h-3.5 text-[#75758a]" />
+                        <BarChart3 className="w-3.5 h-3.5 text-[#6c6e63]" />
                         <span>My Progress</span>
                       </Link>
 
                       <Link
                         to="/profile"
                         onClick={() => setProfileMenuOpen(false)}
-                        className="flex items-center gap-2 px-3 py-2 rounded-[10px] text-[13px] text-[#212121] hover:bg-[#eeece7]/50 transition-colors"
+                        className="flex items-center gap-2 px-3 py-2 rounded-[6px] text-[13px] text-[#4d4f46] hover:text-[#23251d] hover:bg-[#e5e7e0]/60 transition-colors"
                       >
-                        <Award className="w-3.5 h-3.5 text-[#75758a]" />
+                        <Award className="w-3.5 h-3.5 text-[#6c6e63]" />
                         <span>Certificates</span>
                       </Link>
 
                       <Link
                         to="/profile"
                         onClick={() => setProfileMenuOpen(false)}
-                        className="flex items-center gap-2 px-3 py-2 rounded-[10px] text-[13px] text-[#212121] hover:bg-[#eeece7]/50 transition-colors"
+                        className="flex items-center gap-2 px-3 py-2 rounded-[6px] text-[13px] text-[#4d4f46] hover:text-[#23251d] hover:bg-[#e5e7e0]/60 transition-colors"
                       >
-                        <Settings className="w-3.5 h-3.5 text-[#75758a]" />
+                        <Settings className="w-3.5 h-3.5 text-[#6c6e63]" />
                         <span>Settings</span>
                       </Link>
 
-                      <div className="border-t border-[#d9d9dd]/60 pt-1 mt-1">
+                      <div className="border-t border-[#dcdfd2] pt-1 mt-1">
                         <button
                           type="button"
                           onClick={() => {
                             logout();
                             setProfileMenuOpen(false);
                           }}
-                          className="w-full flex items-center gap-2 px-3 py-2 rounded-[10px] text-[13px] text-red-600 hover:bg-red-50 transition-colors text-left cursor-pointer"
+                          className="w-full flex items-center gap-2 px-3 py-2 rounded-[6px] text-[13px] text-[#cd4239] hover:bg-[#f7d6d3]/60 transition-colors text-left cursor-pointer"
                         >
                           <LogOut className="w-3.5 h-3.5" />
                           <span>Sign out</span>
@@ -425,7 +423,7 @@ export function GlobalNav() {
 
                 <Link
                   to={ctaTo}
-                  className="inline-flex items-center px-4 py-2 rounded-lg bg-[#17171c] hover:bg-black text-white text-[13px] font-medium transition-colors whitespace-nowrap"
+                  className="inline-flex items-center px-4 py-2 rounded-full bg-[#f7a501] active:bg-[#dd9001] text-[#23251d] text-[13px] font-bold transition-colors whitespace-nowrap"
                 >
                   {ctaLabel}
                 </Link>
@@ -434,13 +432,13 @@ export function GlobalNav() {
               <>
                 <Link
                   to="/login"
-                  className="text-[13px] font-medium text-[#525252] hover:text-[#17171c] transition-colors px-2 py-1 whitespace-nowrap"
+                  className="text-[13px] font-medium text-[#4d4f46] hover:text-[#23251d] transition-colors px-2 py-1 whitespace-nowrap"
                 >
                   Sign in
                 </Link>
                 <Link
                   to={ctaTo}
-                  className="inline-flex items-center px-4 py-2 rounded-lg bg-[#17171c] hover:bg-black text-white text-[13px] font-medium transition-colors whitespace-nowrap"
+                  className="inline-flex items-center px-4 py-2 rounded-full bg-[#f7a501] active:bg-[#dd9001] text-[#23251d] text-[13px] font-bold transition-colors whitespace-nowrap"
                 >
                   {completedCount > 0 ? ctaLabel : 'Start Plan →'}
                 </Link>
@@ -453,7 +451,7 @@ export function GlobalNav() {
             <button
               type="button"
               onClick={openCmdK}
-              className="p-2 text-[#17171c] hover:bg-[#eeece7]/50 rounded-lg transition-colors cursor-pointer"
+              className="p-2 text-[#23251d] hover:bg-[#e5e7e0]/60 rounded-[6px] transition-colors cursor-pointer"
               aria-label="Search"
             >
               <Search className="w-5 h-5" />
@@ -461,7 +459,7 @@ export function GlobalNav() {
             <button
               type="button"
               onClick={toggleMobileNav}
-              className="p-2 text-[#17171c] hover:bg-[#eeece7]/50 rounded-lg transition-colors cursor-pointer"
+              className="p-2 text-[#23251d] hover:bg-[#e5e7e0]/60 rounded-[6px] transition-colors cursor-pointer"
               aria-label="Toggle Navigation"
               aria-expanded={isMobileNavOpen}
             >
@@ -476,20 +474,20 @@ export function GlobalNav() {
         <div
           className={`fixed inset-0 ${
             showBanner ? 'top-[100px]' : 'top-[64px]'
-          } z-50 bg-white lg:hidden overflow-y-auto flex flex-col justify-between p-5`}
+          } z-50 bg-[#eeefe9] lg:hidden overflow-y-auto flex flex-col justify-between p-5`}
         >
           <div className="space-y-2">
             {/* Learn Accordion */}
-            <div className="border-b border-[#d9d9dd]/70 pb-2">
+            <div className="border-b border-[#bfc1b7]/70 pb-2">
               <button
                 type="button"
                 onClick={() => toggleAccordion('learn')}
-                className="w-full flex items-center justify-between py-3 text-[15px] font-semibold text-[#17171c] cursor-pointer"
+                className="w-full flex items-center justify-between py-3 text-[15px] font-semibold text-[#23251d] cursor-pointer"
               >
                 <span>Learn</span>
                 <ChevronDown
-                  className={`w-4 h-4 text-[#75758a] transition-transform duration-150 ${
-                    mobileAccordion === 'learn' ? 'rotate-180 text-[#17171c]' : ''
+                  className={`w-4 h-4 text-[#6c6e63] transition-transform duration-150 ${
+                    mobileAccordion === 'learn' ? 'rotate-180 text-[#23251d]' : ''
                   }`}
                 />
               </button>
@@ -500,7 +498,7 @@ export function GlobalNav() {
                       key={item.to}
                       to={item.to}
                       onClick={closeMobileNav}
-                      className="block py-2 px-3 rounded-lg text-[14px] text-[#525252] hover:text-[#17171c] hover:bg-[#eeece7]/50"
+                      className="block py-2 px-3 rounded-[6px] text-[14px] text-[#4d4f46] hover:text-[#23251d] hover:bg-[#e5e7e0]/60"
                     >
                       {item.label}
                     </Link>
@@ -510,16 +508,16 @@ export function GlobalNav() {
             </div>
 
             {/* Practice Accordion */}
-            <div className="border-b border-[#d9d9dd]/70 pb-2">
+            <div className="border-b border-[#bfc1b7]/70 pb-2">
               <button
                 type="button"
                 onClick={() => toggleAccordion('practice')}
-                className="w-full flex items-center justify-between py-3 text-[15px] font-semibold text-[#17171c] cursor-pointer"
+                className="w-full flex items-center justify-between py-3 text-[15px] font-semibold text-[#23251d] cursor-pointer"
               >
                 <span>Practice</span>
                 <ChevronDown
-                  className={`w-4 h-4 text-[#75758a] transition-transform duration-150 ${
-                    mobileAccordion === 'practice' ? 'rotate-180 text-[#17171c]' : ''
+                  className={`w-4 h-4 text-[#6c6e63] transition-transform duration-150 ${
+                    mobileAccordion === 'practice' ? 'rotate-180 text-[#23251d]' : ''
                   }`}
                 />
               </button>
@@ -530,7 +528,7 @@ export function GlobalNav() {
                       key={item.to}
                       to={item.to}
                       onClick={closeMobileNav}
-                      className="block py-2 px-3 rounded-lg text-[14px] text-[#525252] hover:text-[#17171c] hover:bg-[#eeece7]/50"
+                      className="block py-2 px-3 rounded-[6px] text-[14px] text-[#4d4f46] hover:text-[#23251d] hover:bg-[#e5e7e0]/60"
                     >
                       {item.label}
                     </Link>
@@ -540,16 +538,16 @@ export function GlobalNav() {
             </div>
 
             {/* Resources Accordion */}
-            <div className="border-b border-[#d9d9dd]/70 pb-2">
+            <div className="border-b border-[#bfc1b7]/70 pb-2">
               <button
                 type="button"
                 onClick={() => toggleAccordion('resources')}
-                className="w-full flex items-center justify-between py-3 text-[15px] font-semibold text-[#17171c] cursor-pointer"
+                className="w-full flex items-center justify-between py-3 text-[15px] font-semibold text-[#23251d] cursor-pointer"
               >
                 <span>Resources</span>
                 <ChevronDown
-                  className={`w-4 h-4 text-[#75758a] transition-transform duration-150 ${
-                    mobileAccordion === 'resources' ? 'rotate-180 text-[#17171c]' : ''
+                  className={`w-4 h-4 text-[#6c6e63] transition-transform duration-150 ${
+                    mobileAccordion === 'resources' ? 'rotate-180 text-[#23251d]' : ''
                   }`}
                 />
               </button>
@@ -560,7 +558,7 @@ export function GlobalNav() {
                       key={item.to}
                       to={item.to}
                       onClick={closeMobileNav}
-                      className="block py-2 px-3 rounded-lg text-[14px] text-[#525252] hover:text-[#17171c] hover:bg-[#eeece7]/50"
+                      className="block py-2 px-3 rounded-[6px] text-[14px] text-[#4d4f46] hover:text-[#23251d] hover:bg-[#e5e7e0]/60"
                     >
                       {item.label}
                     </Link>
@@ -571,18 +569,18 @@ export function GlobalNav() {
           </div>
 
           {/* Bottom Auth / Profile Section */}
-          <div className="pt-6 border-t border-[#d9d9dd] space-y-3">
+          <div className="pt-6 border-t border-[#bfc1b7] space-y-3">
             {isSignedIn ? (
               <>
                 <div className="flex items-center gap-3 px-2 py-1">
-                  <div className="w-9 h-9 rounded-full bg-[#17171c] text-white flex items-center justify-center text-[13px] font-bold shrink-0">
+                  <div className="w-9 h-9 rounded-full bg-[#23251d] text-white flex items-center justify-center text-[13px] font-bold shrink-0">
                     {initials}
                   </div>
                   <div className="min-w-0">
-                    <div className="text-[14px] font-semibold text-[#17171c] truncate">
+                    <div className="text-[14px] font-semibold text-[#23251d] truncate">
                       {user?.displayName || 'Student'}
                     </div>
-                    <div className="text-[12px] text-[#75758a] truncate">
+                    <div className="text-[12px] text-[#6c6e63] truncate">
                       {user?.email || 'Signed in'}
                     </div>
                   </div>
@@ -591,24 +589,24 @@ export function GlobalNav() {
                   <Link
                     to="/progress"
                     onClick={closeMobileNav}
-                    className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg border border-[#d9d9dd] text-[13px] font-medium text-[#17171c]"
+                    className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-[6px] border border-[#bfc1b7] bg-white text-[13px] font-medium text-[#23251d]"
                   >
-                    <BarChart3 className="w-4 h-4 text-[#75758a]" />
+                    <BarChart3 className="w-4 h-4 text-[#6c6e63]" />
                     <span>My Progress</span>
                   </Link>
                   <Link
                     to="/profile"
                     onClick={closeMobileNav}
-                    className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg border border-[#d9d9dd] text-[13px] font-medium text-[#17171c]"
+                    className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-[6px] border border-[#bfc1b7] bg-white text-[13px] font-medium text-[#23251d]"
                   >
-                    <User className="w-4 h-4 text-[#75758a]" />
+                    <User className="w-4 h-4 text-[#6c6e63]" />
                     <span>Profile</span>
                   </Link>
                 </div>
                 <Link
                   to={ctaTo}
                   onClick={closeMobileNav}
-                  className="block w-full text-center py-3 rounded-lg bg-[#17171c] text-white text-[14px] font-medium"
+                  className="block w-full text-center py-3 rounded-full bg-[#f7a501] active:bg-[#dd9001] text-[#23251d] text-[14px] font-bold"
                 >
                   {ctaLabel}
                 </Link>
@@ -618,7 +616,7 @@ export function GlobalNav() {
                     logout();
                     closeMobileNav();
                   }}
-                  className="w-full flex items-center justify-center gap-2 py-2.5 text-[14px] font-medium text-red-600 hover:bg-red-50 rounded-lg cursor-pointer"
+                  className="w-full flex items-center justify-center gap-2 py-2.5 text-[14px] font-medium text-[#cd4239] hover:bg-[#f7d6d3]/60 rounded-[6px] cursor-pointer"
                 >
                   <LogOut className="w-4 h-4" />
                   <span>Sign out</span>
@@ -629,14 +627,14 @@ export function GlobalNav() {
                 <Link
                   to={ctaTo}
                   onClick={closeMobileNav}
-                  className="w-full text-center py-3 rounded-lg bg-[#17171c] text-white text-[14px] font-medium"
+                  className="w-full text-center py-3 rounded-full bg-[#f7a501] active:bg-[#dd9001] text-[#23251d] text-[14px] font-bold"
                 >
                   {completedCount > 0 ? ctaLabel : 'Start Plan →'}
                 </Link>
                 <Link
                   to="/login"
                   onClick={closeMobileNav}
-                  className="w-full text-center py-2.5 text-[14px] font-medium text-[#525252] hover:text-[#17171c]"
+                  className="w-full text-center py-2.5 text-[14px] font-medium text-[#4d4f46] hover:text-[#23251d]"
                 >
                   Sign in
                 </Link>
