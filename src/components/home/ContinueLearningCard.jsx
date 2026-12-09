@@ -14,7 +14,7 @@ import {
 import { Button } from '../ui/Button.jsx';
 import { Badge } from '../ui/Badge.jsx';
 import { useProgressStore } from '../../stores/progressStore.js';
-import { getCourse } from '../../content/loader/index.js';
+import { getCourse, getNavigationHierarchy } from '../../content/loader/index.js';
 import {
   ensureStarterReviewItems,
   getDueItems,
@@ -67,9 +67,15 @@ export function ContinueLearningCard() {
   const { completedChapters = [], totalPoints = 0, streakDays = 1 } = useProgressStore();
   const course = useMemo(() => getCourse('python-programming'), []);
 
-  const totalChaptersCount = useMemo(
-    () => (course?.units || []).reduce((acc, u) => acc + (u.chapters?.length || 0), 0),
-    [course]
+  const hierarchy = useMemo(() => getNavigationHierarchy('python-programming'), []);
+  const coreDays = useMemo(
+    () => hierarchy.filter((h) => !h.isSupplementary && /^day-\d+/.test(h.chapterId)),
+    [hierarchy]
+  );
+  const totalCoreDays = coreDays.length || 46;
+  const completedCoreCount = useMemo(
+    () => coreDays.filter((h) => completedChapters.includes(h.chapterId)).length,
+    [coreDays, completedChapters]
   );
 
   const nextChapter = useMemo(
@@ -130,8 +136,8 @@ export function ContinueLearningCard() {
               <div className="flex items-center gap-2 px-3.5 py-2 rounded-[10px] bg-[#fafafa] border border-[#e5e5e5]">
                 <BookOpen className="w-4 h-4 text-[#17171c]" />
                 <div className="text-[12px]">
-                  <span className="font-semibold text-[#000000]">{completedChapters.length}</span>
-                  <span className="text-[#737373]">/{totalChaptersCount} chapters</span>
+                  <span className="font-semibold text-[#000000]">{completedCoreCount}</span>
+                  <span className="text-[#737373]">/{totalCoreDays} days</span>
                 </div>
               </div>
               <div className="flex items-center gap-2 px-3.5 py-2 rounded-[10px] bg-[#fafafa] border border-[#e5e5e5]">

@@ -30,8 +30,10 @@ export function CourseSidebar({ courseId = 'python-programming', className = '' 
   const [searchQuery, setSearchQuery] = useState('');
   const activeItemRef = useRef(null);
 
-  const totalChaptersCount = course.units.reduce((acc, u) => acc + (u.chapters?.length || 0), 0);
-  const completionPercent = Math.round((completedChapters.length / (totalChaptersCount || 46)) * 100);
+  const coreDays = hierarchy.filter(h => !h.isSupplementary && /^day-\d+/.test(h.chapterId));
+  const totalCoreDays = coreDays.length || 46;
+  const completedCoreCount = coreDays.filter(h => completedChapters.includes(h.chapterId)).length;
+  const completionPercent = getCourseCompletionPercentage();
 
   // Auto-expand all units initially or the active unit
   const [expandedUnits, setExpandedUnits] = useState({
@@ -93,7 +95,7 @@ export function CourseSidebar({ courseId = 'python-programming', className = '' 
             {course.code}
           </span>
           <span className="text-[12px] text-[#75758a] font-mono font-medium">
-            {completedChapters.length} / {totalChaptersCount} Days
+            {completedCoreCount} / {totalCoreDays} Days
           </span>
         </div>
 
