@@ -109,66 +109,66 @@ export function ContinueLearningCard() {
   return (
     <section
       aria-label="Continue learning and daily review"
-      className="w-full bg-[#fafafa] py-10 sm:py-12 px-4 md:px-8 border-b border-[#e5e5e5]"
+      className="w-full bg-[#eeefe9] py-16 sm:py-20 px-4 md:px-8 border-b border-[#bfc1b7]"
     >
       <div className="max-w-[1100px] mx-auto">
-        <div className="rounded-[16px] bg-white border border-[#e5e5e5] p-6 sm:p-8 shadow-xs space-y-6">
+        <div className="rounded-[6px] bg-white border border-[#bfc1b7] p-6 sm:p-8 space-y-6">
           {/* Header Row */}
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div className="space-y-2">
               <div className="flex flex-wrap items-center gap-2">
                 <Badge variant="co">Saveetha 19AI301 / CS3301</Badge>
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium bg-[#fafafa] border border-[#e5e5e5] text-[#525252]">
-                  <Brain className="w-3.5 h-3.5 text-[#ff7759]" />
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[6px] text-[11px] font-mono font-medium bg-[#e5e7e0] border border-[#bfc1b7] text-[#4d4f46]">
+                  <Brain className="w-3.5 h-3.5 text-[#1078a3]" />
                   <span>{dueCount} due for Daily Review</span>
                 </span>
               </div>
-              <h2 className="text-[22px] sm:text-[26px] font-semibold tracking-tight text-[#000000]">
+              <h2 className="text-[22px] sm:text-[26px] font-bold tracking-tight text-[#23251d]">
                 Continue Where You Left Off &amp; Daily Review
               </h2>
-              <p className="text-[14px] text-[#525252]">
+              <p className="text-[14px] text-[#4d4f46]">
                 Pick up your next Python Programming module or lock in retention with spaced-retrieval practice.
               </p>
             </div>
 
             {/* Quick Progress Metrics */}
             <div className="flex flex-wrap items-center gap-3 shrink-0">
-              <div className="flex items-center gap-2 px-3.5 py-2 rounded-[10px] bg-[#fafafa] border border-[#e5e5e5]">
-                <BookOpen className="w-4 h-4 text-[#17171c]" />
+              <div className="flex items-center gap-2 px-3.5 py-2 rounded-[6px] bg-[#fcfcfa] border border-[#bfc1b7]">
+                <BookOpen className="w-4 h-4 text-[#23251d]" />
                 <div className="text-[12px]">
-                  <span className="font-semibold text-[#000000]">{completedCoreCount}</span>
-                  <span className="text-[#737373]">/{totalCoreDays} days</span>
+                  <span className="font-bold text-[#23251d]">{completedCoreCount}</span>
+                  <span className="text-[#6c6e63]">/{totalCoreDays} days</span>
                 </div>
               </div>
-              <div className="flex items-center gap-2 px-3.5 py-2 rounded-[10px] bg-[#fafafa] border border-[#e5e5e5]">
-                <Trophy className="w-4 h-4 text-amber-600" />
+              <div className="flex items-center gap-2 px-3.5 py-2 rounded-[6px] bg-[#fcfcfa] border border-[#bfc1b7]">
+                <Trophy className="w-4 h-4 text-[#f7a501]" />
                 <div className="text-[12px]">
-                  <span className="font-semibold text-[#000000]">{totalPoints}</span>
-                  <span className="text-[#737373]"> XP</span>
+                  <span className="font-bold text-[#23251d]">{totalPoints}</span>
+                  <span className="text-[#6c6e63]"> XP</span>
                 </div>
               </div>
-              <div className="flex items-center gap-2 px-3.5 py-2 rounded-[10px] bg-[#fafafa] border border-[#e5e5e5]">
-                <Flame className="w-4 h-4 text-[#ff7759]" />
+              <div className="flex items-center gap-2 px-3.5 py-2 rounded-[6px] bg-[#fcfcfa] border border-[#bfc1b7]">
+                <Flame className="w-4 h-4 text-[#cd4239]" />
                 <div className="text-[12px]">
-                  <span className="font-semibold text-[#000000]">{streakDays}</span>
-                  <span className="text-[#737373]">d streak</span>
+                  <span className="font-bold text-[#23251d]">{streakDays}</span>
+                  <span className="text-[#6c6e63]">d streak</span>
                 </div>
               </div>
             </div>
           </div>
 
           {/* Action Columns: Next Chapter + Daily Review Trigger */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-[#f0f0f0]">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-[#dcdfd2]">
             {/* Next Recommended Chapter */}
-            <div className="p-5 rounded-[12px] bg-[#fafafa] border border-[#e5e5e5] flex flex-col justify-between gap-4">
+            <div className="p-5 rounded-[6px] bg-[#fcfcfa] border border-[#bfc1b7] flex flex-col justify-between gap-4">
               <div className="space-y-1.5">
-                <span className="text-[11px] font-mono uppercase tracking-wider text-[#737373] font-semibold">
+                <span className="text-[11px] font-mono uppercase tracking-wider text-[#6c6e63] font-semibold">
                   {nextChapter.isCompletedAll ? 'Track Complete • Suggested Review' : 'Next Recommended Chapter'}
                 </span>
-                <div className="text-[16px] font-semibold text-[#000000]">
+                <div className="text-[16px] font-bold text-[#23251d]">
                   {nextChapter.unitLabel}: {formatChapterLabel(nextChapter.chapterId)}
                 </div>
-                <p className="text-[13px] text-[#525252] line-clamp-2">
+                <p className="text-[13px] text-[#4d4f46] line-clamp-2">
                   {nextChapter.unitTitle}
                 </p>
               </div>
@@ -183,17 +183,17 @@ export function ContinueLearningCard() {
             </div>
 
             {/* Daily Spaced-Retrieval Check */}
-            <div className="p-5 rounded-[12px] bg-[#fafafa] border border-[#e5e5e5] flex flex-col justify-between gap-4">
+            <div className="p-5 rounded-[6px] bg-[#fcfcfa] border border-[#bfc1b7] flex flex-col justify-between gap-4">
               <div className="space-y-1.5">
-                <span className="text-[11px] font-mono uppercase tracking-wider text-[#737373] font-semibold">
+                <span className="text-[11px] font-mono uppercase tracking-wider text-[#6c6e63] font-semibold">
                   Mastery Engine • 1 / 3 / 7 / 14-Day Intervals
                 </span>
-                <div className="text-[16px] font-semibold text-[#000000]">
+                <div className="text-[16px] font-bold text-[#23251d]">
                   {dueCount > 0
                     ? `${dueCount} concept${dueCount === 1 ? '' : 's'} ready for quick recall`
                     : 'All daily reviews completed'}
                 </div>
-                <p className="text-[13px] text-[#525252]">
+                <p className="text-[13px] text-[#4d4f46]">
                   {stats.masteredCount} mastered • {stats.learningCount} in active rotation
                 </p>
               </div>
@@ -207,11 +207,11 @@ export function ContinueLearningCard() {
                       setAnswerRevealed(false);
                     }}
                   >
-                    <Sparkles className="w-4 h-4 text-[#ff7759]" />
+                    <Sparkles className="w-4 h-4 text-[#f7a501]" />
                     <span>{showReviewPanel ? 'Hide Daily Review' : `Start Daily Review (${dueCount})`}</span>
                   </Button>
                 ) : (
-                  <span className="inline-flex items-center gap-1.5 text-[13px] font-medium text-emerald-700">
+                  <span className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#2c8c66]">
                     <CheckCircle2 className="w-4 h-4" />
                     <span>You are all caught up for today</span>
                   </span>
@@ -225,18 +225,18 @@ export function ContinueLearningCard() {
             <div
               role="region"
               aria-label="Daily spaced-retrieval check"
-              className="p-5 rounded-[12px] bg-[#17171c] text-white border border-black space-y-4"
+              className="p-5 rounded-[6px] bg-[#23251d] text-white border border-[#23251d] space-y-4"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="px-2 py-0.5 rounded bg-white/10 text-[11px] font-mono text-[#ff7759]">
+                  <span className="px-2 py-0.5 rounded-[6px] bg-white/10 text-[11px] font-mono text-[#f7a501]">
                     {activeReviewItem.unitId.toUpperCase()} • {activeReviewItem.intervalDays}d interval
                   </span>
-                  <span className="text-[14px] font-semibold text-white">
+                  <span className="text-[14px] font-bold text-white">
                     {activeReviewItem.title}
                   </span>
                 </div>
-                <span className="text-[12px] font-mono text-[#a1a1aa]">
+                <span className="text-[12px] font-mono text-[#b6b7af]">
                   {dueCount} remaining
                 </span>
               </div>
@@ -246,7 +246,7 @@ export function ContinueLearningCard() {
               </p>
 
               {answerRevealed ? (
-                <div className="p-3.5 rounded-[8px] bg-white/10 border border-white/15 text-[13px] text-emerald-200 leading-relaxed">
+                <div className="p-3.5 rounded-[6px] bg-white/10 border border-white/15 text-[13px] text-[#d9eddf] leading-relaxed">
                   <strong className="text-white block mb-1">Answer:</strong>
                   {activeReviewItem.answer}
                 </div>
@@ -268,7 +268,6 @@ export function ContinueLearningCard() {
                       variant="primary"
                       size="sm"
                       onClick={() => handleReviewOutcome(true)}
-                      className="bg-emerald-600 hover:bg-emerald-700 text-white border-transparent"
                     >
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       <span>Got It (Advance)</span>

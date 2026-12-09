@@ -34,7 +34,7 @@ export function CourseOverviewPage() {
   const nextDayNumber = nextItem?.courseDayNumber || nextItem?.dayNumber || (completedCoreCount + 1);
 
   return (
-    <div className="flex flex-col min-h-screen bg-white">
+    <div className="flex flex-col min-h-screen bg-[#eeefe9] text-[#4d4f46]">
       <SubNavFrosted
         title={course.title}
         breadcrumbs={[
@@ -42,29 +42,29 @@ export function CourseOverviewPage() {
         ]}
         rightElement={
           <div className="flex items-center gap-2.5 text-[12px] font-mono">
-            <span className="text-[#75758a] whitespace-nowrap">
+            <span className="text-[#6c6e63] whitespace-nowrap">
               Day {completedCoreCount} / {totalCoreDays}
             </span>
-            <div className="w-14 sm:w-24 h-1.5 bg-[#eeece7] rounded-full overflow-hidden">
+            <div className="w-14 sm:w-24 h-1.5 bg-[#e5e7e0] rounded-full overflow-hidden">
               <div
-                className="h-full bg-[#17171c] rounded-full transition-all duration-300"
+                className="h-full bg-[#23251d] rounded-full transition-all duration-300"
                 style={{ width: `${completionPercent}%` }}
               />
             </div>
-            <span className="font-semibold text-[#17171c]">{completionPercent}%</span>
+            <span className="font-semibold text-[#23251d]">{completionPercent}%</span>
           </div>
         }
       />
 
       <main className="max-w-[1280px] mx-auto w-full px-4 md:px-8 pt-10 sm:pt-14 pb-24 lg:pb-14 space-y-12">
         {/* Course Header Banner */}
-        <div className="p-8 sm:p-10 rounded-[22px] bg-[#eeece7]/40 border border-[#d9d9dd] space-y-6">
+        <div className="p-8 sm:p-10 rounded-[6px] bg-white border border-[#bfc1b7] space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
-              <span className="text-[12px] font-mono font-bold text-[#17171c] bg-white border border-[#d9d9dd] px-2.5 py-0.5 rounded-full">
+              <span className="text-[12px] font-mono font-bold text-[#23251d] bg-[#e5e7e0] border border-[#bfc1b7] px-2.5 py-0.5 rounded-[6px]">
                 {course.code}
               </span>
-              <span className="text-[13px] text-[#75758a]">
+              <span className="text-[13px] text-[#6c6e63]">
                 • {course.programme}
               </span>
             </div>
@@ -75,41 +75,41 @@ export function CourseOverviewPage() {
           </div>
 
           <div className="space-y-3 max-w-3xl">
-            <h1 className="text-[32px] sm:text-[44px] font-medium text-[#17171c] tracking-tight leading-tight">
+            <h1 className="text-[32px] sm:text-[44px] font-bold text-[#23251d] tracking-tight leading-tight">
               {course.title}
             </h1>
-            <p className="text-[16px] text-[#75758a] leading-relaxed">
+            <p className="text-[16px] text-[#4d4f46] leading-relaxed">
               {syllabus.preamble}
             </p>
           </div>
 
           {/* Academic Metadata Strip */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-[#d9d9dd] text-[13px]">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-[#dcdfd2] text-[13px]">
             <div>
-              <span className="text-[#93939f] text-[11px] block uppercase font-semibold">Prerequisite</span>
-              <span className="font-semibold text-[#17171c]">{syllabus.prerequisite} (None)</span>
+              <span className="text-[#6c6e63] text-[11px] block uppercase font-semibold">Prerequisite</span>
+              <span className="font-semibold text-[#23251d]">{syllabus.prerequisite} (None)</span>
             </div>
             <div>
-              <span className="text-[#93939f] text-[11px] block uppercase font-semibold">Curriculum</span>
-              <span className="font-semibold text-[#17171c]">5 Units • 60 Periods Total</span>
+              <span className="text-[#6c6e63] text-[11px] block uppercase font-semibold">Curriculum</span>
+              <span className="font-semibold text-[#23251d]">5 Units • 60 Periods Total</span>
             </div>
             <div>
-              <span className="text-[#93939f] text-[11px] block uppercase font-semibold">Evaluation Mode</span>
-              <span className="font-semibold text-[#17171c]">Theory + Hands-on Lab</span>
+              <span className="text-[#6c6e63] text-[11px] block uppercase font-semibold">Evaluation Mode</span>
+              <span className="font-semibold text-[#23251d]">Theory + Hands-on Lab</span>
             </div>
             <div>
-              <span className="text-[#93939f] text-[11px] block uppercase font-semibold">Runtime</span>
-              <span className="font-semibold text-[#17171c]">Python 3.11 (Pyodide)</span>
+              <span className="text-[#6c6e63] text-[11px] block uppercase font-semibold">Runtime</span>
+              <span className="font-semibold text-[#23251d]">Python 3.11 (Pyodide)</span>
             </div>
           </div>
 
           {/* Progress Tracker */}
-          <div className="pt-4 border-t border-[#d9d9dd] space-y-2">
+          <div className="pt-4 border-t border-[#dcdfd2] space-y-2">
             <ProgressBar
               value={completionPercent}
               showLabel={true}
               label={`Course Progress: ${completedCoreCount} of ${totalCoreDays} Days Completed`}
-              barColor="bg-[#17171c]"
+              barColor="bg-[#23251d]"
             />
           </div>
         </div>
@@ -117,11 +117,11 @@ export function CourseOverviewPage() {
         {/* Course Outcomes (CO1 - CO5) Section */}
         <section className="space-y-4">
           <div className="space-y-1">
-            <h2 className="text-[24px] font-medium text-[#17171c] tracking-tight flex items-center gap-2">
-              <Award className="w-5 h-5 text-[#ff7759]" />
+            <h2 className="text-[24px] font-bold text-[#23251d] tracking-tight flex items-center gap-2">
+              <Award className="w-5 h-5 text-[#f7a501]" />
               <span>Course Outcomes (CO1 – CO5)</span>
             </h2>
-            <p className="text-[14px] text-[#75758a]">
+            <p className="text-[14px] text-[#4d4f46]">
               University syllabus outcome matrix mapped to Bloom's taxonomy.
             </p>
           </div>
@@ -130,15 +130,15 @@ export function CourseOverviewPage() {
             {course.outcomes.map((co) => (
               <div
                 key={co.code}
-                className="p-5 rounded-[16px] bg-white border border-[#d9d9dd] space-y-2 hover:border-[#17171c] transition-all"
+                className="p-5 rounded-[6px] bg-white border border-[#bfc1b7] space-y-2 hover:border-[#23251d] transition-colors"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-[13px] font-bold text-[#17171c] font-mono">{co.code}</span>
-                  <span className="text-[11px] font-medium bg-[#17171c] text-white px-2.5 py-0.5 rounded-full">
+                  <span className="text-[13px] font-bold text-[#23251d] font-mono">{co.code}</span>
+                  <span className="text-[11px] font-medium bg-[#23251d] text-white px-2.5 py-0.5 rounded-[6px]">
                     {co.bloomLevel}
                   </span>
                 </div>
-                <p className="text-[13px] text-[#212121] leading-snug">
+                <p className="text-[13px] text-[#4d4f46] leading-snug">
                   {co.statement}
                 </p>
               </div>
@@ -149,11 +149,11 @@ export function CourseOverviewPage() {
         {/* 5 Units Directory */}
         <section className="space-y-6">
           <div className="space-y-1">
-            <h2 className="text-[24px] font-medium text-[#17171c] tracking-tight flex items-center gap-2">
-              <Layers className="w-5 h-5 text-[#17171c]" />
-              <span>Course Sections & Lectures</span>
+            <h2 className="text-[24px] font-bold text-[#23251d] tracking-tight flex items-center gap-2">
+              <Layers className="w-5 h-5 text-[#23251d]" />
+              <span>Course Sections &amp; Lectures</span>
             </h2>
-            <p className="text-[14px] text-[#75758a]">
+            <p className="text-[14px] text-[#4d4f46]">
               Select any unit to inspect chapters, lecture notes, visual simulations, and practice challenges.
             </p>
           </div>
@@ -166,29 +166,29 @@ export function CourseOverviewPage() {
               return (
                 <div
                   key={unit.id}
-                  className="rounded-[18px] bg-white border border-[#d9d9dd] overflow-hidden"
+                  className="rounded-[6px] bg-white border border-[#bfc1b7] overflow-hidden"
                 >
-                  <div className="p-6 bg-[#eeece7]/40 border-b border-[#d9d9dd] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div className="p-6 bg-[#fcfcfa] border-b border-[#bfc1b7] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
-                        <span className="text-[12px] font-bold text-[#17171c] font-mono">
+                        <span className="text-[12px] font-bold text-[#23251d] font-mono">
                           {unit.romanNumber}
                         </span>
-                        <span className="text-[12px] text-[#75758a]">
+                        <span className="text-[12px] text-[#6c6e63]">
                           • {unit.periods} Periods
                         </span>
                         <Badge variant="coral">{unit.outcomes[0]}</Badge>
                       </div>
-                      <h3 className="text-[19px] font-medium text-[#17171c]">
+                      <h3 className="text-[19px] font-bold text-[#23251d]">
                         {unit.title}
                       </h3>
-                      <p className="text-[13px] text-[#75758a] max-w-2xl leading-relaxed">
+                      <p className="text-[13px] text-[#4d4f46] max-w-2xl leading-relaxed">
                         {unit.description}
                       </p>
                     </div>
 
                     <div className="flex items-center gap-3 shrink-0">
-                      <span className="text-[12px] text-[#75758a] font-mono">
+                      <span className="text-[12px] text-[#6c6e63] font-mono">
                         {completedCount}/{unitChapters.length} Done
                       </span>
                       <Link to={`/courses/${courseId}/unit/${unit.id}`} aria-label={`Explore Unit ${unit.romanNumber}: ${unit.title}`}>
@@ -200,7 +200,7 @@ export function CourseOverviewPage() {
                     </div>
                   </div>
 
-                  <div className="p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 bg-white">
+                  <div className="p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 bg-white">
                     {unitChapters.map((chFolder, idx) => {
                       const ch = getChapter(courseId, unit.id, chFolder);
                       const isComplete = completedChapters.includes(chFolder);
@@ -216,60 +216,60 @@ export function CourseOverviewPage() {
                           key={chFolder}
                           to={`/courses/${courseId}/chapter/${chFolder}`}
                           aria-label={`${isComplete ? 'Review' : 'Start'} Day ${unitDayNumber}: ${displayTitle}`}
-                          className={`p-4 rounded-[14px] border transition-all flex flex-col justify-between group relative select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#17171c] ${
+                          className={`p-4 rounded-[6px] border transition-colors flex flex-col justify-between group relative select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2c84e0] ${
                             isComplete
-                              ? 'bg-emerald-50/20 border-emerald-200 hover:border-emerald-400 hover:shadow-xs'
-                              : 'bg-white border-[#d9d9dd] hover:border-[#17171c] hover:shadow-xs'
+                              ? 'bg-[#d9eddf]/40 border-[#2c8c66] hover:border-[#23251d]'
+                              : 'bg-[#fcfcfa] border-[#bfc1b7] hover:border-[#23251d]'
                           }`}
                         >
                           <div className="space-y-2">
                             {/* Header row: Day numbering badge & metadata */}
                             <div className="flex items-center justify-between gap-2">
                               <div className="flex items-center gap-1.5">
-                                <span className={`inline-flex items-center justify-center font-mono font-bold text-[11px] px-2.5 py-0.5 rounded-full ${
-                                  isComplete ? 'bg-emerald-600 text-white' : 'bg-[#17171c] text-white'
+                                <span className={`inline-flex items-center justify-center font-mono font-bold text-[11px] px-2.5 py-0.5 rounded-[6px] ${
+                                  isComplete ? 'bg-[#2c8c66] text-white' : 'bg-[#23251d] text-white'
                                 }`}>
                                   {isComplete && <CheckCircle2 className="w-3 h-3 mr-1" />}
                                   Day {unitDayNumber}
                                 </span>
-                                <span className="text-[11px] font-mono text-[#575768]">
+                                <span className="text-[11px] font-mono text-[#6c6e63]">
                                   (Day {courseDayNumber})
                                 </span>
                               </div>
 
-                              <div className="flex items-center gap-1 text-[11px] text-[#575768] font-mono">
-                                <Clock className="w-3 h-3 text-[#17171c]" />
+                              <div className="flex items-center gap-1 text-[11px] text-[#6c6e63] font-mono">
+                                <Clock className="w-3 h-3 text-[#23251d]" />
                                 <span>{estMin}m</span>
                               </div>
                             </div>
 
                             {/* Topic Title */}
-                            <h4 className="text-[13.5px] font-semibold text-[#17171c] group-hover:underline leading-snug line-clamp-2">
+                            <h4 className="text-[13.5px] font-bold text-[#23251d] group-hover:underline leading-snug line-clamp-2">
                               {displayTitle}
                             </h4>
 
                             {/* Description preview */}
                             {ch?.description && (
-                              <p className="text-[12px] text-[#575768] line-clamp-2 leading-relaxed">
+                              <p className="text-[12px] text-[#4d4f46] line-clamp-2 leading-relaxed">
                                 {ch.description}
                               </p>
                             )}
                           </div>
 
                           {/* Bottom Row: Feature Badges & Action */}
-                          <div className="pt-2.5 mt-2.5 border-t border-[#d9d9dd]/60 flex items-center justify-between text-[11px]">
+                          <div className="pt-2.5 mt-2.5 border-t border-[#dcdfd2] flex items-center justify-between text-[11px]">
                             <div className="flex items-center gap-1.5 overflow-hidden">
                               {simType && (
-                                <span className="truncate px-2 py-0.5 bg-[#eeece7]/70 text-[#17171c] font-mono text-[10px] rounded-md border border-[#d9d9dd]/60">
+                                <span className="truncate px-2 py-0.5 bg-[#e5e7e0] text-[#23251d] font-mono text-[10px] rounded-[6px] border border-[#bfc1b7]">
                                   {simType}
                                 </span>
                               )}
-                              <span className="text-[#575768] font-mono text-[10px] uppercase bg-[#eeece7]/40 px-1.5 py-0.5 rounded border border-[#d9d9dd]">
+                              <span className="text-[#4d4f46] font-mono text-[10px] uppercase bg-[#e5e7e0] px-1.5 py-0.5 rounded-[6px] border border-[#bfc1b7]">
                                 {ch?.outcomes?.[0] || unit.outcomes?.[0] || 'CO1'}
                               </span>
                             </div>
 
-                            <div className="flex items-center text-[#17171c] font-medium text-[11px] group-hover:translate-x-0.5 transition-transform shrink-0">
+                            <div className="flex items-center text-[#1078a3] font-semibold text-[11px] group-hover:translate-x-0.5 transition-transform shrink-0">
                               <span>{isComplete ? 'Review Day' : 'Start Day'}</span>
                               <ChevronRight className="w-3.5 h-3.5 ml-0.5" />
                             </div>
@@ -285,30 +285,30 @@ export function CourseOverviewPage() {
         </section>
 
         {/* Textbooks & References */}
-        <section className="space-y-4 pt-4 border-t border-[#d9d9dd]">
-          <h2 className="text-[20px] font-medium text-[#17171c] tracking-tight flex items-center gap-2">
-            <BookMarked className="w-5 h-5 text-[#17171c]" />
-            <span>Prescribed Textbooks & Academic References</span>
+        <section className="space-y-4 pt-6 border-t border-[#bfc1b7]">
+          <h2 className="text-[20px] font-bold text-[#23251d] tracking-tight flex items-center gap-2">
+            <BookMarked className="w-5 h-5 text-[#23251d]" />
+            <span>Prescribed Textbooks &amp; Academic References</span>
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="p-6 rounded-[16px] bg-[#eeece7]/30 border border-[#d9d9dd] space-y-2.5">
-              <h3 className="text-[15px] font-semibold text-[#17171c]">Prescribed Textbooks</h3>
-              <ul className="text-[13px] text-[#212121] space-y-2">
+            <div className="p-6 rounded-[6px] bg-white border border-[#bfc1b7] space-y-2.5">
+              <h3 className="text-[15px] font-bold text-[#23251d]">Prescribed Textbooks</h3>
+              <ul className="text-[13px] text-[#4d4f46] space-y-2">
                 {syllabus.textbooks.map(tb => (
                   <li key={tb.id} className="leading-snug">
-                    <b>{tb.author}</b>, <i>"{tb.title}"</i>, {tb.edition}, {tb.publisher}, {tb.year}.
+                    <b className="text-[#23251d]">{tb.author}</b>, <i>"{tb.title}"</i>, {tb.edition}, {tb.publisher}, {tb.year}.
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="p-6 rounded-[16px] bg-[#eeece7]/30 border border-[#d9d9dd] space-y-2.5">
-              <h3 className="text-[15px] font-semibold text-[#17171c]">Reference Books</h3>
-              <ul className="text-[13px] text-[#212121] space-y-2">
+            <div className="p-6 rounded-[6px] bg-white border border-[#bfc1b7] space-y-2.5">
+              <h3 className="text-[15px] font-bold text-[#23251d]">Reference Books</h3>
+              <ul className="text-[13px] text-[#4d4f46] space-y-2">
                 {syllabus.references.map(ref => (
                   <li key={ref.id} className="leading-snug">
-                    <b>{ref.author}</b>, <i>"{ref.title}"</i>, {ref.publisher}, {ref.year}.
+                    <b className="text-[#23251d]">{ref.author}</b>, <i>"{ref.title}"</i>, {ref.publisher}, {ref.year}.
                   </li>
                 ))}
               </ul>
@@ -318,7 +318,7 @@ export function CourseOverviewPage() {
       </main>
 
       {/* Mobile Fixed Bottom CTA Bar */}
-      <div className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#d9d9dd] p-3">
+      <div className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-[#eeefe9]/95 backdrop-blur-md border-t border-[#bfc1b7] p-3">
         <Link
           to={`/courses/${courseId}/chapter/${nextItem?.chapterId || 'day-01'}`}
           className="block w-full"
