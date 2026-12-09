@@ -278,6 +278,12 @@ export function Footer() {
                   <span>Terms & Conditions</span>
                 </Link>
               </li>
+              <li>
+                <Link to="/privacy" className="hover:text-white transition-colors flex items-center gap-1.5">
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#a1a1aa]" />
+                  <span>Privacy Notice</span>
+                </Link>
+              </li>
             </ul>
           </div>
         </div>
@@ -300,6 +306,7 @@ export function Footer() {
             <Link to="/docs" className="hover:text-white transition-colors">Documentation</Link>
             <Link to="/updates" className="hover:text-white transition-colors">Updates</Link>
             <Link to="/terms" className="hover:text-white transition-colors">Terms</Link>
+            <Link to="/privacy" className="hover:text-white transition-colors">Privacy Notice</Link>
             <Link to="/blog" className="hover:text-white transition-colors">Blog</Link>
             <Link to="/courses/python-programming" className="hover:text-white transition-colors">Syllabus</Link>
             <a href="/sitemap.xml" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors font-mono">

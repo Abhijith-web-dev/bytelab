@@ -16,6 +16,7 @@ const staticRoutes = [
   '/qr-generator',
   '/docs',
   '/terms',
+  '/privacy',
   '/blog',
   '/blog/inbuilt-editor-error-highlighter',
   '/blog/zero-backend-wasm-python',
